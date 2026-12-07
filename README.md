@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/wordmark.png" width="440" alt="YiJie · 译界" />
+<img src="docs/images/wordmark.png" width="435" alt="译界" />
 
 **Open the gate. Hear two worlds.**
 

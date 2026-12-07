@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/wordmark-zh.png" width="300" alt="译界" />
+<img src="docs/images/wordmark.png" width="435" alt="译界" />
 
 **开异界之门，听两界之音。**
 
