@@ -4,11 +4,11 @@
 
 # YiJie · 译界
 
-**One door between two languages.**
+**Translate it. Remember it.**
 
 An offline selection translator and vocabulary notebook for Windows. It translates between English and Chinese in both directions, and supports only these two languages. No network, no account, no API.
 
-English · [简体中文](README.zh-CN.md) · [Website](https://sus311.github.io/yijie/)
+English · [简体中文](README.zh-CN.md) · [Website](https://sus311.github.io/YiJie/)
 
 </div>
 
@@ -16,15 +16,9 @@ English · [简体中文](README.zh-CN.md) · [Website](https://sus311.github.io
   <img src="docs/images/hero.png" width="860" alt="YiJie main window" />
 </p>
 
-## About the name
-
-**译** (yì) means to translate, to carry a phrase from one tongue into another. **界** (jiè) means a boundary, and also a world.
-
-Each language is a world of its own. A translation does not tear one down and rebuild it in the other's image. It opens a door on the boundary, so a reader can walk through and come back. The icon follows that idea. An arch splits down the middle. The left half is deep indigo, carved with runes generated for this project, the unfamiliar text that has to be read. The right half is silver, drawn with quill strokes that run in one breath, the sentence you write once you have understood. A thin seam of light sits between them, and a soft haze glows behind the door.
-
 ## Why YiJie
 
-- **Light, fast, at hand.** Select text in any app and press one hotkey. The result appears next to the cursor, with no window switching. Save a word with one click and review it later, in order or at random. It waits in the tray and uses almost no resources.
+- **Light, fast, at hand.** Select text in any app and press one hotkey. The result appears next to the cursor, with no window switching. Save a word with one click and let it become part of your memory, then review it in order or at random. It waits in the tray and uses almost no resources.
 - **Fully offline.** The dictionary, example sentences, OCR and translation models all live on your machine. Nothing is requested at runtime, and there is no account, key or quota.
 - **Light when idle.** The resident process uses about 12 MB. The translation model loads only when a sentence needs it, takes about 70 MB, and unloads after 20 seconds of inactivity.
 - **Instant word lookup.** Single words come straight from a local dictionary of 58,000 entries without loading any model. Each word shows at most three senses, so the result stays readable.
@@ -42,8 +36,8 @@ Each language is a world of its own. A translation does not tear one down and re
 | Screenshot translation | Press `Ctrl + Alt + E`, drag over a region, and the text is recognized locally and translated. |
 | Two directions | English to Chinese and Chinese to English, detected automatically. |
 | Word entries | Phonetics, up to three senses, example sentences, one-click copy and save. |
-| Vocabulary | One word per line with search, 25 words per page and a detail view. |
-| Learning | Step through saved words in order or in random order, or shrink the window to show only the current word. |
+| Memory · Vocabulary | One word per line with search, 25 words per page and a detail view. What you look up slowly becomes yours to remember. |
+| Review · Learning | Step through saved words in order or in random order, or shrink the window to show only the current word. Let memory settle into thought. |
 | Always-on-top popups | Result popups can be pinned. A pinned popup stays above other windows and does not close when it loses focus. Multiple pinned windows can coexist, limited to 1 to 10 (default 5), and the oldest is closed when the limit is exceeded. Each pinned window can be minimized to the taskbar on its own. |
 | Tray | Closing the window leaves the app waiting in the tray. Right-click to open or quit. |
 | Hotkey recorder | Press the combination you want in settings, no typing required. |
@@ -51,8 +45,8 @@ Each language is a world of its own. A translation does not tear one down and re
 
 <p align="center">
   <img src="docs/images/popup.png" width="32%" alt="Selection popup" />
-  <img src="docs/images/vocabulary.png" width="32%" alt="Vocabulary" />
-  <img src="docs/images/learn.png" width="32%" alt="Learning" />
+  <img src="docs/images/vocabulary.png" width="32%" alt="Memory · Vocabulary" />
+  <img src="docs/images/learn.png" width="32%" alt="Review · Learning" />
 </p>
 
 ## Install and use
@@ -111,7 +105,7 @@ The model runs in its own child process that starts on demand and exits when idl
 You need Windows, Rust with the MSVC toolchain, Node.js 20 or newer, and Python 3.9 or newer.
 
 ```powershell
-git clone https://github.com/sus311/yijie.git
+git clone https://github.com/sus311/YiJie.git
 cd yijie
 
 # download the translation models and the Python runtime into src-tauri/data
@@ -138,7 +132,7 @@ Send the text below to any assistant that can run commands (Codex, Claude Code, 
 
 ```text
 Please set up the open-source project YiJie (译界) on this Windows machine.
-1. git clone https://github.com/sus311/yijie.git and enter the folder.
+1. git clone https://github.com/sus311/YiJie.git and enter the folder.
 2. Read AGENTS.md and follow it.
 3. If I only want to use the app, skip the build. Download the latest setup.exe from the repository's Releases page and install it silently.
 4. When finished, tell me where it was installed and how to translate a selection with Ctrl+Alt+D.
