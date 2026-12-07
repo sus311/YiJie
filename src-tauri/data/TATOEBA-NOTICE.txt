@@ -1,0 +1,13 @@
+本应用内置的例句数据（examples-en-zh.tsv）来自 Tatoeba 语料库：
+
+    Tatoeba - Collection of sentences and translations
+    https://tatoeba.org/
+
+Tatoeba 的句子以 Creative Commons Attribution 2.0 France (CC-BY 2.0 FR)
+许可证发布：
+
+    https://creativecommons.org/licenses/by/2.0/fr/
+
+按要求署名：例句数据来自 Tatoeba（https://tatoeba.org/），
+由众多贡献者创作并以 CC-BY 2.0 FR 授权。本应用对原始语料做了
+筛选（按词频与句长）和中英句对匹配，未改动句子内容。

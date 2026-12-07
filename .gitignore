@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+.cargo/
+src-tauri/gen/
+src-tauri/data/models/
+src-tauri/data/translation-runtime/*
+!src-tauri/data/translation-runtime/worker.py
+*.log
+.DS_Store
+Thumbs.db

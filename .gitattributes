@@ -1,0 +1,6 @@
+* text=auto
+*.tsv -text
+*.png binary
+*.ico binary
+*.traineddata binary
+*.gz binary

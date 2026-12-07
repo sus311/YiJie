@@ -1,0 +1,478 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { NButton, NIcon, NInput, NSpin } from 'naive-ui'
+import { X, Copy, Language, Crop } from '@vicons/tabler'
+import { getCurrentWindow, monitorFromPoint } from '@tauri-apps/api/window'
+import { LogicalSize, PhysicalPosition, PhysicalSize } from '@tauri-apps/api/dpi'
+import { writeText } from '@tauri-apps/plugin-clipboard-manager'
+import { api, errText } from '../lib/api'
+import { emit } from '@tauri-apps/api/event'
+import type { QueryResponse, ScreenshotInfo } from '../lib/types'
+import { message } from '../lib/feedback'
+import ResultCard from '../components/ResultCard.vue'
+import type { OcrLanguage } from '../lib/screenshot-ocr'
+
+const win = getCurrentWindow()
+
+type Mode = 'overlay' | 'result'
+const mode = ref<Mode>('overlay')
+const shot = ref<ScreenshotInfo | null>(null)
+const dragStart = ref<{ id: number; x: number; y: number } | null>(null)
+const rect = ref({ x: 0, y: 0, w: 0, h: 0 })
+const ocrLoading = ref(false)
+const ocrText = ref('')
+const ocrLang = ref<OcrLanguage>('eng')
+const recognitionError = ref('')
+const languages = { eng: '英语', chi_sim: '简体中文' }
+const preview = ref('')
+const response = ref<QueryResponse | null>(null)
+const loading = ref(false)
+const error = ref<string | null>(null)
+const captureError = ref<string | null>(null)
+const regionError = ref<string | null>(null)
+const lastQuery = ref('')
+let request = 0
+let selectedText = ''
+let closing = false
+
+const selStyle = computed(() => ({
+  left: `${rect.value.x}px`,
+  top: `${rect.value.y}px`,
+  width: `${rect.value.w}px`,
+  height: `${rect.value.h}px`,
+}))
+
+function onDown(e: PointerEvent) {
+  if (e.button !== 0 || !e.isPrimary || mode.value !== 'overlay' || !shot.value || ocrLoading.value) return
+  const surface = e.currentTarget as HTMLDivElement
+  surface.setPointerCapture(e.pointerId)
+  dragStart.value = { id: e.pointerId, x: e.clientX, y: e.clientY }
+  rect.value = { x: e.clientX, y: e.clientY, w: 0, h: 0 }
+  regionError.value = null
+}
+
+function onMove(e: PointerEvent) {
+  const start = dragStart.value
+  if (!start || start.id !== e.pointerId) return
+  const x = Math.max(0, Math.min(e.clientX, window.innerWidth))
+  const y = Math.max(0, Math.min(e.clientY, window.innerHeight))
+  rect.value = {
+    x: Math.min(start.x, x),
+    y: Math.min(start.y, y),
+    w: Math.abs(x - start.x),
+    h: Math.abs(y - start.y),
+  }
+}
+
+async function onUp(e: PointerEvent) {
+  if (dragStart.value?.id !== e.pointerId) return
+  onMove(e)
+  dragStart.value = null
+  const region = rect.value
+  if (region.w >= 4 && region.h >= 4) await runOcr(region)
+}
+
+function onCancel(e: PointerEvent) {
+  if (dragStart.value?.id !== e.pointerId) return
+  dragStart.value = null
+  rect.value = { x: 0, y: 0, w: 0, h: 0 }
+}
+
+async function runOcr(r: { x: number; y: number; w: number; h: number }) {
+  const s = shot.value
+  if (!s) return
+  ocrLoading.value = true
+  try {
+    const scaleX = s.width / window.innerWidth
+    const scaleY = s.height / window.innerHeight
+    preview.value = await api.screenshot.crop(
+      Math.round(r.x * scaleX),
+      Math.round(r.y * scaleY),
+      Math.round(r.w * scaleX),
+      Math.round(r.h * scaleY),
+    )
+    await enterPanel(s.origin_x + (r.x + r.w / 2) * scaleX, s.origin_y + (r.y + r.h / 2) * scaleY)
+    mode.value = 'result'
+    await recognize()
+  } catch (e) {
+    regionError.value = errText(e)
+  } finally {
+    ocrLoading.value = false
+  }
+}
+
+async function recognize() {
+  ocrLoading.value = true
+  ocrText.value = ''
+  selectedText = ''
+  recognitionError.value = ''
+  request++
+  response.value = null
+  error.value = null
+  loading.value = false
+  try {
+    const { recognizeScreenshot } = await import('../lib/screenshot-ocr')
+    const text = await recognizeScreenshot(`data:image/png;base64,${preview.value}`, ocrLang.value)
+    if (closing) return
+    ocrText.value = text
+    if (text) void doQuery(text)
+    else recognitionError.value = '未识别到文字，可以切换语言、手动修改或重新框选。'
+  } catch (e) {
+    recognitionError.value = `截图识别失败：${errText(e)}`
+  } finally {
+    ocrLoading.value = false
+  }
+}
+
+async function enterPanel(cx: number, cy: number) {
+  const width = 450
+  const height = 365
+  const monitor = await monitorFromPoint(cx, cy)
+  if (monitor) {
+    const { position, size } = monitor.workArea
+    const w = Math.min(Math.round(width * monitor.scaleFactor), size.width)
+    const h = Math.min(Math.round(height * monitor.scaleFactor), size.height)
+    const x = Math.max(position.x, Math.min(cx - w / 2, position.x + size.width - w))
+    const y = Math.max(position.y, Math.min(cy - h / 2, position.y + size.height - h))
+    await win.setSize(new PhysicalSize(w, h))
+    await win.setPosition(new PhysicalPosition(Math.round(x), Math.round(y)))
+  } else {
+    await win.setSize(new LogicalSize(width, height))
+  }
+  await win.setAlwaysOnTop(false)
+}
+
+function changeLanguage(event: Event) {
+  ocrLang.value = (event.target as HTMLSelectElement).value as OcrLanguage
+  void recognize()
+}
+
+function translateText() {
+  void doQuery((selectedText || ocrText.value).trim())
+}
+
+function rememberSelection(event: Event) {
+  const input = event.target
+  if (input instanceof HTMLTextAreaElement) {
+    selectedText = input.value.slice(input.selectionStart, input.selectionEnd)
+  }
+}
+
+async function doQuery(t: string, force = false) {
+  if (!t) {
+    message.warning('没有可查询的文本')
+    return
+  }
+  const current = ++request
+  lastQuery.value = t
+  response.value = null
+  error.value = null
+  loading.value = true
+  try {
+    const result = await api.query(t, force)
+    if (current === request) response.value = result
+  } catch (e) {
+    if (current === request) error.value = errText(e)
+  } finally {
+    if (current === request) loading.value = false
+  }
+}
+
+async function collect() {
+  if (!response.value) return
+  try {
+    const r = await api.vocabulary.addFromLookup(response.value.lookup)
+    if (r.status === 'added') await emit('vocabulary-changed')
+    if (r.status === 'exists') message.info('该单词已在词库中')
+    else message.success('已收藏到词库')
+    response.value.in_vocabulary = true
+    response.value.vocabulary = r.entry
+  } catch (e) {
+    message.error(errText(e))
+  }
+}
+
+async function retranslate(id: string, confirmed: boolean) {
+  try {
+    const entry = await api.vocabulary.retranslate(id, confirmed)
+    await emit('vocabulary-changed')
+    if (response.value) {
+      response.value.vocabulary = entry
+      response.value.vocab_differs = false
+      response.value.lookup = { kind: 'word', ...entry }
+    }
+    message.success('已更新词条')
+  } catch (e) {
+    message.error(errText(e))
+  }
+}
+
+async function copyText() {
+  await writeText(ocrText.value)
+  message.success('已复制')
+}
+
+async function openEntry(id: string) {
+  await emit('open-entry', id)
+  await api.showMain()
+}
+
+async function reselect() {
+  request++
+  loading.value = false
+  mode.value = 'overlay'
+  response.value = null
+  error.value = null
+  regionError.value = null
+  recognitionError.value = ''
+  selectedText = ''
+  ocrText.value = ''
+  preview.value = ''
+  rect.value = { x: 0, y: 0, w: 0, h: 0 }
+  // 恢复全屏遮罩（物理尺寸）
+  const s = shot.value
+  if (!s) return
+  await win.setAlwaysOnTop(true)
+  await win.setResizable(false)
+  await win.setPosition(new PhysicalPosition(s.origin_x, s.origin_y))
+  await win.setSize(new PhysicalSize(s.width, s.height))
+  await win.setFocus()
+}
+
+async function close() {
+  closing = true
+  await win.close()
+}
+
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'Escape') close()
+}
+
+onMounted(async () => {
+  window.addEventListener('keydown', onKey)
+  try {
+    const [screen, config] = await Promise.all([api.screenshot.take(), api.getConfig()])
+    ocrLang.value = config.source_language === 'zh' ? 'chi_sim' : 'eng'
+    shot.value = screen
+  } catch (e) {
+    captureError.value = errText(e)
+  }
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+})
+</script>
+
+<template>
+  <div
+    class="ocr"
+    :class="mode"
+    @pointerdown="onDown"
+    @pointermove="onMove"
+    @pointerup="onUp"
+    @lostpointercapture="onCancel"
+  >
+    <template v-if="mode === 'overlay'">
+      <img v-if="shot" class="bg" :src="`data:image/png;base64,${shot.png_base64}`" draggable="false" />
+      <div class="dim"></div>
+      <div class="tip">
+        <NIcon :component="Crop" />
+        {{ captureError ?? regionError ?? (shot ? '拖动框选要识别的区域，按 Esc 取消' : '正在读取截图，按 Esc 取消') }}
+      </div>
+      <div v-if="rect.w > 0" class="sel" :style="selStyle"></div>
+      <div v-if="ocrLoading" class="loading"><NSpin size="small" /> 正在读取选区…</div>
+    </template>
+
+    <template v-else>
+      <div class="panel">
+        <header class="titlebar" title="拖动标题栏移动窗口" data-tauri-drag-region>
+          <span class="title" data-tauri-drag-region>截图翻译</span>
+          <div class="spacer" data-tauri-drag-region />
+          <NButton quaternary circle size="tiny" aria-label="关闭" @click="close">
+            <template #icon><NIcon :component="X" /></template>
+          </NButton>
+        </header>
+        <div class="body">
+          <div class="tools">
+            <img v-if="preview" class="preview" :src="`data:image/png;base64,${preview}`" alt="框选截图" />
+            <label>
+              识别语言
+              <select :value="ocrLang" :disabled="ocrLoading" @change="changeLanguage">
+                <option v-for="(name, code) in languages" :key="code" :value="code">{{ name }}</option>
+              </select>
+            </label>
+          </div>
+          <p v-if="ocrLoading" class="status" role="status"><NSpin size="small" /> 正在离线识别</p>
+          <p v-else-if="recognitionError" class="status" role="status">{{ recognitionError }}</p>
+          <div @select="rememberSelection">
+            <NInput
+              v-model:value="ocrText"
+              type="textarea"
+              aria-label="识别文字"
+              placeholder="识别文字"
+              :disabled="ocrLoading"
+              :autosize="{ minRows: 2, maxRows: 4 }"
+              @update:value="selectedText = ''"
+            />
+          </div>
+          <div class="actions">
+            <NButton size="small" tertiary :disabled="!ocrText.trim()" @click="copyText">
+              <template #icon><NIcon :component="Copy" /></template>
+              复制原文
+            </NButton>
+            <NButton size="small" tertiary :disabled="ocrLoading" @click="reselect">重新框选</NButton>
+            <div class="spacer" />
+            <NButton size="small" type="primary" :disabled="!ocrText.trim()" @click="translateText">
+              <template #icon><NIcon :component="Language" /></template>
+              翻译
+            </NButton>
+          </div>
+          <ResultCard
+            v-if="response || loading || error"
+            :response="response"
+            :loading="loading"
+            :error="error"
+            @collect="collect"
+            @retranslate="retranslate"
+            @open-entry="openEntry"
+            @retry="doQuery(lastQuery)"
+            @requery="doQuery(lastQuery, true)"
+          />
+        </div>
+      </div>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.ocr.overlay {
+  position: fixed;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+.bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.sel {
+  position: absolute;
+  border: 2px solid var(--accent);
+  background: rgba(37, 99, 235, 0.08);
+  pointer-events: none;
+}
+.tip {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 90%;
+  padding: 6px 14px;
+  background: rgba(31, 36, 48, 0.85);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 13px;
+  pointer-events: none;
+}
+.loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--surface);
+  padding: 10px 16px;
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+.panel {
+  position: fixed;
+  inset: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(31, 36, 48, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 36px;
+  padding: 0 9px 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  user-select: none;
+  cursor: move;
+}
+.title {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  min-height: 0;
+  overflow: auto;
+}
+.tools,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tools {
+  justify-content: space-between;
+}
+.tools label {
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-2);
+}
+select {
+  padding: 3px 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: inherit;
+  border-radius: 5px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.preview {
+  max-width: 55%;
+  max-height: 46px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+</style>
