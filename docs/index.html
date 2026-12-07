@@ -26,7 +26,7 @@
   body {
     margin: 0; color: var(--text); line-height: 1.85;
     font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-    background: radial-gradient(ellipse 120% 85% at 50% -10%, #262334 0%, #1a1925 52%, #131219 100%) fixed;
+    background: radial-gradient(ellipse 120% 85% at 50% -10%, #2e2a3d 0%, #201e2c 52%, #171620 100%) fixed;
     min-height: 100vh; overflow-x: hidden;
   }
   /* 一团柔和雾光：低饱和灰紫，边缘全模糊，缓慢明暗呼吸 */
@@ -46,6 +46,20 @@
     from { opacity: .55; transform: scale(.96); }
     to   { opacity: 1; transform: scale(1.08); }
   }
+  /* 柔和光尘：少量光点缓慢飘动 + 明暗呼吸，低饱和月白 */
+  .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .dust { position: absolute; border-radius: 50%; background: rgba(214, 206, 234, .55); filter: blur(1px); }
+  .dust:nth-child(1) { width: 4px;  height: 4px;  left: 12%; top: 22%; animation: drift1 17s ease-in-out infinite, glimmer 5s ease-in-out infinite; }
+  .dust:nth-child(2) { width: 3px;  height: 3px;  left: 34%; top: 68%; animation: drift2 21s ease-in-out infinite, glimmer 6s ease-in-out infinite 1s; }
+  .dust:nth-child(3) { width: 5px;  height: 5px;  left: 58%; top: 14%; animation: drift1 23s ease-in-out infinite 2s, glimmer 7s ease-in-out infinite .5s; }
+  .dust:nth-child(4) { width: 3px;  height: 3px;  left: 78%; top: 52%; animation: drift2 19s ease-in-out infinite 1s, glimmer 5.5s ease-in-out infinite 2s; }
+  .dust:nth-child(5) { width: 4px;  height: 4px;  left: 88%; top: 30%; animation: drift1 25s ease-in-out infinite 3s, glimmer 6.5s ease-in-out infinite 1.5s; }
+  .dust:nth-child(6) { width: 3px;  height: 3px;  left: 24%; top: 86%; animation: drift2 22s ease-in-out infinite 2s, glimmer 5s ease-in-out infinite 3s; }
+  .dust:nth-child(7) { width: 4px;  height: 4px;  left: 66%; top: 78%; animation: drift1 20s ease-in-out infinite 1s, glimmer 7s ease-in-out infinite 2.5s; }
+  .dust:nth-child(8) { width: 3px;  height: 3px;  left: 45%; top: 40%; animation: drift2 18s ease-in-out infinite 4s, glimmer 6s ease-in-out infinite 1s; }
+  @keyframes drift1 { 0% { transform: translate(0, 0); } 50% { transform: translate(24px, -46px); } 100% { transform: translate(0, 0); } }
+  @keyframes drift2 { 0% { transform: translate(0, 0); } 50% { transform: translate(-30px, -38px); } 100% { transform: translate(0, 0); } }
+  @keyframes glimmer { 0%, 100% { opacity: .15; } 50% { opacity: .75; } }
   .wrap { position: relative; z-index: 1; max-width: 940px; margin: 0 auto; padding: 0 26px; }
   a { color: var(--accent); text-decoration: none; }
   nav { display: flex; align-items: center; gap: 20px; padding: 30px 0; font-size: 14px; }
@@ -57,13 +71,15 @@
   .lang { background: transparent; border: 1px solid var(--line); border-radius: 7px; color: var(--faint); padding: 5px 12px; cursor: pointer; font-size: 12.5px; font-family: inherit; letter-spacing: 1px; transition: color .25s, border-color .25s; }
   .lang:hover { color: var(--text); border-color: var(--accent-dim); }
 
-  /* Hero：大图标为主视觉，带柔光与缓慢浮动；品牌字已在导航，不再重复放大 */
+  /* Hero：图标与品牌字并排、垂直居中对齐，一起缓慢浮动 */
   .hero { padding: 108px 0 132px; }
+  .brand-lockup { display: flex; align-items: center; gap: 26px; }
   .hero .icon {
-    display: block; width: 168px; height: 168px; border-radius: 40px;
+    display: block; width: 156px; height: 156px; border-radius: 36px;
     box-shadow: 0 0 0 1px rgba(200,191,221,.12), 0 18px 70px rgba(158,146,198,.30), 0 0 110px rgba(150,138,190,.20);
     animation: float 7s ease-in-out infinite;
   }
+  .hero .wordmark { font-size: 52px; font-weight: 600; letter-spacing: 6px; line-height: 1; animation: float 7s ease-in-out infinite; }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
   .hero .slogan { margin: 40px 0 0; font-size: 23px; font-weight: 400; letter-spacing: 4px; color: var(--accent); }
   .hero .sub { margin: 26px 0 0; color: var(--muted); font-size: 15.5px; max-width: 600px; }
@@ -114,7 +130,9 @@
   @media (max-width: 820px) {
     nav .links { gap: 14px; }
     .hero { padding: 80px 0 96px; }
-    .hero .icon { width: 128px; height: 128px; border-radius: 30px; }
+    .hero .icon { width: 116px; height: 116px; border-radius: 28px; }
+    .brand-lockup { gap: 16px; }
+    .hero .wordmark { font-size: 38px; letter-spacing: 3px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .stat:nth-child(2) { border-right: 0; }
     .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
@@ -123,16 +141,21 @@
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
     .mist { animation: none; opacity: .8; }
-    .hero .icon { animation: none; }
+    .dust { animation: none; opacity: .5; }
+    .hero .icon, .hero .wordmark { animation: none; }
   }
 </style>
 </head>
 <body>
 <div class="mist" aria-hidden="true"></div>
+<div class="particles" aria-hidden="true">
+  <span class="dust"></span><span class="dust"></span><span class="dust"></span><span class="dust"></span>
+  <span class="dust"></span><span class="dust"></span><span class="dust"></span><span class="dust"></span>
+</div>
 <div class="wrap">
   <nav>
-    <a class="brand" href="#"><span data-k="brand">译界</span></a>
     <span class="space"></span>
+
     <span class="links">
       <a href="#features" data-k="navFeatures">特点</a>
       <a href="#screens" data-k="navScreens">界面</a>
@@ -143,7 +166,10 @@
   </nav>
 
   <header class="hero reveal">
-    <img class="icon" src="images/icon.png" alt="译界图标" data-alt-k="altHero">
+    <div class="brand-lockup">
+      <img class="icon" src="images/icon.png" alt="译界图标" data-alt-k="altHero">
+      <span class="wordmark" data-k="brand">译界</span>
+    </div>
     <p class="slogan" data-k="slogan">开异界之门，听两界之音。</p>
     <p class="sub" data-k="sub">翻译它，记住它。选中文字按下快捷键，译文就在光标旁；译过的词一键收藏，空闲时慢慢温习。<br>英译中、中译英，只做这两种语言。完全离线，不联网。</p>
     <p class="tagline" data-k="tagline">轻、快、顺手，常驻托盘，几乎不占资源。</p>
