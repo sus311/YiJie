@@ -28,6 +28,8 @@
   nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); font-size: 16px; }
   nav .brand img { width: 30px; height: 30px; border-radius: 8px; }
   nav .space { flex: 1; }
+  .lang { background: transparent; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); padding: 4px 11px; cursor: pointer; font-size: 13px; font-family: inherit; }
+  .lang:hover { color: var(--text); border-color: var(--accent); }
   .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 56px 0 72px; }
   .hero img.icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 18px 50px rgba(80, 96, 230, .45); }
   h1 { margin: 22px 0 0; font-size: 64px; line-height: 1.1; letter-spacing: 2px; }
@@ -68,102 +70,216 @@
 <body>
 <div class="wrap">
   <nav>
-    <a class="brand" href="#"><img src="images/icon.png" alt="">译界</a>
+    <a class="brand" href="#"><img src="images/icon.png" alt="译界" data-alt-k="altIcon"><span data-k="brand">译界</span></a>
     <span class="space"></span>
-    <a href="#features">特点</a>
-    <a href="#screens">界面</a>
-    <a href="#use">使用</a>
+    <a href="#features" data-k="navFeatures">特点</a>
+    <a href="#screens" data-k="navScreens">界面</a>
+    <a href="#use" data-k="navUse">使用</a>
     <a href="https://github.com/sus311/yijie">GitHub</a>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">EN</button>
   </nav>
 
   <header class="hero">
     <div>
-      <img class="icon" src="images/icon.png" alt="译界图标">
-      <h1>译界<small>YiJie</small></h1>
-      <p class="slogan">一扇门，连着两种语言。</p>
-      <p class="sub">轻、快、顺手的 Windows 翻译工具。工作时选中就译，译过的词一键收进词库，空下来再顺手学。<br>
+      <img class="icon" src="images/icon.png" alt="译界图标" data-alt-k="altHero">
+      <h1 data-k="heroTitle">译界<small>YiJie</small></h1>
+      <p class="slogan" data-k="slogan">一扇门，连着两种语言。</p>
+      <p class="sub" data-k="sub">轻、快、顺手的 Windows 翻译工具。工作时选中就译，译过的词一键收进词库，空下来再顺手学。<br>
         支持英译中和中译英，目前只做中英文。离线运行，不联网。</p>
-      <p class="note">Light, fast, always at hand. Offline English-Chinese translation, then learn what you looked up.</p>
+      <p class="note" data-k="tagline">Light, fast, always at hand. Offline English-Chinese translation, then learn what you looked up.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/sus311/yijie/releases/latest">下载安装包</a>
-        <a class="btn" href="https://github.com/sus311/yijie">查看源码</a>
+        <a class="btn primary" href="https://github.com/sus311/yijie/releases/latest" data-k="download">下载安装包</a>
+        <a class="btn" href="https://github.com/sus311/yijie" data-k="source">查看源码</a>
       </div>
-      <p class="note">约 166 MB，当前用户安装，不需要管理员权限。需要 Windows 10 或更新版本。</p>
+      <p class="note" data-k="heroNote">约 166 MB，当前用户安装，不需要管理员权限。需要 Windows 10 或更新版本。</p>
     </div>
-    <img class="shot" src="images/vocabulary.png" alt="译界主窗口">
+    <img class="shot" src="images/vocabulary.png" alt="译界主窗口" data-alt-k="altVocab">
   </header>
 
   <section class="meaning">
     <div>
-      <h2>名字的由来</h2>
-      <p class="lead">译是转换，界是边界，也是世界。</p>
-      <p>两种语言各是一个世界。翻译不是把一边拆掉重建，而是在边界上开一扇门，让人可以走过去，再走回来。</p>
-      <p>图标里的拱门从中间分开。左半边是靛蓝色，刻着为这个项目单独生成的符文，代表需要被读懂的陌生文字。右半边是银色，笔画像羽毛笔一气呵成，代表读懂之后写下的话。两半之间有一道细细的光缝。</p>
+      <h2 data-k="nameTitle">名字的由来</h2>
+      <p class="lead" data-k="nameLead">译是转换，界是边界，也是世界。</p>
+      <p data-k="nameP1">两种语言各是一个世界。翻译不是把一边拆掉重建，而是在边界上开一扇门，让人可以走过去，再走回来。</p>
+      <p data-k="nameP2">图标里的拱门从中间分开。左半边是靛蓝色，刻着为这个项目单独生成的符文，代表需要被读懂的陌生文字。右半边是银色，笔画像羽毛笔一气呵成，代表读懂之后写下的话。两半之间有一道细细的光缝。</p>
     </div>
     <div class="glyphs">
-      <span>译<small>translate</small></span>
-      <span>界<small>boundary · world</small></span>
+      <span>译<small data-k="glyph1">translate</small></span>
+      <span>界<small data-k="glyph2">boundary · world</small></span>
     </div>
   </section>
 
   <section id="features">
-    <h2>特点</h2>
-    <p class="lead">轻，所以常驻也不碍事。快，所以不打断工作。顺手，所以译完就能学。</p>
+    <h2 data-k="featuresTitle">特点</h2>
+    <p class="lead" data-k="featuresLead">轻，所以常驻也不碍事。快，所以不打断工作。顺手，所以译完就能学。</p>
     <div class="grid">
-      <div class="card"><h3>选中就译</h3><p>在浏览器、文档、代码里选中文字，按一下快捷键，结果就出现在鼠标旁边，不用切窗口，不用复制粘贴。</p></div>
-      <div class="card"><h3>译完就能学</h3><p>点一下收藏进词库，空闲时按顺序或随机逐个复习。翻译和学习在同一个小工具里完成。</p></div>
-      <div class="card"><h3>中英互译</h3><p>英译中、中译英，自动判断方向。单词给释义、音标和例句，句子给译文。目前只支持中英文。</p></div>
-      <div class="card"><h3>完全离线</h3><p>运行时不联网，不需要账号、密钥或额度。换电脑也不依赖任何服务。</p></div>
-      <div class="card"><h3>平时几乎不占资源</h3><p>常驻约 12 MB。翻译句子时才加载模型，约 70 MB，空闲 20 秒后自动卸载。</p></div>
-      <div class="card"><h3>划词与截图翻译</h3><p>在任意程序里选中文字按快捷键，或框选屏幕区域，本地 OCR 识别后翻译。</p></div>
-      <div class="card"><h3>可读的音标和释义</h3><p>采用词典里常见的英式国际音标，每个词最多给 3 个释义，不堆长串。</p></div>
-      <div class="card"><h3>词库就是一个文件</h3><p>一行一词，每页 25 个。原子写入并保留 10 份备份，换电脑时带走文件即可。</p></div>
-      <div class="card"><h3>学习模式</h3><p>按顺序或随机逐个背，释义可显示或隐藏，也可缩成只显示单词的小窗放在屏幕边上。</p></div>
-      <div class="card"><h3>窗口置顶（Always on Top）</h3><p>结果浮窗可钉住（Pin），钉住后始终显示在其他窗口之上，点击别处不会关闭。支持多窗口并行置顶，上限 1 到 10 个，默认 5 个，超出时自动关闭最早的一个。每个钉住的窗口都可以单独最小化到任务栏。</p></div>
-      <div class="card"><h3>托盘常驻</h3><p>关闭窗口后仍在托盘待命，随时按快捷键划词翻译。</p></div>
+      <div class="card"><h3 data-k="f1h">选中就译</h3><p data-k="f1p">在浏览器、文档、代码里选中文字，按一下快捷键，结果就出现在鼠标旁边，不用切窗口，不用复制粘贴。</p></div>
+      <div class="card"><h3 data-k="f2h">译完就能学</h3><p data-k="f2p">点一下收藏进词库，空闲时按顺序或随机逐个复习。翻译和学习在同一个小工具里完成。</p></div>
+      <div class="card"><h3 data-k="f3h">中英互译</h3><p data-k="f3p">英译中、中译英，自动判断方向。单词给释义、音标和例句，句子给译文。目前只支持中英文。</p></div>
+      <div class="card"><h3 data-k="f4h">完全离线</h3><p data-k="f4p">运行时不联网，不需要账号、密钥或额度。换电脑也不依赖任何服务。</p></div>
+      <div class="card"><h3 data-k="f5h">平时几乎不占资源</h3><p data-k="f5p">常驻约 12 MB。翻译句子时才加载模型，约 70 MB，空闲 20 秒后自动卸载。</p></div>
+      <div class="card"><h3 data-k="f6h">划词与截图翻译</h3><p data-k="f6p">在任意程序里选中文字按快捷键，或框选屏幕区域，本地 OCR 识别后翻译。</p></div>
+      <div class="card"><h3 data-k="f7h">可读的音标和释义</h3><p data-k="f7p">采用词典里常见的英式国际音标，每个词最多给 3 个释义，不堆长串。</p></div>
+      <div class="card"><h3 data-k="f8h">词库就是一个文件</h3><p data-k="f8p">一行一词，每页 25 个。原子写入并保留 10 份备份，换电脑时带走文件即可。</p></div>
+      <div class="card"><h3 data-k="f9h">学习模式</h3><p data-k="f9p">按顺序或随机逐个背，释义可显示或隐藏，也可缩成只显示单词的小窗放在屏幕边上。</p></div>
+      <div class="card"><h3 data-k="f10h">窗口置顶（Always on Top）</h3><p data-k="f10p">结果浮窗可钉住（Pin），钉住后始终显示在其他窗口之上，点击别处不会关闭。支持多窗口并行置顶，上限 1 到 10 个，默认 5 个，超出时自动关闭最早的一个。每个钉住的窗口都可以单独最小化到任务栏。</p></div>
+      <div class="card"><h3 data-k="f11h">托盘常驻</h3><p data-k="f11p">关闭窗口后仍在托盘待命，随时按快捷键划词翻译。</p></div>
     </div>
   </section>
 
   <section id="screens">
-    <h2>界面</h2>
-    <p class="lead">深靛蓝配色，和图标里的门与柔光保持一致。</p>
+    <h2 data-k="screensTitle">界面</h2>
+    <p class="lead" data-k="screensLead">深靛蓝配色，和图标里的门与柔光保持一致。</p>
     <div class="gallery">
-      <figure><img class="shot" src="images/popup.png" alt="划词浮窗"><figcaption>选中就译：浮窗出现在鼠标旁，单词给音标、释义和例句，可置顶</figcaption></figure>
-      <figure><img class="shot" src="images/learn.png" alt="学习"><figcaption>学习：按顺序或随机，释义可显示或隐藏</figcaption></figure>
-      <figure class="wide"><img class="shot" src="images/vocabulary.png" alt="词库"><figcaption>词库：一行一词，每页 25 个</figcaption></figure>
+      <figure><img class="shot" src="images/popup.png" alt="划词浮窗" data-alt-k="altPopup"><figcaption data-k="cap1">选中就译：浮窗出现在鼠标旁，单词给音标、释义和例句，可置顶</figcaption></figure>
+      <figure><img class="shot" src="images/learn.png" alt="学习" data-alt-k="altLearn"><figcaption data-k="cap2">学习：按顺序或随机，释义可显示或隐藏</figcaption></figure>
+      <figure class="wide"><img class="shot" src="images/vocabulary.png" alt="词库" data-alt-k="altVocab2"><figcaption data-k="cap3">词库：一行一词，每页 25 个</figcaption></figure>
     </div>
   </section>
 
   <section id="use">
-    <h2>使用</h2>
-    <p class="lead">安装后常驻托盘，三个快捷键都可以在设置里改，直接按下想要的组合键即可录入。</p>
+    <h2 data-k="useTitle">使用</h2>
+    <p class="lead" data-k="useLead">安装后常驻托盘，三个快捷键都可以在设置里改，直接按下想要的组合键即可录入。</p>
     <table>
-      <tr><th>操作</th><th>默认快捷键</th></tr>
-      <tr><td>划词翻译</td><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>D</kbd></td></tr>
-      <tr><td>截图翻译</td><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>E</kbd></td></tr>
-      <tr><td>打开主窗口</td><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd></td></tr>
+      <tr><th data-k="thAction">操作</th><th data-k="thHotkey">默认快捷键</th></tr>
+      <tr><td data-k="u1">划词翻译</td><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>D</kbd></td></tr>
+      <tr><td data-k="u2">截图翻译</td><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>E</kbd></td></tr>
+      <tr><td data-k="u3">打开主窗口</td><td><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>F</kbd></td></tr>
     </table>
-    <p class="note">想让数据跟着程序走，在 <code>light-translate.exe</code> 旁边新建一个名为 <code>data</code> 的文件夹，配置和词库就都放在里面。</p>
+    <p class="note" data-k="useNote">想让数据跟着程序走，在 <code>light-translate.exe</code> 旁边新建一个名为 <code>data</code> 的文件夹，配置和词库就都放在里面。</p>
   </section>
 
   <section>
-    <h2>组成</h2>
-    <p class="lead">Tauri 2 与 Rust 做外壳，Vue 3 做界面。</p>
+    <h2 data-k="techTitle">组成</h2>
+    <p class="lead" data-k="techLead">Tauri 2 与 Rust 做外壳，Vue 3 做界面。</p>
     <table>
-      <tr><th>部分</th><th>采用的技术</th></tr>
-      <tr><td>翻译模型</td><td>Argos Translate 的 OPUS-MT 英中与中英模型，int8 量化</td></tr>
-      <tr><td>推理引擎</td><td>CTranslate2、SentencePiece</td></tr>
-      <tr><td>词典与音标</td><td>ECDICT，音标统一为英式国际音标</td></tr>
-      <tr><td>例句</td><td>Tatoeba</td></tr>
-      <tr><td>截图识别</td><td>Tesseract，使用英文和简体中文语言包</td></tr>
+      <tr><th data-k="thComp">部分</th><th data-k="thTech">采用的技术</th></tr>
+      <tr><td data-k="t1c">翻译模型</td><td data-k="t1v">Argos Translate 的 OPUS-MT 英中与中英模型，int8 量化</td></tr>
+      <tr><td data-k="t2c">推理引擎</td><td data-k="t2v">CTranslate2、SentencePiece</td></tr>
+      <tr><td data-k="t3c">词典与音标</td><td data-k="t3v">ECDICT，音标统一为英式国际音标</td></tr>
+      <tr><td data-k="t4c">例句</td><td data-k="t4v">Tatoeba</td></tr>
+      <tr><td data-k="t5c">截图识别</td><td data-k="t5v">Tesseract，使用英文和简体中文语言包</td></tr>
     </table>
   </section>
 
   <footer>
-    代码以 MIT 许可发布，词典、例句和模型各有自己的许可，详见
-    <a href="https://github.com/sus311/yijie/blob/main/THIRD_PARTY_NOTICES.md">第三方许可</a>。<br>
-    译界 YiJie · 一扇门，连着两种语言。
+    <span data-k="foot1">代码以 MIT 许可发布，词典、例句和模型各有自己的许可，详见</span>
+    <a href="https://github.com/sus311/yijie/blob/main/THIRD_PARTY_NOTICES.md" data-k="footLink">第三方许可</a>。<br>
+    <span data-k="foot2">译界 YiJie · 一扇门，连着两种语言。</span>
   </footer>
 </div>
+
+<script>
+const I18N = {
+  zh: {
+    title: "译界 YiJie · 离线中英互译",
+    description: "离线运行的 Windows 划词翻译与词汇本，支持英译中和中译英。Offline English-Chinese translator for Windows.",
+    ogTitle: "译界 YiJie",
+    ogDesc: "一扇门，连着两种语言。离线运行，不联网，无需 API。",
+    brand: "译界", navFeatures: "特点", navScreens: "界面", navUse: "使用",
+    heroTitle: "译界<small>YiJie</small>",
+    slogan: "一扇门，连着两种语言。",
+    sub: "轻、快、顺手的 Windows 翻译工具。工作时选中就译，译过的词一键收进词库，空下来再顺手学。<br>支持英译中和中译英，目前只做中英文。离线运行，不联网。",
+    tagline: "Light, fast, always at hand. Offline English-Chinese translation, then learn what you looked up.",
+    download: "下载安装包", source: "查看源码",
+    heroNote: "约 166 MB，当前用户安装，不需要管理员权限。需要 Windows 10 或更新版本。",
+    nameTitle: "名字的由来", nameLead: "译是转换，界是边界，也是世界。",
+    nameP1: "两种语言各是一个世界。翻译不是把一边拆掉重建，而是在边界上开一扇门，让人可以走过去，再走回来。",
+    nameP2: "图标里的拱门从中间分开。左半边是靛蓝色，刻着为这个项目单独生成的符文，代表需要被读懂的陌生文字。右半边是银色，笔画像羽毛笔一气呵成，代表读懂之后写下的话。两半之间有一道细细的光缝。",
+    glyph1: "translate", glyph2: "boundary · world",
+    featuresTitle: "特点", featuresLead: "轻，所以常驻也不碍事。快，所以不打断工作。顺手，所以译完就能学。",
+    f1h: "选中就译", f1p: "在浏览器、文档、代码里选中文字，按一下快捷键，结果就出现在鼠标旁边，不用切窗口，不用复制粘贴。",
+    f2h: "译完就能学", f2p: "点一下收藏进词库，空闲时按顺序或随机逐个复习。翻译和学习在同一个小工具里完成。",
+    f3h: "中英互译", f3p: "英译中、中译英，自动判断方向。单词给释义、音标和例句，句子给译文。目前只支持中英文。",
+    f4h: "完全离线", f4p: "运行时不联网，不需要账号、密钥或额度。换电脑也不依赖任何服务。",
+    f5h: "平时几乎不占资源", f5p: "常驻约 12 MB。翻译句子时才加载模型，约 70 MB，空闲 20 秒后自动卸载。",
+    f6h: "划词与截图翻译", f6p: "在任意程序里选中文字按快捷键，或框选屏幕区域，本地 OCR 识别后翻译。",
+    f7h: "可读的音标和释义", f7p: "采用词典里常见的英式国际音标，每个词最多给 3 个释义，不堆长串。",
+    f8h: "词库就是一个文件", f8p: "一行一词，每页 25 个。原子写入并保留 10 份备份，换电脑时带走文件即可。",
+    f9h: "学习模式", f9p: "按顺序或随机逐个背，释义可显示或隐藏，也可缩成只显示单词的小窗放在屏幕边上。",
+    f10h: "窗口置顶（Always on Top）", f10p: "结果浮窗可钉住（Pin），钉住后始终显示在其他窗口之上，点击别处不会关闭。支持多窗口并行置顶，上限 1 到 10 个，默认 5 个，超出时自动关闭最早的一个。每个钉住的窗口都可以单独最小化到任务栏。",
+    f11h: "托盘常驻", f11p: "关闭窗口后仍在托盘待命，随时按快捷键划词翻译。",
+    screensTitle: "界面", screensLead: "深靛蓝配色，和图标里的门与柔光保持一致。",
+    cap1: "选中就译：浮窗出现在鼠标旁，单词给音标、释义和例句，可置顶",
+    cap2: "学习：按顺序或随机，释义可显示或隐藏", cap3: "词库：一行一词，每页 25 个",
+    useTitle: "使用", useLead: "安装后常驻托盘，三个快捷键都可以在设置里改，直接按下想要的组合键即可录入。",
+    thAction: "操作", thHotkey: "默认快捷键", u1: "划词翻译", u2: "截图翻译", u3: "打开主窗口",
+    useNote: "想让数据跟着程序走，在 <code>light-translate.exe</code> 旁边新建一个名为 <code>data</code> 的文件夹，配置和词库就都放在里面。",
+    techTitle: "组成", techLead: "Tauri 2 与 Rust 做外壳，Vue 3 做界面。", thComp: "部分", thTech: "采用的技术",
+    t1c: "翻译模型", t1v: "Argos Translate 的 OPUS-MT 英中与中英模型，int8 量化",
+    t2c: "推理引擎", t2v: "CTranslate2、SentencePiece",
+    t3c: "词典与音标", t3v: "ECDICT，音标统一为英式国际音标",
+    t4c: "例句", t4v: "Tatoeba", t5c: "截图识别", t5v: "Tesseract，使用英文和简体中文语言包",
+    foot1: "代码以 MIT 许可发布，词典、例句和模型各有自己的许可，详见",
+    footLink: "第三方许可", foot2: "译界 YiJie · 一扇门，连着两种语言。",
+    altIcon: "译界", altHero: "译界图标", altVocab: "译界主窗口", altPopup: "划词浮窗", altLearn: "学习", altVocab2: "词库"
+  },
+  en: {
+    title: "YiJie · Offline English-Chinese Translation",
+    description: "An offline selection translator and vocabulary notebook for Windows. English ⇄ Chinese, no API needed.",
+    ogTitle: "YiJie · 译界",
+    ogDesc: "One door between two languages. Fully offline, no network, no API.",
+    brand: "YiJie", navFeatures: "Features", navScreens: "Screens", navUse: "How to use",
+    heroTitle: "YiJie<small>译界 · Translator</small>",
+    slogan: "One door between two languages.",
+    sub: "A light, fast selection translator for Windows. Select text at work and get an instant translation; save words to your vocabulary with one click and review them later.<br>English ⇄ Chinese, and only these two languages for now. Fully offline, no network needed.",
+    tagline: "Light, fast, always at hand. Translate offline, then learn what you looked up.",
+    download: "Download installer", source: "View source",
+    heroNote: "About 166 MB, installs per user, no administrator rights needed. Requires Windows 10 or later.",
+    nameTitle: "The name", nameLead: "Yi means to translate; Jie means a boundary — and a world.",
+    nameP1: "Two languages are two worlds. Translation is not about tearing one down and rebuilding it, but opening a door at the boundary — so you can walk across and back.",
+    nameP2: "The arch in the icon is split down the middle. The left half is indigo, engraved with runes made for this project — unfamiliar text waiting to be understood. The right half is silver, its strokes flowing like a quill — the words you write once you understand. A thin seam of light runs between them.",
+    glyph1: "translate", glyph2: "boundary · world",
+    featuresTitle: "Features", featuresLead: "Light, so it stays out of your way. Fast, so it never interrupts. Handy, so learning starts right after translating.",
+    f1h: "Select and translate", f1p: "Select text in a browser, document or editor, press a hotkey, and the result appears right by your cursor — no window switching, no copy and paste.",
+    f2h: "Learn as you go", f2p: "Save a word to your vocabulary with one click, then review it in order or at random when you have a moment. Translation and learning in one small tool.",
+    f3h: "English ⇄ Chinese", f3p: "Both directions, detected automatically. Words come with definitions, IPA and example sentences; sentences get a translation. English and Chinese only.",
+    f4h: "Fully offline", f4p: "No network at runtime, no account, no API key, no quota. Moving to another computer depends on no service.",
+    f5h: "Light on resources", f5p: "About 12 MB resident. The ~70 MB model loads only for sentence translation and unloads after 20 seconds idle.",
+    f6h: "Selection and screenshot", f6p: "Select text in any app and press a hotkey, or capture an area of the screen — local OCR reads it and translates.",
+    f7h: "Clear IPA and definitions", f7p: "British IPA as found in dictionaries, at most three senses per word — no endless lists.",
+    f8h: "Vocabulary is one file", f8p: "One word per line, 25 per page. Atomic writes with 10 backups; just take the file to a new computer.",
+    f9h: "Learning mode", f9p: "Review in order or at random, with definitions shown or hidden. Shrink it to a word-only window and park it at the edge of your screen.",
+    f10h: "Always on top", f10p: "Pin the result popup to keep it above other windows — it won't close when you click elsewhere. Up to 10 pinned windows at once (5 by default); the oldest closes when you exceed the limit. Each pinned window can be minimized to the taskbar individually.",
+    f11h: "Lives in the tray", f11p: "Stays in the system tray after you close the window; hit the hotkey any time to translate a selection.",
+    screensTitle: "Screens", screensLead: "Deep indigo, matching the door and soft glow of the icon.",
+    cap1: "Selection: the popup appears by your cursor with IPA, definitions and examples; can be pinned",
+    cap2: "Learning: in order or at random, definitions shown or hidden", cap3: "Vocabulary: one word per line, 25 per page",
+    useTitle: "How to use", useLead: "After install it lives in the tray. All three hotkeys are editable in settings — just press the combination you want.",
+    thAction: "Action", thHotkey: "Default hotkey", u1: "Selection translation", u2: "Screenshot translation", u3: "Open main window",
+    useNote: "To carry your data with the app, create a folder named <code>data</code> next to <code>light-translate.exe</code>; settings and vocabulary will live there.",
+    techTitle: "Under the hood", techLead: "Tauri 2 and Rust for the shell, Vue 3 for the interface.", thComp: "Component", thTech: "Technology",
+    t1c: "Translation model", t1v: "Argos Translate OPUS-MT English⇄Chinese models, int8 quantized",
+    t2c: "Inference engine", t2v: "CTranslate2, SentencePiece",
+    t3c: "Dictionary & IPA", t3v: "ECDICT, IPA normalized to British pronunciation",
+    t4c: "Example sentences", t4v: "Tatoeba", t5c: "Screenshot OCR", t5v: "Tesseract with English and Simplified Chinese language data",
+    foot1: "Code is released under the MIT license; dictionaries, sentences and models carry their own licenses. See ",
+    footLink: "third-party notices", foot2: "YiJie · One door between two languages.",
+    altIcon: "YiJie", altHero: "YiJie icon", altVocab: "YiJie main window", altPopup: "Selection popup", altLearn: "Learning", altVocab2: "Vocabulary"
+  }
+};
+
+(function () {
+  const btn = document.getElementById("langBtn");
+  let lang = "zh";
+  try { lang = localStorage.getItem("yijie-lang") === "en" ? "en" : "zh"; } catch (e) {}
+
+  function apply(next) {
+    const d = I18N[next];
+    document.documentElement.lang = next === "en" ? "en" : "zh-CN";
+    document.title = d.title;
+    document.querySelector('meta[name="description"]').content = d.description;
+    document.querySelector('meta[property="og:title"]').content = d.ogTitle;
+    document.querySelector('meta[property="og:description"]').content = d.ogDesc;
+    document.querySelectorAll("[data-k]").forEach(function (el) { el.innerHTML = d[el.dataset.k]; });
+    document.querySelectorAll("[data-alt-k]").forEach(function (el) { el.alt = d[el.dataset.altK]; });
+    btn.textContent = next === "en" ? "中文" : "EN";
+    try { localStorage.setItem("yijie-lang", next); } catch (e) {}
+  }
+
+  apply(lang);
+  btn.addEventListener("click", function () { apply(lang === "zh" ? "en" : "zh"); lang = document.documentElement.lang === "en" ? "en" : "zh"; });
+})();
+</script>
 </body>
 </html>
