@@ -50,7 +50,7 @@
   .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
   .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .gallery figure { margin: 0; }
-  .gallery figure.wide { grid-column: 1 / -1; max-width: 640px; justify-self: center; }
+  .gallery .shot { aspect-ratio: 1312 / 716; object-fit: cover; }
   .gallery figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
   table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
   td, th { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
@@ -90,7 +90,7 @@
       </div>
       <p class="note" data-k="heroNote">约 166 MB，当前用户安装，不需要管理员权限。需要 Windows 10 或更新版本。</p>
     </div>
-    <img class="shot" src="images/vocabulary.png" alt="译界主窗口" data-alt-k="altVocab">
+    <img class="shot" src="images/shot-vocabulary.png" alt="译界主窗口" data-alt-k="altVocab">
   </header>
 
   <section id="features">
@@ -115,9 +115,12 @@
     <h2 data-k="screensTitle">界面</h2>
     <p class="lead" data-k="screensLead">深靛蓝配色，沉静克制，让注意力留在文字本身。</p>
     <div class="gallery">
-      <figure><img class="shot" src="images/popup.png" alt="划词浮窗" data-alt-k="altPopup"><figcaption data-k="cap1">选中就译：浮窗出现在鼠标旁，单词给音标、释义和例句，可置顶</figcaption></figure>
-      <figure><img class="shot" src="images/learn.png" alt="温习" data-alt-k="altLearn"><figcaption data-k="cap2">温习：按顺序或随机，释义可显示或隐藏</figcaption></figure>
-      <figure class="wide"><img class="shot" src="images/vocabulary.png" alt="记忆 · 词库" data-alt-k="altVocab2"><figcaption data-k="cap3">记忆 · 词库：一行一词，每页 25 个</figcaption></figure>
+      <figure><img class="shot" src="images/shot-selection.png" alt="划词浮窗" data-alt-k="altSelection"><figcaption data-k="cap1">划词翻译：浮窗出现在鼠标旁，单词给音标、释义和例句</figcaption></figure>
+      <figure><img class="shot" src="images/shot-ocr.png" alt="截图翻译" data-alt-k="altOcr"><figcaption data-k="cap2">截图翻译：框选屏幕区域，本地识别文字后翻译</figcaption></figure>
+      <figure><img class="shot" src="images/shot-pinned.png" alt="置顶浮窗" data-alt-k="altPinned"><figcaption data-k="cap3">置顶：钉住的浮窗始终在最前，可同时钉住多个并各自最小化</figcaption></figure>
+      <figure><img class="shot" src="images/shot-vocabulary.png" alt="词库" data-alt-k="altVocab2"><figcaption data-k="cap4">词库：一行一词，每页 25 个</figcaption></figure>
+      <figure><img class="shot" src="images/shot-learn.png" alt="学习" data-alt-k="altLearn"><figcaption data-k="cap5">学习：按顺序或随机，释义可显示或隐藏</figcaption></figure>
+      <figure><img class="shot" src="images/shot-settings.png" alt="设置" data-alt-k="altSettings"><figcaption data-k="cap6">设置：快捷键直接按下录入，窗口大小按百分比缩放</figcaption></figure>
     </div>
   </section>
 
@@ -180,8 +183,12 @@ const I18N = {
     f10h: "窗口置顶（Always on Top）", f10p: "结果浮窗可钉住（Pin），钉住后始终显示在其他窗口之上，点击别处不会关闭。支持多窗口并行置顶，上限 1 到 10 个，默认 5 个，超出时自动关闭最早的一个。每个钉住的窗口都可以单独最小化到任务栏。",
     f11h: "托盘常驻", f11p: "关闭窗口后仍在托盘待命，随时按快捷键划词翻译。",
     screensTitle: "界面", screensLead: "深靛蓝配色，沉静克制，让注意力留在文字本身。",
-    cap1: "选中就译：浮窗出现在鼠标旁，单词给音标、释义和例句，可置顶",
-    cap2: "温习：按顺序或随机，释义可显示或隐藏", cap3: "记忆 · 词库：一行一词，每页 25 个",
+    cap1: "划词翻译：浮窗出现在鼠标旁，单词给音标、释义和例句",
+    cap2: "截图翻译：框选屏幕区域，本地识别文字后翻译",
+    cap3: "置顶：钉住的浮窗始终在最前，可同时钉住多个并各自最小化",
+    cap4: "词库：一行一词，每页 25 个",
+    cap5: "学习：按顺序或随机，释义可显示或隐藏",
+    cap6: "设置：快捷键直接按下录入，窗口大小按百分比缩放",
     useTitle: "使用", useLead: "安装后常驻托盘，三个快捷键都可以在设置里改，直接按下想要的组合键即可录入。",
     thAction: "操作", thHotkey: "默认快捷键", u1: "划词翻译", u2: "截图翻译", u3: "打开主窗口",
     useNote: "想让数据跟着程序走，在 <code>light-translate.exe</code> 旁边新建一个名为 <code>data</code> 的文件夹，配置和词库就都放在里面。",
@@ -192,7 +199,7 @@ const I18N = {
     t4c: "例句", t4v: "Tatoeba", t5c: "截图识别", t5v: "Tesseract，使用英文和简体中文语言包",
     foot1: "代码以 MIT 许可发布，词典、例句和模型各有自己的许可，详见",
     footLink: "第三方许可", foot2: "译界 YiJie · 译得准，记得住。",
-    altIcon: "译界", altHero: "译界图标", altVocab: "译界主窗口", altPopup: "划词浮窗", altLearn: "温习", altVocab2: "记忆 · 词库"
+    altIcon: "译界", altHero: "译界图标", altVocab: "译界主窗口", altSelection: "划词浮窗", altOcr: "截图翻译", altPinned: "置顶浮窗", altVocab2: "词库", altLearn: "学习", altSettings: "设置"
   },
   en: {
     title: "YiJie · Offline English-Chinese Translation",
@@ -219,8 +226,12 @@ const I18N = {
     f10h: "Always on top", f10p: "Pin the result popup to keep it above other windows — it won't close when you click elsewhere. Up to 10 pinned windows at once (5 by default); the oldest closes when you exceed the limit. Each pinned window can be minimized to the taskbar individually.",
     f11h: "Lives in the tray", f11p: "Stays in the system tray after you close the window; hit the hotkey any time to translate a selection.",
     screensTitle: "Screens", screensLead: "Deep indigo, calm and restrained, so your attention stays on the words.",
-    cap1: "Selection: the popup appears by your cursor with IPA, definitions and examples; can be pinned",
-    cap2: "Review: in order or at random, definitions shown or hidden", cap3: "Memory · Vocabulary: one word per line, 25 per page",
+    cap1: "Selection: the popup appears by your cursor with IPA, definitions and examples",
+    cap2: "Screenshot: drag over any region, recognize the text locally, then translate",
+    cap3: "Always on top: pinned popups stay in front, several at once, each can be minimized",
+    cap4: "Vocabulary: one word per line, 25 per page",
+    cap5: "Learning: in order or at random, definitions shown or hidden",
+    cap6: "Settings: record hotkeys by pressing them, scale the window by percentage",
     useTitle: "How to use", useLead: "After install it lives in the tray. All three hotkeys are editable in settings — just press the combination you want.",
     thAction: "Action", thHotkey: "Default hotkey", u1: "Selection translation", u2: "Screenshot translation", u3: "Open main window",
     useNote: "To carry your data with the app, create a folder named <code>data</code> next to <code>light-translate.exe</code>; settings and vocabulary will live there.",
@@ -231,7 +242,7 @@ const I18N = {
     t4c: "Example sentences", t4v: "Tatoeba", t5c: "Screenshot OCR", t5v: "Tesseract with English and Simplified Chinese language data",
     foot1: "Code is released under the MIT license; dictionaries, sentences and models carry their own licenses. See ",
     footLink: "third-party notices", foot2: "YiJie · Translate it. Remember it.",
-    altIcon: "YiJie", altHero: "YiJie icon", altVocab: "YiJie main window", altPopup: "Selection popup", altLearn: "Review", altVocab2: "Memory · Vocabulary"
+    altIcon: "YiJie", altHero: "YiJie icon", altVocab: "YiJie main window", altSelection: "Selection popup", altOcr: "Screenshot translation", altPinned: "Pinned popups", altVocab2: "Vocabulary", altLearn: "Learning", altSettings: "Settings"
   }
 };
 

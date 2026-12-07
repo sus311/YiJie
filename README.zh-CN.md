@@ -44,9 +44,18 @@
 | 窗口缩放 | 以默认大小为基准，设置百分比，下限 85%，上限为屏幕可容纳的大小。可恢复默认设置，不影响词库。 |
 
 <p align="center">
-  <img src="docs/images/popup.png" width="32%" alt="划词浮窗" />
-  <img src="docs/images/vocabulary.png" width="32%" alt="记忆 · 词库" />
-  <img src="docs/images/learn.png" width="32%" alt="温习 · 学习" />
+  <img src="docs/images/shot-selection.png" width="49%" alt="划词浮窗" />
+  <img src="docs/images/shot-ocr.png" width="49%" alt="截图翻译" />
+</p>
+
+<p align="center">
+  <img src="docs/images/shot-pinned.png" width="49%" alt="置顶浮窗" />
+  <img src="docs/images/shot-vocabulary.png" width="49%" alt="词库" />
+</p>
+
+<p align="center">
+  <img src="docs/images/shot-learn.png" width="49%" alt="学习" />
+  <img src="docs/images/shot-settings.png" width="49%" alt="设置" />
 </p>
 
 ## 安装与使用

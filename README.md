@@ -44,9 +44,18 @@ English · [简体中文](README.zh-CN.md) · [Website](https://sus311.github.io
 | Window scale | A percentage relative to the default size, from 85% up to what the screen can hold. A reset button restores defaults and leaves the vocabulary untouched. |
 
 <p align="center">
-  <img src="docs/images/popup.png" width="32%" alt="Selection popup" />
-  <img src="docs/images/vocabulary.png" width="32%" alt="Memory · Vocabulary" />
-  <img src="docs/images/learn.png" width="32%" alt="Review · Learning" />
+  <img src="docs/images/shot-selection.png" width="49%" alt="Selection popup" />
+  <img src="docs/images/shot-ocr.png" width="49%" alt="Screenshot translation" />
+</p>
+
+<p align="center">
+  <img src="docs/images/shot-pinned.png" width="49%" alt="Always-on-top popups" />
+  <img src="docs/images/shot-vocabulary.png" width="49%" alt="Vocabulary" />
+</p>
+
+<p align="center">
+  <img src="docs/images/shot-learn.png" width="49%" alt="Learning" />
+  <img src="docs/images/shot-settings.png" width="49%" alt="Settings" />
 </p>
 
 ## Install and use

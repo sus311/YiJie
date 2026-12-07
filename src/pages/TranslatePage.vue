@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { NButton, NInput, NIcon, NRadioGroup, NRadioButton } from 'naive-ui'
-import { Language, Eraser } from '@vicons/tabler'
+import { Eraser } from '@vicons/tabler'
+import TranslateIcon from '../components/TranslateIcon.vue'
 import { emit } from '@tauri-apps/api/event'
 import ResultCard from '../components/ResultCard.vue'
 import { api, errText } from '../lib/api'
@@ -86,7 +87,7 @@ function onKey(e: KeyboardEvent) {
           清空
         </NButton>
         <NButton type="primary" size="small" :loading="loading" @click="query()">
-          <template #icon><NIcon :component="Language" /></template>
+          <template #icon><NIcon :component="TranslateIcon" /></template>
           查询
         </NButton>
       </div>

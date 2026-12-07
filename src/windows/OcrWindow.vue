@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { NButton, NIcon, NInput, NSpin } from 'naive-ui'
-import { X, Copy, Language, Crop } from '@vicons/tabler'
+import { X, Copy, Crop } from '@vicons/tabler'
+import TranslateIcon from '../components/TranslateIcon.vue'
 import { getCurrentWindow, monitorFromPoint } from '@tauri-apps/api/window'
 import { LogicalSize, PhysicalPosition, PhysicalSize } from '@tauri-apps/api/dpi'
 import { writeText } from '@tauri-apps/plugin-clipboard-manager'
@@ -324,7 +325,7 @@ onBeforeUnmount(() => {
             <NButton size="small" tertiary :disabled="ocrLoading" @click="reselect">重新框选</NButton>
             <div class="spacer" />
             <NButton size="small" type="primary" :disabled="!ocrText.trim()" @click="translateText">
-              <template #icon><NIcon :component="Language" /></template>
+              <template #icon><NIcon :component="TranslateIcon" /></template>
               翻译
             </NButton>
           </div>

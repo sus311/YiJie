@@ -164,7 +164,8 @@ function startDrag() {
 <template>
   <div ref="root" class="popup">
     <div class="titlebar" @mousedown="startDrag">
-      <span class="title">{{ pinned ? '已钉住' : '翻译' }}</span>
+      <NIcon v-if="pinned" class="pin-mark" :component="Pinned" aria-label="已置顶" />
+      <span class="title">翻译</span>
       <div class="spacer" />
       <NButton v-if="!pinned" quaternary circle size="tiny" aria-label="钉住" title="钉住（置顶保留）" @mousedown.stop @click="togglePin">
         <template #icon><NIcon :component="Pinned" /></template>
@@ -224,6 +225,11 @@ function startDrag() {
 .title {
   font-size: 13px;
   color: var(--text-2);
+}
+.pin-mark {
+  margin-right: 6px;
+  font-size: 15px;
+  color: var(--accent);
 }
 .source {
   display: flex;

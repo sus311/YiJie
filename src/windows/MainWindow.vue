@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import { NIcon } from 'naive-ui'
-import { Book, Copy, Language, Minus, School, Settings, Square, X } from '@vicons/tabler'
+import { Book, Copy, Minus, School, Settings, Square, X } from '@vicons/tabler'
+import TranslateIcon from '../components/TranslateIcon.vue'
 import { listen } from '@tauri-apps/api/event'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import logoUrl from '../assets/logo.png'
@@ -17,7 +18,7 @@ type Page = 'vocab' | 'translate' | 'learn' | 'settings'
 const page = ref<Page>('vocab')
 const navs: { key: Page; label: string; icon: typeof Book; bottom?: boolean }[] = [
   { key: 'vocab', label: '词库', icon: Book },
-  { key: 'translate', label: '翻译', icon: Language },
+  { key: 'translate', label: '翻译', icon: TranslateIcon },
   { key: 'learn', label: '学习', icon: School },
   { key: 'settings', label: '设置', icon: Settings, bottom: true },
 ]
