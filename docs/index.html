@@ -261,10 +261,11 @@ const I18N = {
 
 (function () {
   const btn = document.getElementById("langBtn");
-  let lang = "zh";
-  try { lang = localStorage.getItem("yijie-lang") === "en" ? "en" : "zh"; } catch (e) {}
+  let current = "zh";
+  try { current = localStorage.getItem("yijie-lang") === "en" ? "en" : "zh"; } catch (e) {}
 
   function apply(next) {
+    current = next;
     const d = I18N[next];
     document.documentElement.lang = next === "en" ? "en" : "zh-CN";
     document.title = d.title;
@@ -277,8 +278,8 @@ const I18N = {
     try { localStorage.setItem("yijie-lang", next); } catch (e) {}
   }
 
-  apply(lang);
-  btn.addEventListener("click", function () { apply(lang === "zh" ? "en" : "zh"); lang = document.documentElement.lang === "en" ? "en" : "zh"; });
+  apply(current);
+  btn.addEventListener("click", function () { apply(current === "zh" ? "en" : "zh"); });
 })();
 </script>
 </body>
