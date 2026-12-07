@@ -1,8 +1,11 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="132" alt="YiJie" />
-
-# YiJie · 译界
+<table>
+<tr>
+<td valign="middle"><img src="docs/images/icon.png" width="112" alt="YiJie" /></td>
+<td valign="middle"><h1>YiJie · 译界</h1></td>
+</tr>
+</table>
 
 **Open the gate. Hear two worlds.**
 
