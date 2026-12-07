@@ -1,11 +1,6 @@
 <div align="center">
 
-<table>
-<tr>
-<td valign="middle"><img src="docs/images/icon.png" width="112" alt="译界" /></td>
-<td valign="middle"><strong><big>译界</big></strong></td>
-</tr>
-</table>
+<img src="docs/images/wordmark-zh.png" width="300" alt="译界" />
 
 **开异界之门，听两界之音。**
 

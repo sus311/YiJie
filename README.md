@@ -1,11 +1,6 @@
 <div align="center">
 
-<table>
-<tr>
-<td valign="middle"><img src="docs/images/icon.png" width="112" alt="YiJie" /></td>
-<td valign="middle"><strong><big>YiJie · 译界</big></strong></td>
-</tr>
-</table>
+<img src="docs/images/wordmark.png" width="440" alt="YiJie · 译界" />
 
 **Open the gate. Hear two worlds.**
 
