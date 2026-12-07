@@ -3,7 +3,7 @@
 <table>
 <tr>
 <td valign="middle"><img src="docs/images/icon.png" width="112" alt="译界" /></td>
-<td valign="middle"><span style="font-size:30px;font-weight:700;letter-spacing:1px">译界</span></td>
+<td valign="middle"><strong><big>译界</big></strong></td>
 </tr>
 </table>
 
