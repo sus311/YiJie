@@ -5,7 +5,6 @@
 # YiJie · 译界
 
 **Open the gate. Hear two worlds.**
-*开异界之门，听两界之音。*
 
 Translate it. Remember it. An offline selection translator and vocabulary notebook for Windows. It translates between English and Chinese in both directions, and supports only these two languages. No network, no account, no API.
 
