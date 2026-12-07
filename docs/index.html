@@ -11,46 +11,45 @@
 <link rel="icon" href="images/icon.png">
 <style>
   :root {
-    --bg: #0d0d12;
-    --bg-soft: #14141b;
-    --text: #eceaf2;
-    --muted: #a8a5b4;
-    --faint: #8e8b9b;
-    --line: rgba(214, 208, 230, .10);
-    --line-soft: rgba(214, 208, 230, .06);
-    --accent: #bdb5ce;
-    --accent-dim: rgba(189, 181, 206, .10);
+    --bg: #15141d;
+    --bg-soft: #1d1c27;
+    --text: #f0eef6;
+    --muted: #b9b5c8;
+    --faint: #9a96a9;
+    --line: rgba(220, 214, 236, .12);
+    --line-soft: rgba(220, 214, 236, .07);
+    --accent: #c8bfdd;
+    --accent-dim: rgba(200, 191, 221, .10);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0; color: var(--text); line-height: 1.85;
     font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-    background: radial-gradient(ellipse 120% 85% at 50% -10%, #17161e 0%, #0f0f15 52%, #0a0a0e 100%) fixed;
+    background: radial-gradient(ellipse 120% 85% at 50% -10%, #262334 0%, #1a1925 52%, #131219 100%) fixed;
     min-height: 100vh; overflow-x: hidden;
   }
   /* 一团柔和雾光：低饱和灰紫，边缘全模糊，缓慢明暗呼吸 */
   .mist {
     position: fixed; z-index: 0; pointer-events: none;
-    top: -12vh; left: 50%; margin-left: -min(540px, 60vw);
-    width: min(1080px, 120vw); height: 860px; border-radius: 50%;
+    top: -14vh; left: 50%; margin-left: -min(560px, 62vw);
+    width: min(1120px, 124vw); height: 900px; border-radius: 50%;
     background: radial-gradient(ellipse at 50% 42%,
-      rgba(146, 136, 172, .22) 0%,
-      rgba(126, 118, 152, .10) 42%,
-      rgba(110, 104, 134, .03) 66%,
+      rgba(168, 158, 198, .40) 0%,
+      rgba(146, 136, 178, .22) 38%,
+      rgba(120, 112, 148, .08) 62%,
       transparent 78%);
-    filter: blur(100px);
-    animation: breathe 22s ease-in-out infinite alternate;
+    filter: blur(88px);
+    animation: breathe 18s ease-in-out infinite alternate;
   }
   @keyframes breathe {
-    from { opacity: .38; transform: scale(.96); }
-    to   { opacity: .92; transform: scale(1.07); }
+    from { opacity: .55; transform: scale(.96); }
+    to   { opacity: 1; transform: scale(1.08); }
   }
   .wrap { position: relative; z-index: 1; max-width: 940px; margin: 0 auto; padding: 0 26px; }
   a { color: var(--accent); text-decoration: none; }
   nav { display: flex; align-items: center; gap: 20px; padding: 30px 0; font-size: 14px; }
-  nav .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 15px; letter-spacing: 3px; }
-  nav .brand img { width: 26px; height: 26px; border-radius: 7px; opacity: .82; }
+  nav .brand { display: flex; align-items: center; color: var(--text); font-size: 15px; letter-spacing: 3px; }
   nav .links { display: flex; gap: 24px; color: var(--muted); }
   nav .links a { color: var(--muted); transition: color .25s; }
   nav .links a:hover { color: var(--text); }
@@ -58,11 +57,16 @@
   .lang { background: transparent; border: 1px solid var(--line); border-radius: 7px; color: var(--faint); padding: 5px 12px; cursor: pointer; font-size: 12.5px; font-family: inherit; letter-spacing: 1px; transition: color .25s, border-color .25s; }
   .lang:hover { color: var(--text); border-color: var(--accent-dim); }
 
-  /* Hero：大面积留白，只有文字 */
-  .hero { padding: 132px 0 150px; }
-  .hero h1 { margin: 0; font-size: clamp(58px, 9vw, 88px); font-weight: 300; letter-spacing: 16px; line-height: 1.15; }
-  .hero .slogan { margin: 34px 0 0; font-size: 21px; font-weight: 400; letter-spacing: 4px; color: var(--accent); }
-  .hero .sub { margin: 30px 0 0; color: var(--muted); font-size: 15.5px; max-width: 600px; }
+  /* Hero：大图标为主视觉，带柔光与缓慢浮动；品牌字已在导航，不再重复放大 */
+  .hero { padding: 108px 0 132px; }
+  .hero .icon {
+    display: block; width: 168px; height: 168px; border-radius: 40px;
+    box-shadow: 0 0 0 1px rgba(200,191,221,.12), 0 18px 70px rgba(158,146,198,.30), 0 0 110px rgba(150,138,190,.20);
+    animation: float 7s ease-in-out infinite;
+  }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .hero .slogan { margin: 40px 0 0; font-size: 23px; font-weight: 400; letter-spacing: 4px; color: var(--accent); }
+  .hero .sub { margin: 26px 0 0; color: var(--muted); font-size: 15.5px; max-width: 600px; }
   .hero .tagline { margin: 10px 0 0; color: var(--faint); font-size: 13.5px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 46px; }
   .btn { padding: 12px 24px; border-radius: 7px; font-size: 14px; letter-spacing: 1px; border: 1px solid var(--line); color: var(--text); transition: background .25s, border-color .25s; }
@@ -109,8 +113,8 @@
 
   @media (max-width: 820px) {
     nav .links { gap: 14px; }
-    .hero { padding: 90px 0 100px; }
-    .hero h1 { letter-spacing: 10px; }
+    .hero { padding: 80px 0 96px; }
+    .hero .icon { width: 128px; height: 128px; border-radius: 30px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .stat:nth-child(2) { border-right: 0; }
     .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
@@ -118,7 +122,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
-    .mist { animation: none; opacity: .65; }
+    .mist { animation: none; opacity: .8; }
+    .hero .icon { animation: none; }
   }
 </style>
 </head>
@@ -126,7 +131,7 @@
 <div class="mist" aria-hidden="true"></div>
 <div class="wrap">
   <nav>
-    <a class="brand" href="#"><img src="images/icon.png" alt="译界" data-alt-k="altIcon"><span data-k="brand">译界</span></a>
+    <a class="brand" href="#"><span data-k="brand">译界</span></a>
     <span class="space"></span>
     <span class="links">
       <a href="#features" data-k="navFeatures">特点</a>
@@ -138,7 +143,7 @@
   </nav>
 
   <header class="hero reveal">
-    <h1 data-k="heroTitle">译界</h1>
+    <img class="icon" src="images/icon.png" alt="译界图标" data-alt-k="altHero">
     <p class="slogan" data-k="slogan">开异界之门，听两界之音。</p>
     <p class="sub" data-k="sub">翻译它，记住它。选中文字按下快捷键，译文就在光标旁；译过的词一键收藏，空闲时慢慢温习。<br>英译中、中译英，只做这两种语言。完全离线，不联网。</p>
     <p class="tagline" data-k="tagline">轻、快、顺手，常驻托盘，几乎不占资源。</p>
@@ -232,7 +237,6 @@ const I18N = {
     description: "离线运行的 Windows 划词翻译与词汇本，支持英译中和中译英。Offline English-Chinese translator for Windows.",
     ogTitle: "译界 YiJie", ogDesc: "开异界之门，听两界之音。离线运行的 Windows 划词翻译与词汇本，不联网，无需 API。",
     brand: "译界", navFeatures: "特点", navScreens: "界面", navUse: "使用",
-    heroTitle: "译界",
     slogan: "开异界之门，听两界之音。",
     sub: "翻译它，记住它。选中文字按下快捷键，译文就在光标旁；译过的词一键收藏，空闲时慢慢温习。<br>英译中、中译英，只做这两种语言。完全离线，不联网。",
     tagline: "轻、快、顺手，常驻托盘，几乎不占资源。",
@@ -264,14 +268,13 @@ const I18N = {
     t1c: "翻译模型", t1v: "Argos Translate 的 OPUS-MT 英中与中英模型，int8 量化", t2c: "推理引擎", t2v: "CTranslate2、SentencePiece",
     t3c: "词典与音标", t3v: "ECDICT，音标统一为英式国际音标", t4c: "例句", t4v: "Tatoeba", t5c: "截图识别", t5v: "Tesseract，使用英文和简体中文语言包",
     foot1: "代码以 MIT 许可发布，词典、例句和模型各有自己的许可，详见", footLink: "第三方许可", foot2: "译界 · 开异界之门，听两界之音。",
-    altIcon: "译界"
+    altHero: "译界图标"
   },
   en: {
     title: "YiJie · Offline English-Chinese Translation",
     description: "An offline selection translator and vocabulary notebook for Windows. English ⇄ Chinese, no API needed.",
     ogTitle: "YiJie · 译界", ogDesc: "Open the gate. Hear two worlds. An offline selection translator and vocabulary notebook for Windows.",
     brand: "YiJie", navFeatures: "Features", navScreens: "Screens", navUse: "How to use",
-    heroTitle: "YiJie",
     slogan: "Open the gate. Hear two worlds.",
     sub: "Translate it. Remember it. Select text, press a hotkey, and the translation appears by your cursor; save a word with one click and review it later.<br>English ⇄ Chinese, and only these two languages for now. Fully offline, no network needed.",
     tagline: "Light, fast, always at hand — lives in your tray and barely uses a resource.",
@@ -304,7 +307,7 @@ const I18N = {
     t3c: "Dictionary & IPA", t3v: "ECDICT, IPA normalized to British pronunciation", t4c: "Example sentences", t4v: "Tatoeba", t5c: "Screenshot OCR", t5v: "Tesseract with English and Simplified Chinese language data",
     foot1: "Code is released under the MIT license; dictionaries, sentences and models carry their own licenses. See ",
     footLink: "third-party notices", foot2: "YiJie · Open the gate. Hear two worlds.",
-    altIcon: "YiJie"
+    altHero: "YiJie icon"
   }
 };
 
