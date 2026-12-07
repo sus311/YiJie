@@ -4,9 +4,10 @@
 
 # YiJie · 译界
 
-**Translate it. Remember it.**
+**Open the gate. Hear two worlds.**
+*开异界之门，听两界之音。*
 
-An offline selection translator and vocabulary notebook for Windows. It translates between English and Chinese in both directions, and supports only these two languages. No network, no account, no API.
+Translate it. Remember it. An offline selection translator and vocabulary notebook for Windows. It translates between English and Chinese in both directions, and supports only these two languages. No network, no account, no API.
 
 English · [简体中文](README.zh-CN.md) · [Website](https://sus311.github.io/YiJie/)
 
