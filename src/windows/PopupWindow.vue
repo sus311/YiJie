@@ -13,6 +13,8 @@ import ResultCard from '../components/ResultCard.vue'
 
 const win = getCurrentWindow()
 const pinned = win.label.startsWith('popup-pinned-')
+// 钉住的窗口可以随时取消或恢复置顶；窗口本身保留，直到手动关闭。
+const alwaysOnTop = ref(true)
 document.documentElement.classList.add('popup-window')
 const text = ref('')
 const response = ref<QueryResponse | null>(null)
@@ -23,6 +25,9 @@ const root = ref<HTMLElement | null>(null)
 let unlisten: (() => void) | null = null
 let request = 0
 let closing = false
+// 点击钉住后，原浮窗要保留到新窗口渲染完成，期间失去焦点也不能关闭。
+let pinning = false
+let pinReadyNotified = false
 
 async function query(t: string, force = false) {
   if (!t) return
@@ -38,6 +43,11 @@ async function query(t: string, force = false) {
     if (current === request) error.value = errText(e)
   } finally {
     if (current === request) loading.value = false
+  }
+  if (pinned && current === request && !pinReadyNotified) {
+    pinReadyNotified = true
+    await fitHeight().catch((problem) => console.warn(problem))
+    await api.popupPinnedReady()
   }
 }
 
@@ -83,11 +93,20 @@ async function collect() {
 }
 
 async function togglePin() {
+  pinning = true
   try {
     await api.pinPopup(text.value, `翻译 - ${text.value.slice(0, 30)}`)
+    // 新窗口通知就绪后会关闭本窗口；万一没有通知，几秒后自行关闭。
+    setTimeout(close, 4000)
   } catch (e) {
+    pinning = false
     message.error(errText(e))
   }
+}
+
+async function toggleAlwaysOnTop() {
+  alwaysOnTop.value = !alwaysOnTop.value
+  await win.setAlwaysOnTop(alwaysOnTop.value)
 }
 
 async function openEntry(id: string) {
@@ -137,7 +156,7 @@ onMounted(async () => {
   let hasFocused = false
   const un1 = await win.onFocusChanged(({ payload: focused }) => {
     if (focused) hasFocused = true
-    else if (hasFocused && !pinned) close()
+    else if (hasFocused && !pinned && !pinning) close()
   })
   hasFocused = hasFocused || await win.isFocused()
   const un2 = await listen('popup-request', () => loadPending())
@@ -164,7 +183,21 @@ function startDrag() {
 <template>
   <div ref="root" class="popup">
     <div class="titlebar" @mousedown="startDrag">
-      <NIcon v-if="pinned" class="pin-mark" :component="Pinned" aria-label="已置顶" />
+      <NButton
+        v-if="pinned"
+        class="pin-toggle"
+        :class="{ on: alwaysOnTop }"
+        quaternary
+        circle
+        size="tiny"
+        :aria-label="alwaysOnTop ? '取消置顶' : '置顶'"
+        :aria-pressed="alwaysOnTop"
+        :title="alwaysOnTop ? '已置顶，点击取消置顶' : '点击置顶'"
+        @mousedown.stop
+        @click="toggleAlwaysOnTop"
+      >
+        <template #icon><NIcon :component="Pinned" /></template>
+      </NButton>
       <span class="title">翻译</span>
       <div class="spacer" />
       <NButton v-if="!pinned" quaternary circle size="tiny" aria-label="钉住" title="钉住（置顶保留）" @mousedown.stop @click="togglePin">
@@ -226,9 +259,11 @@ function startDrag() {
   font-size: 13px;
   color: var(--text-2);
 }
-.pin-mark {
-  margin-right: 6px;
-  font-size: 15px;
+.pin-toggle {
+  margin-right: 4px;
+  color: var(--text-2);
+}
+.pin-toggle.on {
   color: var(--accent);
 }
 .source {

@@ -4,6 +4,7 @@ import { Trash, Copy, ChevronLeft, ChevronRight } from '@vicons/tabler'
 import { writeText } from '@tauri-apps/plugin-clipboard-manager'
 import type { WordEntry } from '../lib/types'
 import { message, dialog } from '../lib/feedback'
+import { formatMeaning } from '../lib/meaning'
 
 const props = defineProps<{ entry: WordEntry | null }>()
 const emit = defineEmits<{
@@ -42,7 +43,7 @@ function confirmDelete() {
       </div>
       <div class="section">
         <div class="label">中文释义</div>
-        <div class="meaning">{{ entry.meaning }}</div>
+        <div class="meaning">{{ formatMeaning(entry.meaning) }}</div>
       </div>
       <div v-if="entry.examples.length" class="section">
         <div class="label">例句</div>

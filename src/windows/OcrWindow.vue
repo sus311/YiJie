@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { NButton, NIcon, NInput, NSpin } from 'naive-ui'
-import { X, Copy, Crop } from '@vicons/tabler'
+import { X, Copy, Crop, ChevronDown, ChevronUp, ArrowsMaximize, ArrowsMinimize } from '@vicons/tabler'
 import TranslateIcon from '../components/TranslateIcon.vue'
 import { getCurrentWindow, monitorFromPoint } from '@tauri-apps/api/window'
 import { LogicalSize, PhysicalPosition, PhysicalSize } from '@tauri-apps/api/dpi'
@@ -33,15 +33,70 @@ const captureError = ref<string | null>(null)
 const regionError = ref<string | null>(null)
 const lastQuery = ref('')
 const content = ref<HTMLElement | null>(null)
+// 原文默认折叠，译文直接占满面板；识别失败时才自动展开，方便手动输入。
+const originalOpen = ref(false)
+const enlarged = ref(false)
 let request = 0
 let selectedText = ''
 let closing = false
 let contentObserver: ResizeObserver | undefined
+let unlistenResize: (() => void) | undefined
 
-const PANEL_WIDTH = 450
+const DEFAULT_PANEL_WIDTH = 450
+const PANEL_MIN_WIDTH = 360
 const PANEL_MIN_HEIGHT = 260
+const ENLARGED_SHARE = 0.7
+const WIDTH_STORAGE_KEY = 'ocr-panel-width'
 // 标题栏 36px + 正文上下内边距 20px + 边框 2px
 const PANEL_CHROME_HEIGHT = 58
+
+// 面板宽度由用户调整后会记住；高度仍随内容自动适应，直到用户手动拖动窗口。
+let panelWidth = Number(localStorage.getItem(WIDTH_STORAGE_KEY)) || DEFAULT_PANEL_WIDTH
+let userSized = false
+let ignoreResizeUntil = 0
+let sizeBeforeEnlarge: { width: number; height: number } | null = null
+
+async function setPanelSize(width: number, height: number) {
+  ignoreResizeUntil = Date.now() + 400
+  await win.setSize(new LogicalSize(Math.round(width), Math.round(height)))
+}
+
+async function onUserResized() {
+  if (Date.now() < ignoreResizeUntil || mode.value !== 'result') return
+  userSized = true
+  const size = (await win.innerSize()).toLogical(await win.scaleFactor())
+  panelWidth = Math.max(PANEL_MIN_WIDTH, Math.round(size.width))
+  localStorage.setItem(WIDTH_STORAGE_KEY, String(panelWidth))
+}
+
+// 放大到工作区的 70%，再点一次还原。
+async function toggleEnlarge() {
+  const pos = await win.outerPosition()
+  const monitor = await monitorFromPoint(pos.x + 1, pos.y + 1)
+  if (!monitor) return
+  const scale = monitor.scaleFactor
+  const { position, size } = monitor.workArea
+  userSized = true
+  if (enlarged.value && sizeBeforeEnlarge) {
+    await setPanelSize(sizeBeforeEnlarge.width, sizeBeforeEnlarge.height)
+    enlarged.value = false
+    return
+  }
+  const current = (await win.innerSize()).toLogical(scale)
+  sizeBeforeEnlarge = { width: current.width, height: current.height }
+  const width = (size.width / scale) * ENLARGED_SHARE
+  const height = (size.height / scale) * ENLARGED_SHARE
+  await setPanelSize(width, height)
+  const x = position.x + (size.width - width * scale) / 2
+  const y = position.y + (size.height - height * scale) / 2
+  await win.setPosition(new PhysicalPosition(Math.round(x), Math.round(y)))
+  enlarged.value = true
+}
+
+function startResize() {
+  userSized = true
+  void win.startResizeDragging('SouthEast')
+}
 
 const selStyle = computed(() => ({
   left: `${rect.value.x}px`,
@@ -114,6 +169,7 @@ async function recognize() {
   ocrText.value = ''
   selectedText = ''
   recognitionError.value = ''
+  originalOpen.value = false
   request++
   response.value = null
   error.value = null
@@ -124,16 +180,20 @@ async function recognize() {
     if (closing) return
     ocrText.value = text
     if (text) void doQuery(text)
-    else recognitionError.value = '未识别到文字，可以切换语言、手动修改或重新框选。'
+    else {
+      recognitionError.value = '未识别到文字，可以切换语言、手动修改或重新框选。'
+      originalOpen.value = true
+    }
   } catch (e) {
     recognitionError.value = `截图识别失败：${errText(e)}`
+    originalOpen.value = true
   } finally {
     ocrLoading.value = false
   }
 }
 
 async function enterPanel(cx: number, cy: number) {
-  const width = 450
+  const width = panelWidth
   const height = 365
   const monitor = await monitorFromPoint(cx, cy)
   if (monitor) {
@@ -142,12 +202,17 @@ async function enterPanel(cx: number, cy: number) {
     const h = Math.min(Math.round(height * monitor.scaleFactor), size.height)
     const x = Math.max(position.x, Math.min(cx - w / 2, position.x + size.width - w))
     const y = Math.max(position.y, Math.min(cy - h / 2, position.y + size.height - h))
+    ignoreResizeUntil = Date.now() + 400
     await win.setSize(new PhysicalSize(w, h))
     await win.setPosition(new PhysicalPosition(Math.round(x), Math.round(y)))
   } else {
-    await win.setSize(new LogicalSize(width, height))
+    await setPanelSize(width, height)
   }
   await win.setAlwaysOnTop(false)
+  await win.setResizable(true)
+  await win.setMinSize(new LogicalSize(PANEL_MIN_WIDTH, PANEL_MIN_HEIGHT))
+  userSized = false
+  enlarged.value = false
 }
 
 function changeLanguage(event: Event) {
@@ -158,13 +223,14 @@ function changeLanguage(event: Event) {
 // 面板高度跟随内容：整段译文都能直接看到，不用滚动。内容超过屏幕时才出现滚动条。
 async function fitPanel() {
   const el = content.value
-  if (!el || closing || mode.value !== 'result') return
+  if (!el || closing || mode.value !== 'result' || userSized) return
   const pos = await win.outerPosition()
   const monitor = await monitorFromPoint(pos.x + 1, pos.y + 1)
   const scale = monitor?.scaleFactor ?? 1
   const maxHeight = monitor ? Math.floor(monitor.workArea.size.height / scale) : 800
   const height = Math.max(PANEL_MIN_HEIGHT, Math.min(el.offsetHeight + PANEL_CHROME_HEIGHT, maxHeight))
-  await win.setSize(new LogicalSize(PANEL_WIDTH, height))
+  const width = (await win.innerSize()).toLogical(scale).width
+  await setPanelSize(width, height)
   if (monitor) {
     const { position, size } = monitor.workArea
     const bottomLimit = position.y + size.height - height * scale
@@ -270,6 +336,7 @@ async function reselect() {
   const s = shot.value
   if (!s) return
   await win.setAlwaysOnTop(true)
+  await win.setMinSize(null)
   await win.setResizable(false)
   await win.setPosition(new PhysicalPosition(s.origin_x, s.origin_y))
   await win.setSize(new PhysicalSize(s.width, s.height))
@@ -287,6 +354,7 @@ function onKey(e: KeyboardEvent) {
 
 onMounted(async () => {
   window.addEventListener('keydown', onKey)
+  unlistenResize = await win.onResized(() => void onUserResized())
   try {
     const [screen, config] = await Promise.all([api.screenshot.take(), api.getConfig()])
     ocrLang.value = config.source_language === 'zh' ? 'chi_sim' : 'eng'
@@ -299,6 +367,7 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
   contentObserver?.disconnect()
+  unlistenResize?.()
 })
 </script>
 
@@ -327,6 +396,16 @@ onBeforeUnmount(() => {
         <header class="titlebar" title="拖动标题栏移动窗口" data-tauri-drag-region>
           <span class="title" data-tauri-drag-region>截图翻译</span>
           <div class="spacer" data-tauri-drag-region />
+          <NButton
+            quaternary
+            circle
+            size="tiny"
+            :aria-label="enlarged ? '还原' : '放大'"
+            :title="enlarged ? '还原窗口大小' : '放大窗口'"
+            @click="toggleEnlarge"
+          >
+            <template #icon><NIcon :component="enlarged ? ArrowsMinimize : ArrowsMaximize" /></template>
+          </NButton>
           <NButton quaternary circle size="tiny" aria-label="关闭" @click="close">
             <template #icon><NIcon :component="X" /></template>
           </NButton>
@@ -344,29 +423,6 @@ onBeforeUnmount(() => {
             </div>
             <p v-if="ocrLoading" class="status" role="status"><NSpin size="small" /> 正在离线识别</p>
             <p v-else-if="recognitionError" class="status" role="status">{{ recognitionError }}</p>
-            <div @select="rememberSelection">
-              <NInput
-                v-model:value="ocrText"
-                type="textarea"
-                aria-label="识别文字"
-                placeholder="识别文字"
-                :disabled="ocrLoading"
-                :autosize="{ minRows: 2, maxRows: 6 }"
-                @update:value="selectedText = ''"
-              />
-            </div>
-            <div class="actions">
-              <NButton size="small" tertiary :disabled="!ocrText.trim()" @click="copyText">
-                <template #icon><NIcon :component="Copy" /></template>
-                复制原文
-              </NButton>
-              <NButton size="small" tertiary :disabled="ocrLoading" @click="reselect">重新框选</NButton>
-              <div class="spacer" />
-              <NButton size="small" type="primary" :disabled="!ocrText.trim()" @click="translateText">
-                <template #icon><NIcon :component="TranslateIcon" /></template>
-                翻译
-              </NButton>
-            </div>
             <ResultCard
               v-if="response || loading || error"
               :response="response"
@@ -378,8 +434,41 @@ onBeforeUnmount(() => {
               @retry="doQuery(lastQuery)"
               @requery="doQuery(lastQuery, true)"
             />
+            <div class="actions">
+              <NButton
+                size="small"
+                quaternary
+                :aria-expanded="originalOpen"
+                @click="originalOpen = !originalOpen"
+              >
+                <template #icon><NIcon :component="originalOpen ? ChevronUp : ChevronDown" /></template>
+                原文
+              </NButton>
+              <div class="spacer" />
+              <NButton size="small" tertiary :disabled="!ocrText.trim()" @click="copyText">
+                <template #icon><NIcon :component="Copy" /></template>
+                复制原文
+              </NButton>
+              <NButton size="small" tertiary :disabled="ocrLoading" @click="reselect">重新框选</NButton>
+              <NButton size="small" type="primary" :disabled="!ocrText.trim()" @click="translateText">
+                <template #icon><NIcon :component="TranslateIcon" /></template>
+                翻译
+              </NButton>
+            </div>
+            <div v-if="originalOpen" @select="rememberSelection">
+              <NInput
+                v-model:value="ocrText"
+                type="textarea"
+                aria-label="识别文字"
+                placeholder="识别文字"
+                :disabled="ocrLoading"
+                :autosize="{ minRows: 2 }"
+                @update:value="selectedText = ''"
+              />
+            </div>
           </div>
         </div>
+        <div class="grip" title="拖动调整窗口大小" aria-hidden="true" @pointerdown.prevent="startResize"></div>
       </div>
     </template>
   </div>
@@ -520,5 +609,19 @@ select {
   object-fit: contain;
   border: 1px solid var(--border);
   border-radius: 5px;
+}
+.grip {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, var(--text-2) 50%, var(--text-2) 56%, transparent 56%,
+    transparent 68%, var(--text-2) 68%, var(--text-2) 74%, transparent 74%);
+  opacity: 0.55;
+}
+.grip:hover {
+  opacity: 1;
 }
 </style>

@@ -26,6 +26,7 @@ export const api = {
   openPopupWithText: (text: string) => invoke<void>('open_popup_with_text', { text }),
   showMain: () => invoke<void>('show_main_window'),
   pinPopup: (text: string, title: string) => invoke<void>('pin_popup', { text, title }),
+  popupPinnedReady: () => invoke<void>('popup_pinned_ready'),
   openLearnMini: () => invoke<void>('open_learn_mini'),
 
   vocabulary: {

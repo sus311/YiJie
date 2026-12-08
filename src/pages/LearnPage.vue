@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Eye, EyeOff, PictureInPicture } from '@vicon
 import { loadWords } from '../lib/store'
 import { useLearnDeck, type LearnMode } from '../lib/learnDeck'
 import { api } from '../lib/api'
+import { formatMeaning } from '../lib/meaning'
 
 const hideMeaning = ref(true)
 const revealed = ref(false)
@@ -84,7 +85,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
       <div class="meaning-area">
         <template v-if="revealed">
-          <div class="meaning">{{ current.meaning }}</div>
+          <div class="meaning">{{ formatMeaning(current.meaning) }}</div>
           <div v-for="(ex, i) in current.examples" :key="i" class="example">
             <div class="en">{{ ex.english }}</div>
             <div v-if="ex.chinese" class="zh">{{ ex.chinese }}</div>

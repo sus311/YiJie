@@ -444,8 +444,8 @@ pub fn show_main_window(app: AppHandle) {
     crate::show_main(&app);
 }
 
-/// 钉住当前浮窗：克隆成独立置顶窗口（label 唯一），可最小化可关闭，超出上限时最早的自动关闭。
-/// 当前浮窗随后关闭，翻译内容通过 pending_popup 传给新窗口。
+/// 钉住当前浮窗：在原位置按原大小克隆成独立置顶窗口（label 唯一），可最小化可关闭，超出上限时最早的自动关闭。
+/// 翻译内容通过 pending_popup 传给新窗口。原浮窗保留到新窗口渲染完成（popup_pinned_ready），避免中间出现空白闪烁。
 /// 必须是 async：Windows 上同步 command 里创建 WebView 窗口会死锁（Tauri 官方文档说明）。
 #[tauri::command]
 pub async fn pin_popup(app: AppHandle, window: tauri::WebviewWindow, text: String, title: String) -> AppResult<()> {
@@ -457,32 +457,41 @@ pub async fn pin_popup(app: AppHandle, window: tauri::WebviewWindow, text: Strin
     let label = format!("popup-pinned-{ts}");
 
     let pos = window.outer_position().unwrap_or_default();
+    let scale = window.scale_factor().unwrap_or(1.0);
+    let size = window.inner_size().map(|s| (s.width as f64 / scale, s.height as f64 / scale)).unwrap_or((480.0, 320.0));
     if let Ok(mut pending) = app.state::<AppState>().pending_popup.lock() {
         *pending = Some(crate::state::PendingPopup { text: Some(text), error: None, cursor_x: pos.x, cursor_y: pos.y });
     }
     // 新独立窗口：置顶、可最小化、进任务栏分组
     tauri::WebviewWindowBuilder::new(&app, &label, tauri::WebviewUrl::App("index.html".into()))
         .title(&title)
-        .inner_size(480.0, 320.0)
+        .inner_size(size.0, size.1)
         .decorations(false)
         .transparent(true)
         .shadow(false)
         .always_on_top(true)
         .resizable(false)
         .skip_taskbar(false)
+        .focused(false)
         .visible(false)
         .build()
         .and_then(|w| {
             w.set_position(tauri::PhysicalPosition::new(pos.x, pos.y))?;
-            w.show()?;
-            w.set_focus()
+            w.show()
         })
         .map_err(|e| AppError::msg(e.to_string()))?;
 
     crate::register_pinned_popup(&app, label);
-    // 关闭原浮窗
-    let _ = window.close();
     Ok(())
+}
+
+/// 钉住的新窗口渲染完成后调用：把它拉到前台，并关闭被它替换的原浮窗。
+#[tauri::command]
+pub fn popup_pinned_ready(app: AppHandle, window: tauri::WebviewWindow) {
+    let _ = window.set_focus();
+    if let Some(original) = app.get_webview_window("popup") {
+        let _ = original.close();
+    }
 }
 
 /// 学习小窗：置顶的小窗口，放在屏幕旁边背单词。已存在时只拉到前台。

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { NButton, NIcon, NTag, NSpin, NTooltip } from 'naive-ui'
-import { Star, Refresh, Copy } from '@vicons/tabler'
+import { Star, Refresh, Copy, ChevronDown, ChevronUp } from '@vicons/tabler'
 import { writeText } from '@tauri-apps/plugin-clipboard-manager'
 import type { QueryResponse } from '../lib/types'
 import { message } from '../lib/feedback'
+import { formatMeaning } from '../lib/meaning'
 
 const props = defineProps<{
   response: QueryResponse | null
@@ -25,6 +26,12 @@ const isWord = computed(() => props.response?.lookup.kind === 'word')
 const wordEntry = computed(() => {
   const l = props.response?.lookup
   return l?.kind === 'word' ? l : null
+})
+
+// 例句默认收起，需要时再展开。每次换成新的查询结果都重新收起。
+const examplesOpen = ref(false)
+watch(() => props.response, () => {
+  examplesOpen.value = false
 })
 
 async function copy(text: string) {
@@ -72,13 +79,25 @@ async function copy(text: string) {
             收藏
           </NButton>
         </div>
-        <div class="meaning">{{ wordEntry.meaning }}</div>
-        <div v-if="wordEntry.examples.length" class="examples">
-          <div v-for="(ex, i) in wordEntry.examples" :key="i" class="example">
-            <div class="en">{{ ex.english }}</div>
-            <div v-if="ex.chinese" class="zh secondary">{{ ex.chinese }}</div>
+        <div class="meaning">{{ formatMeaning(wordEntry.meaning) }}</div>
+        <template v-if="wordEntry.examples.length">
+          <NButton
+            class="examples-toggle"
+            quaternary
+            size="tiny"
+            :aria-expanded="examplesOpen"
+            @click="examplesOpen = !examplesOpen"
+          >
+            <template #icon><NIcon :component="examplesOpen ? ChevronUp : ChevronDown" /></template>
+            {{ examplesOpen ? '收起例句' : `例句（${wordEntry.examples.length}）` }}
+          </NButton>
+          <div v-if="examplesOpen" class="examples">
+            <div v-for="(ex, i) in wordEntry.examples" :key="i" class="example">
+              <div class="en">{{ ex.english }}</div>
+              <div v-if="ex.chinese" class="zh secondary">{{ ex.chinese }}</div>
+            </div>
           </div>
-        </div>
+        </template>
         <div class="actions">
           <NTooltip trigger="hover">
             <template #trigger>
@@ -98,7 +117,7 @@ async function copy(text: string) {
           <div class="word phrase">{{ response.lookup.text }}</div>
           <NTag size="small" :bordered="false" round>短语</NTag>
         </div>
-        <div class="meaning">{{ response.lookup.meaning }}</div>
+        <div class="meaning">{{ formatMeaning(response.lookup.meaning) }}</div>
         <div v-if="response.lookup.note" class="note secondary">{{ response.lookup.note }}</div>
         <div class="actions">
           <NButton quaternary size="tiny" @click="copy(response.lookup.text)">复制原文</NButton>
@@ -176,6 +195,10 @@ async function copy(text: string) {
   padding: 8px 12px;
   background: var(--bg);
   border-radius: 6px;
+}
+.examples-toggle {
+  align-self: flex-start;
+  margin: -4px 0 0 -6px;
 }
 .example .en {
   color: var(--text);

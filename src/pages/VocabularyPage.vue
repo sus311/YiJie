@@ -6,6 +6,7 @@ import WordDetail from '../components/WordDetail.vue'
 import { store, selectedWord, loadWords } from '../lib/store'
 import { api, errText } from '../lib/api'
 import { message } from '../lib/feedback'
+import { formatMeaning } from '../lib/meaning'
 
 const PAGE_SIZE = 25
 const keyword = ref('')
@@ -35,7 +36,7 @@ watch(keyword, () => {
 })
 
 function firstSense(meaning: string) {
-  return meaning.split('\n')[0]
+  return formatMeaning(meaning.split('\n')[0])
 }
 
 const detailOpen = ref(false)

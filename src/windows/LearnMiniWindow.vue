@@ -5,6 +5,7 @@ import { ArrowsRight, ArrowsShuffle, ChevronLeft, ChevronRight, Minus, X } from 
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { loadWords } from '../lib/store'
 import { useLearnDeck } from '../lib/learnDeck'
+import { formatMeaning } from '../lib/meaning'
 
 const win = getCurrentWindow()
 const revealed = ref(false)
@@ -52,7 +53,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       <div class="word">{{ current.word }}</div>
       <div class="phonetic">{{ current.phonetic }}</div>
       <div class="meaning" :class="{ hidden: !revealed }">
-        {{ revealed ? current.meaning : '点击显示释义' }}
+        {{ revealed ? formatMeaning(current.meaning) : '点击显示释义' }}
       </div>
     </div>
     <div class="nav">

@@ -118,6 +118,7 @@ pub fn run() {
             commands::show_main_window,
             commands::open_popup_with_text,
             commands::pin_popup,
+            commands::popup_pinned_ready,
             commands::open_learn_mini,
         ])
         .setup(|app| {
