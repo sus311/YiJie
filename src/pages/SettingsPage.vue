@@ -70,7 +70,8 @@ async function saveAll() {
   saving.value = true
   try {
     cfg.value = await api.saveConfig(JSON.parse(JSON.stringify(cfg.value)))
-    if (store.init) store.init.config = cfg.value
+    // 主窗口底部的快捷键提示读取 store.init.config。存一份副本，没保存的改动不会提前显示在提示里。
+    if (store.init) store.init.config = JSON.parse(JSON.stringify(cfg.value))
     message.success('设置已保存')
   } catch (e) {
     message.warning(errText(e))

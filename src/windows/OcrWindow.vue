@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { NButton, NIcon, NInput, NSpin } from 'naive-ui'
 import { X, Copy, Crop } from '@vicons/tabler'
 import TranslateIcon from '../components/TranslateIcon.vue'
@@ -32,9 +32,16 @@ const error = ref<string | null>(null)
 const captureError = ref<string | null>(null)
 const regionError = ref<string | null>(null)
 const lastQuery = ref('')
+const content = ref<HTMLElement | null>(null)
 let request = 0
 let selectedText = ''
 let closing = false
+let contentObserver: ResizeObserver | undefined
+
+const PANEL_WIDTH = 450
+const PANEL_MIN_HEIGHT = 260
+// 标题栏 36px + 正文上下内边距 20px + 边框 2px
+const PANEL_CHROME_HEIGHT = 58
 
 const selStyle = computed(() => ({
   left: `${rect.value.x}px`,
@@ -147,6 +154,35 @@ function changeLanguage(event: Event) {
   ocrLang.value = (event.target as HTMLSelectElement).value as OcrLanguage
   void recognize()
 }
+
+// 面板高度跟随内容：整段译文都能直接看到，不用滚动。内容超过屏幕时才出现滚动条。
+async function fitPanel() {
+  const el = content.value
+  if (!el || closing || mode.value !== 'result') return
+  const pos = await win.outerPosition()
+  const monitor = await monitorFromPoint(pos.x + 1, pos.y + 1)
+  const scale = monitor?.scaleFactor ?? 1
+  const maxHeight = monitor ? Math.floor(monitor.workArea.size.height / scale) : 800
+  const height = Math.max(PANEL_MIN_HEIGHT, Math.min(el.offsetHeight + PANEL_CHROME_HEIGHT, maxHeight))
+  await win.setSize(new LogicalSize(PANEL_WIDTH, height))
+  if (monitor) {
+    const { position, size } = monitor.workArea
+    const bottomLimit = position.y + size.height - height * scale
+    const y = Math.round(Math.max(position.y, Math.min(pos.y, bottomLimit)))
+    if (y !== pos.y) await win.setPosition(new PhysicalPosition(pos.x, y))
+  }
+}
+
+watch(content, (element) => {
+  contentObserver?.disconnect()
+  if (!element) return
+  contentObserver = new ResizeObserver(() => {
+    void fitPanel().catch((problem) => {
+      if (!closing) console.warn(problem)
+    })
+  })
+  contentObserver.observe(element)
+})
 
 function translateText() {
   void doQuery((selectedText || ocrText.value).trim())
@@ -262,6 +298,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
+  contentObserver?.disconnect()
 })
 </script>
 
@@ -295,51 +332,53 @@ onBeforeUnmount(() => {
           </NButton>
         </header>
         <div class="body">
-          <div class="tools">
-            <img v-if="preview" class="preview" :src="`data:image/png;base64,${preview}`" alt="框选截图" />
-            <label>
-              识别语言
-              <select :value="ocrLang" :disabled="ocrLoading" @change="changeLanguage">
-                <option v-for="(name, code) in languages" :key="code" :value="code">{{ name }}</option>
-              </select>
-            </label>
-          </div>
-          <p v-if="ocrLoading" class="status" role="status"><NSpin size="small" /> 正在离线识别</p>
-          <p v-else-if="recognitionError" class="status" role="status">{{ recognitionError }}</p>
-          <div @select="rememberSelection">
-            <NInput
-              v-model:value="ocrText"
-              type="textarea"
-              aria-label="识别文字"
-              placeholder="识别文字"
-              :disabled="ocrLoading"
-              :autosize="{ minRows: 2, maxRows: 4 }"
-              @update:value="selectedText = ''"
+          <div ref="content" class="content">
+            <div class="tools">
+              <img v-if="preview" class="preview" :src="`data:image/png;base64,${preview}`" alt="框选截图" />
+              <label>
+                识别语言
+                <select :value="ocrLang" :disabled="ocrLoading" @change="changeLanguage">
+                  <option v-for="(name, code) in languages" :key="code" :value="code">{{ name }}</option>
+                </select>
+              </label>
+            </div>
+            <p v-if="ocrLoading" class="status" role="status"><NSpin size="small" /> 正在离线识别</p>
+            <p v-else-if="recognitionError" class="status" role="status">{{ recognitionError }}</p>
+            <div @select="rememberSelection">
+              <NInput
+                v-model:value="ocrText"
+                type="textarea"
+                aria-label="识别文字"
+                placeholder="识别文字"
+                :disabled="ocrLoading"
+                :autosize="{ minRows: 2, maxRows: 6 }"
+                @update:value="selectedText = ''"
+              />
+            </div>
+            <div class="actions">
+              <NButton size="small" tertiary :disabled="!ocrText.trim()" @click="copyText">
+                <template #icon><NIcon :component="Copy" /></template>
+                复制原文
+              </NButton>
+              <NButton size="small" tertiary :disabled="ocrLoading" @click="reselect">重新框选</NButton>
+              <div class="spacer" />
+              <NButton size="small" type="primary" :disabled="!ocrText.trim()" @click="translateText">
+                <template #icon><NIcon :component="TranslateIcon" /></template>
+                翻译
+              </NButton>
+            </div>
+            <ResultCard
+              v-if="response || loading || error"
+              :response="response"
+              :loading="loading"
+              :error="error"
+              @collect="collect"
+              @retranslate="retranslate"
+              @open-entry="openEntry"
+              @retry="doQuery(lastQuery)"
+              @requery="doQuery(lastQuery, true)"
             />
           </div>
-          <div class="actions">
-            <NButton size="small" tertiary :disabled="!ocrText.trim()" @click="copyText">
-              <template #icon><NIcon :component="Copy" /></template>
-              复制原文
-            </NButton>
-            <NButton size="small" tertiary :disabled="ocrLoading" @click="reselect">重新框选</NButton>
-            <div class="spacer" />
-            <NButton size="small" type="primary" :disabled="!ocrText.trim()" @click="translateText">
-              <template #icon><NIcon :component="TranslateIcon" /></template>
-              翻译
-            </NButton>
-          </div>
-          <ResultCard
-            v-if="response || loading || error"
-            :response="response"
-            :loading="loading"
-            :error="error"
-            @collect="collect"
-            @retranslate="retranslate"
-            @open-entry="openEntry"
-            @retry="doQuery(lastQuery)"
-            @requery="doQuery(lastQuery, true)"
-          />
         </div>
       </div>
     </template>
@@ -438,6 +477,12 @@ onBeforeUnmount(() => {
   padding: 10px 12px;
   min-height: 0;
   overflow: auto;
+}
+.content {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .tools,
 .actions {

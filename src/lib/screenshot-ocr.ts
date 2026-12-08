@@ -12,6 +12,40 @@ function joinCjk(text: string) {
   return text.replace(CJK_GAP, '')
 }
 
+const SENTENCE_END = /[.!?:;。！？：；…]["'”’)）]?$/
+const CJK_CHAR = new RegExp(`[${CJK}]`)
+const CJK_END = new RegExp(`[${CJK}]$`)
+const CJK_START = new RegExp(`^[${CJK}]`)
+// 一行长度达到最长行的这个比例，才认为它是排版折行而不是独立的短行（菜单项、列表项）。
+const WRAPPED_LINE_RATIO = 0.7
+// 太短的行（菜单项、按钮、标题）不会是排版折行。宽度按英文字符计，一个汉字算 2。
+const WRAPPED_LINE_MIN_WIDTH = 24
+
+function visualWidth(line: string) {
+  return [...line].reduce((sum, char) => sum + (CJK_CHAR.test(char) ? 2 : 1), 0)
+}
+
+// 把屏幕上自动折行的文字合并回段落，避免被当成一行一句分别翻译。
+export function mergeWrappedLines(text: string) {
+  const lines = text.split(/\n+/).map((line) => line.trim()).filter(Boolean)
+  const longest = Math.max(0, ...lines.map(visualWidth))
+  const paragraphs: string[] = []
+  let previousIsWrapped = false
+  for (const line of lines) {
+    const last = paragraphs.length - 1
+    if (last >= 0 && previousIsWrapped) {
+      const previous = paragraphs[last]
+      const noSpace = CJK_END.test(previous) && CJK_START.test(line)
+      paragraphs[last] = previous + (noSpace ? '' : ' ') + line
+    } else {
+      paragraphs.push(line)
+    }
+    const width = visualWidth(line)
+    previousIsWrapped = !SENTENCE_END.test(line) && width >= WRAPPED_LINE_MIN_WIDTH && width >= longest * WRAPPED_LINE_RATIO
+  }
+  return paragraphs.join('\n')
+}
+
 async function prepareImage(src: string) {
   const image = new Image()
   image.src = src
@@ -62,10 +96,10 @@ export async function recognizeScreenshot(src: string, language: OcrLanguage): P
     })
     const recognize = async (active: OcrWorker) => {
       await active.setParameters({ tessedit_pageseg_mode: isLine ? PSM.SINGLE_LINE : PSM.SPARSE_TEXT })
-      const first = joinCjk((await active.recognize(canvas)).data.text.trim())
+      const first = mergeWrappedLines(joinCjk((await active.recognize(canvas)).data.text.trim()))
       if (first) return first
       await active.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK })
-      return joinCjk((await active.recognize(canvas)).data.text.trim())
+      return mergeWrappedLines(joinCjk((await active.recognize(canvas)).data.text.trim()))
     }
     return await Promise.race([ready.then(recognize), stopped])
   } finally {

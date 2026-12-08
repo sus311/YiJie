@@ -68,7 +68,7 @@ def clean_senses(translation: str) -> list[str]:
     senses: list[str] = []
     seen: list[str] = []
     # ECDICT 的字段里换行写作字面 \n 两个字符，先还原再按行拆分。
-    for line in translation.replace("\\n", "\n").split("\n"):
+    for line in translation.replace("\\r", "").replace("\\n", "\n").split("\n"):
         line = line.strip()
         if not line or line.startswith("[网络]"):
             continue

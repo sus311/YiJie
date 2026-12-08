@@ -79,6 +79,10 @@ const VK_MENU: i32 = 0x12;
 const VK_LWIN: i32 = 0x5B;
 const VK_RWIN: i32 = 0x5C;
 
+/// 发出 Ctrl+C 后等待剪贴板变化的时间，以及最多发送几次 Ctrl+C。
+const COPY_WAIT: Duration = Duration::from_millis(800);
+const COPY_ATTEMPTS: u32 = 2;
+
 /// 等待用户松开修饰键（快捷键本身按着 Ctrl/Alt 时直接发 Ctrl+C 会变成 Ctrl+Alt+C）
 fn wait_modifiers_release(timeout: Duration) -> bool {
     let t0 = Instant::now();
@@ -134,27 +138,33 @@ fn capture_via_clipboard() -> AppResult<String> {
     {
         return Err(AppError::msg("获取选区时窗口或剪贴板已变化，请重试"));
     }
-    Keyboard::new().send_keys("{Ctrl}c").map_err(|e| AppError::msg(format!("发送 Ctrl+C 失败: {e}")))?;
+    // 浏览器等大型应用写剪贴板可能较慢，或第一次按键被页面忽略，所以最多发送两次 Ctrl+C。
+    for attempt in 1..=COPY_ATTEMPTS {
+        Keyboard::new().send_keys("{Ctrl}c").map_err(|e| AppError::msg(format!("发送 Ctrl+C 失败: {e}")))?;
 
-    let start = Instant::now();
-    while start.elapsed() < Duration::from_millis(700) {
-        thread::sleep(Duration::from_millis(20));
-        if unsafe { GetClipboardSequenceNumber() } == seq_before {
-            continue;
-        }
-        let Ok(clip) = Clipboard::open() else { continue };
-        if unsafe { GetForegroundWindow() } != foreground {
-            break;
-        }
-        let text = clip.get_text().unwrap_or_default();
-        // 读取与恢复共用一次 OpenClipboard，避免覆盖两次操作之间的新副本。
-        if let Err(e) = clip.restore(snapshot) {
-            log::warn!("恢复剪贴板失败: {}", e);
-        }
-        if !text.trim().is_empty() {
+        let start = Instant::now();
+        while start.elapsed() < COPY_WAIT {
+            thread::sleep(Duration::from_millis(20));
+            if unsafe { GetClipboardSequenceNumber() } == seq_before {
+                continue;
+            }
+            let Ok(clip) = Clipboard::open() else { continue };
+            if unsafe { GetForegroundWindow() } != foreground {
+                log::info!("剪贴板方案：复制期间前台窗口已变化");
+                return Err(AppError::msg("获取选区时窗口已变化，请重试"));
+            }
+            let text = clip.get_text().unwrap_or_default();
+            // 读取与恢复共用一次 OpenClipboard，避免覆盖两次操作之间的新副本。
+            if let Err(e) = clip.restore(snapshot) {
+                log::warn!("恢复剪贴板失败: {}", e);
+            }
+            if text.trim().is_empty() {
+                log::info!("剪贴板方案：复制后剪贴板里没有文本");
+                return Err(AppError::msg("选中的内容里没有可翻译的文字"));
+            }
             return Ok(text);
         }
-        break;
+        log::info!("剪贴板方案：第 {attempt} 次 Ctrl+C 后 {} 毫秒内剪贴板没有变化", COPY_WAIT.as_millis());
     }
     Err(AppError::msg("未获取到选区，请在原窗口选中文字后再试"))
 }

@@ -3,6 +3,12 @@
 use crate::textdb::find_row;
 
 const ROWS: &[u8] = include_bytes!("../data/dict-en-zh.tsv");
+/// 不规则词形到原形的对照表（ran → run），由 tools/build_forms.py 生成。
+const FORM_ROWS: &[u8] = include_bytes!("../data/dict-forms.tsv");
+/// 常用短语表（give up、by the way），由 tools/build_phrases.py 生成。
+const PHRASE_ROWS: &[u8] = include_bytes!("../data/dict-phrases.tsv");
+/// 短语表里最长的短语词数。
+const MAX_PHRASE_WORDS: usize = 5;
 
 /// 词典命中结果。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -15,15 +21,18 @@ pub struct DictHit {
     pub glosses: &'static str,
     /// 派生还原命中的词干；直接命中为 None。
     pub stem: Option<&'static str>,
+    /// 词形说明，如 "过去式"；只有经变形表命中时才有。
+    pub form_label: Option<&'static str>,
 }
 
 impl DictHit {
     /// 词条释义：义项按行分隔；派生命中时附带来源说明。
     pub fn meaning_text(&self) -> String {
         let glosses = self.glosses.replace('\u{1f}', "\n");
-        match self.stem {
-            Some(stem) => format!("{glosses}\n（由 {stem} 派生）"),
-            None => glosses,
+        match (self.stem, self.form_label) {
+            (Some(stem), Some(label)) => format!("（{stem} 的{label}）\n{glosses}"),
+            (Some(stem), None) => format!("{glosses}\n（由 {stem} 派生）"),
+            (None, _) => glosses,
         }
     }
 }
@@ -37,7 +46,9 @@ pub fn normalize_phonetic(raw: &str) -> String {
         return String::new();
     }
     if trimmed.starts_with('/') {
-        return normalize_us_phonetic(trimmed);
+        let converted = normalize_us_phonetic(trimmed);
+        let inner = converted.trim_matches('/');
+        return format!("/{}/", drop_stress_on_monosyllable(inner, "ːəeæaɑɔɒʌɜiuɪʊo"));
     }
     let raw_chars: Vec<char> = trimmed.chars().collect();
     let mut mapped = String::with_capacity(trimmed.len() + 8);
@@ -102,7 +113,39 @@ pub fn normalize_phonetic(raw: &str) -> String {
         Some(stem) if stem.chars().last().is_some_and(|last| !VOWELS.contains(last)) => format!("{stem}i"),
         _ => out,
     };
-    format!("/{out}/")
+    format!("/{}/", drop_stress_on_monosyllable(&out, VOWELS))
+}
+
+/// 单音节词在现行词典里不标重音（ran /ræn/、mice /maɪs/）。
+/// 夹在辅音之间或接在辅音后结尾的 l/n/m 是成音节辅音（apple /ˈæpl/、present /ˈpreznt/），
+/// 这类词按多音节处理，保留重音。
+fn drop_stress_on_monosyllable(phonetic: &str, vowels: &str) -> String {
+    let Some(unstressed) = phonetic.strip_prefix('ˈ') else {
+        return phonetic.to_owned();
+    };
+    if unstressed.contains(['ˈ', 'ˌ', ' ']) {
+        return phonetic.to_owned();
+    }
+    let mut vowel_groups = 0;
+    let mut previous_was_vowel = false;
+    for c in unstressed.chars() {
+        let is_vowel = vowels.contains(c);
+        if is_vowel && !previous_was_vowel {
+            vowel_groups += 1;
+        }
+        previous_was_vowel = is_vowel;
+    }
+    let chars: Vec<char> = unstressed.chars().collect();
+    let has_syllabic_consonant = chars.iter().enumerate().any(|(index, &c)| {
+        let follows_consonant = index > 0 && !vowels.contains(chars[index - 1]) && chars[index - 1] != 'r';
+        let precedes_consonant_or_end = chars.get(index + 1).is_none_or(|next| !vowels.contains(*next));
+        matches!(c, 'l' | 'n' | 'm') && follows_consonant && precedes_consonant_or_end
+    });
+    if vowel_groups == 1 && !has_syllabic_consonant {
+        unstressed.to_owned()
+    } else {
+        phonetic.to_owned()
+    }
 }
 
 /// ECDICT 一条音标里可能挤着多个读法和备注（"a, -b; c (for v.)"），只保留第一个，
@@ -151,6 +194,19 @@ pub fn lookup(word: &str) -> Option<DictHit> {
     parse_row(find_row(ROWS, word)?)
 }
 
+/// 查常用短语表，返回按行分隔的释义。大小写和多余空格不影响命中；带标点的句子不查。
+pub fn lookup_phrase(text: &str) -> Option<String> {
+    let words: Vec<String> = text.split_whitespace().map(str::to_lowercase).collect();
+    let is_phrase_shaped = (2..=MAX_PHRASE_WORDS).contains(&words.len())
+        && words.iter().all(|word| word.chars().all(|c| c.is_alphabetic() || c == '\'' || c == '-'));
+    if !is_phrase_shaped {
+        return None;
+    }
+    let row = std::str::from_utf8(find_row(PHRASE_ROWS, &words.join(" "))?).ok()?;
+    let glosses = row.split_once('\t')?.1;
+    Some(glosses.replace('\u{1f}', "\n"))
+}
+
 /// 单词的展示音标：ECDICT 原词优先（派生词不借用词干音标），再用 ipa-dict，统一规范化。
 pub fn best_phonetic(word: &str) -> String {
     let key = word.trim().to_lowercase().replace('’', "'");
@@ -161,9 +217,12 @@ pub fn best_phonetic(word: &str) -> String {
     crate::pronunciation::phonetic(&key).map(normalize_phonetic).unwrap_or_default()
 }
 
-/// 先直接查词；查不到再按常见后缀还原词干查（如 checkpointer → checkpoint）。
+/// 先直接查词；再查不规则词形表（ran → run）；最后按常见后缀还原词干（checkpointer → checkpoint）。
 pub fn lookup_with_derivation(word: &str) -> Option<DictHit> {
     if let Some(hit) = lookup(word) {
+        return Some(hit);
+    }
+    if let Some(hit) = lookup_irregular_form(word) {
         return Some(hit);
     }
     for candidate in stem_candidates(word) {
@@ -180,6 +239,23 @@ pub fn lookup_with_derivation(word: &str) -> Option<DictHit> {
     None
 }
 
+fn lookup_irregular_form(word: &str) -> Option<DictHit> {
+    let form_row = std::str::from_utf8(find_row(FORM_ROWS, word)?).ok()?;
+    let mut fields = form_row.split('\t');
+    fields.next()?; // 词形本身
+    let lemma = fields.next()?;
+    let label = fields.next().filter(|label| !label.is_empty());
+    let lemma_row = find_row(ROWS, lemma)?;
+    let mut hit = parse_row(lemma_row)?;
+    hit.stem = Some(lemma_row_word(lemma_row));
+    hit.form_label = label;
+    Some(hit)
+}
+
+fn lemma_row_word(row: &'static [u8]) -> &'static str {
+    std::str::from_utf8(row).ok().and_then(|text| text.split('\t').next()).unwrap_or("")
+}
+
 fn parse_row(row: &'static [u8]) -> Option<DictHit> {
     let text = std::str::from_utf8(row).ok()?;
     let mut fields = text.split('\t');
@@ -190,7 +266,7 @@ fn parse_row(row: &'static [u8]) -> Option<DictHit> {
     if glosses.is_empty() {
         return None;
     }
-    Some(DictHit { phonetic, part_of_speech, glosses, stem: None })
+    Some(DictHit { phonetic, part_of_speech, glosses, stem: None, form_label: None })
 }
 
 /// 常见英语后缀的还原候选，按尝试顺序返回。
@@ -226,6 +302,28 @@ fn stem_candidates(word: &str) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn resolves_irregular_forms_to_their_lemma() {
+        let ran = lookup_with_derivation("ran").expect("ran 应还原为 run");
+        assert_eq!(ran.stem, Some("run"));
+        assert!(ran.meaning_text().starts_with("（run 的过去式）"), "{}", ran.meaning_text());
+        assert_eq!(lookup_with_derivation("went").and_then(|hit| hit.stem), Some("go"));
+        assert_eq!(lookup_with_derivation("mice").and_then(|hit| hit.stem), Some("mouse"));
+        assert_eq!(lookup_with_derivation("happiest").and_then(|hit| hit.stem), Some("happy"));
+        // 词典里直接有的词不走变形表
+        assert_eq!(lookup_with_derivation("children").and_then(|hit| hit.stem), None);
+    }
+
+    #[test]
+    fn looks_up_common_phrases() {
+        assert!(lookup_phrase("give up").is_some_and(|meaning| meaning.starts_with("放弃")));
+        assert_eq!(lookup_phrase("  By   The Way ").as_deref(), Some("在途中, 顺便"));
+        assert_eq!(lookup_phrase("as soon as possible").as_deref(), Some("尽快"));
+        assert!(lookup_phrase("give up.").is_none(), "带标点的句子不查短语表");
+        assert!(lookup_phrase("give").is_none(), "单个词走词典");
+        assert!(lookup_phrase("this is not a phrase in the table").is_none());
+    }
 
     #[test]
     fn finds_multi_sense_glosses() {
@@ -278,9 +376,16 @@ mod tests {
         assert_eq!(normalize_phonetic("ˈbɪzɪ"), "/ˈbɪzi/");
         assert_eq!(normalize_phonetic("'ɛrɡʌn"), "/ˈerɡʌn/");
         assert_eq!(normalize_phonetic("/ˈlɝnɪŋ/"), "/ˈlɜːrnɪŋ/");
-        assert_eq!(normalize_phonetic("/ˈkɔɹs/"), "/ˈkɔːrs/");
+        assert_eq!(normalize_phonetic("/ˈkɔɹs/"), "/kɔːrs/");
+        assert_eq!(normalize_phonetic("/ˈlɝn/"), "/lɜːrn/");
         assert_eq!(normalize_phonetic("/ˈfɑðɚ/"), "/ˈfɑːðər/");
-        assert_eq!(normalize_phonetic("/ˈbɔɪ/"), "/ˈbɔɪ/");
+        assert_eq!(normalize_phonetic("/ˈbɔɪ/"), "/bɔɪ/");
+        assert_eq!(normalize_phonetic("/ˈræn/"), "/ræn/");
+        assert_eq!(normalize_phonetic("/ˈwɛnt/"), "/went/");
+        assert_eq!(normalize_phonetic("'ræn"), "/ræn/");
+        assert_eq!(normalize_phonetic("'mais"), "/maɪs/");
+        assert_eq!(normalize_phonetic("'æpl"), "/ˈæpl/");
+        assert_eq!(normalize_phonetic("'bʌtn"), "/ˈbʌtn/");
         assert_eq!(normalize_phonetic(""), "");
         let hit = lookup("present").expect("present 应在词典中");
         assert!(hit.phonetic.starts_with('\'') || hit.phonetic.starts_with('/'));
