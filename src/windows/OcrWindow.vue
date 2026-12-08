@@ -57,18 +57,19 @@ const PANEL_CHROME_HEIGHT = 58
 
 // 宽度由用户决定并记住，文字按宽度换行；高度始终跟随内容，所以文字总是完整可见，不出现滚动条。
 let panelWidth = Number(localStorage.getItem(WIDTH_STORAGE_KEY)) || DEFAULT_PANEL_WIDTH
-let ignoreResizeUntil = 0
 let widthBeforeWide: number | null = null
 let settleTimer: ReturnType<typeof setTimeout> | undefined
+// 程序自己最近一次设置的窗口尺寸（逻辑像素），用来分辨窗口尺寸变化是不是用户拖出来的。
+let appliedSize: { width: number; height: number } | null = null
+// 用户正在拖动改变窗口大小。此时不能自动改尺寸，否则会和用户的拖动抢控制权，造成抖动。
+let userResizing = false
 
 async function setPanelSize(width: number, height: number) {
-  ignoreResizeUntil = Date.now() + 400
-  await win.setSize(new LogicalSize(Math.round(width), Math.round(height)))
+  appliedSize = { width: Math.round(width), height: Math.round(height) }
+  await win.setSize(new LogicalSize(appliedSize.width, appliedSize.height))
 }
 
-// 用户拖动窗口边缘时，等拖动停下来再记住宽度，并把高度收回到刚好放下内容。
-function onUserResized() {
-  if (Date.now() < ignoreResizeUntil || mode.value !== 'result') return
+function scheduleSettle() {
   clearTimeout(settleTimer)
   settleTimer = setTimeout(() => {
     void settleWidth().catch((problem) => {
@@ -77,10 +78,25 @@ function onUserResized() {
   }, RESIZE_SETTLE_MS)
 }
 
+// 窗口尺寸变化时调用。与程序自己设置的尺寸一致就忽略，否则就是用户在拖动。
+async function onWindowResized() {
+  if (mode.value !== 'result') return
+  const size = (await win.innerSize()).toLogical(await win.scaleFactor())
+  const isOurOwnChange =
+    appliedSize !== null &&
+    Math.abs(size.width - appliedSize.width) <= 1 &&
+    Math.abs(size.height - appliedSize.height) <= 1
+  if (isOurOwnChange) return
+  userResizing = true
+  scheduleSettle()
+}
+
+// 用户停止拖动后，记住宽度，并一次性把高度收回到刚好放下内容。
 async function settleWidth() {
   const size = (await win.innerSize()).toLogical(await win.scaleFactor())
   panelWidth = Math.max(PANEL_MIN_WIDTH, Math.round(size.width))
   localStorage.setItem(WIDTH_STORAGE_KEY, String(panelWidth))
+  userResizing = false
   await fitPanel()
 }
 
@@ -109,6 +125,8 @@ async function toggleWide() {
 }
 
 function startResize() {
+  userResizing = true
+  scheduleSettle()
   void win.startResizeDragging('SouthEast')
 }
 
@@ -224,8 +242,8 @@ async function enterPanel(cx: number, cy: number) {
     const h = Math.min(Math.round(height * monitor.scaleFactor), size.height)
     const x = Math.max(position.x, Math.min(cx - w / 2, position.x + size.width - w))
     const y = Math.max(position.y, Math.min(cy - h / 2, position.y + size.height - h))
-    ignoreResizeUntil = Date.now() + 400
     await win.setSize(new PhysicalSize(w, h))
+    appliedSize = { width: Math.round(w / monitor.scaleFactor), height: Math.round(h / monitor.scaleFactor) }
     await win.setPosition(new PhysicalPosition(Math.round(x), Math.round(y)))
   } else {
     await setPanelSize(width, height)
@@ -244,7 +262,7 @@ function changeLanguage(event: Event) {
 // 面板高度跟随内容：整段译文都能直接看到，不用滚动。内容超过屏幕时才出现滚动条。
 async function fitPanel() {
   const el = content.value
-  if (!el || closing || mode.value !== 'result') return
+  if (!el || closing || mode.value !== 'result' || userResizing) return
   const pos = await win.outerPosition()
   const monitor = await monitorFromPoint(pos.x + 1, pos.y + 1)
   const scale = monitor?.scaleFactor ?? 1
@@ -407,7 +425,7 @@ function onKey(e: KeyboardEvent) {
 
 onMounted(async () => {
   window.addEventListener('keydown', onKey)
-  unlistenResize = await win.onResized(() => void onUserResized())
+  unlistenResize = await win.onResized(() => void onWindowResized())
   try {
     const [screen, config] = await Promise.all([api.screenshot.take(), api.getConfig()])
     ocrLang.value = config.source_language === 'zh' ? 'chi_sim' : 'eng'
