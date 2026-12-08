@@ -18,6 +18,25 @@ use crate::error::{AppError, AppResult};
 
 static LAST_APP: AtomicIsize = AtomicIsize::new(0);
 
+/// UI Automation 需要当前线程已初始化 COM，离开作用域时自动释放。
+struct ComApartment;
+
+impl ComApartment {
+    fn initialize() -> AppResult<Self> {
+        use windows::Win32::System::Com::{CoInitializeEx, COINIT_MULTITHREADED};
+        unsafe { CoInitializeEx(None, COINIT_MULTITHREADED) }
+            .ok()
+            .map_err(|e| AppError::msg(format!("初始化 Windows COM 失败: {e}")))?;
+        Ok(Self)
+    }
+}
+
+impl Drop for ComApartment {
+    fn drop(&mut self) {
+        unsafe { windows::Win32::System::Com::CoUninitialize() };
+    }
+}
+
 pub fn track_foreground() -> AppResult<()> {
     remember_foreground(unsafe { GetForegroundWindow() });
     let hook = unsafe {
@@ -103,7 +122,7 @@ fn capture_via_uia() -> AppResult<String> {
     use uiautomation::patterns::UITextPattern;
     use uiautomation::UIAutomation;
 
-    let _com = crate::ComApartment::initialize()?;
+    let _com = ComApartment::initialize()?;
     let automation = UIAutomation::new_direct().map_err(|e| AppError::msg(format!("UIA 初始化失败: {}", e)))?;
     let focused = automation.get_focused_element().map_err(|e| AppError::msg(format!("UIA 获取焦点元素失败: {}", e)))?;
     let pattern: UITextPattern = focused
@@ -172,10 +191,6 @@ fn capture_via_clipboard() -> AppResult<String> {
 /// 获取选中文本；UIA 失败则退回剪贴板方案
 pub fn foreground_window() -> isize {
     unsafe { GetForegroundWindow() }.0 as isize
-}
-
-pub fn capture_selected_text() -> AppResult<String> {
-    capture_from(foreground_window())
 }
 
 pub fn capture_from(target: isize) -> AppResult<String> {

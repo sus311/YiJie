@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 use crate::error::{AppError, AppResult};
-use crate::model::{normalize_word, normalize_text, Example, Lookup, VocabularyFile, WordEntry};
+use crate::model::{normalize_word, normalize_text, Lookup, VocabularyFile, WordEntry};
 use crate::store;
 
 const BACKUP_KEEP: usize = 10;
@@ -85,11 +85,6 @@ impl Vocabulary {
 
     pub fn len(&self) -> usize {
         self.data.words.len()
-    }
-
-    #[allow(dead_code)]
-    pub fn is_empty(&self) -> bool {
-        self.data.words.is_empty()
     }
 
     pub fn all(&self) -> Vec<WordEntry> {
@@ -257,9 +252,6 @@ impl VocabState {
     }
 }
 
-#[allow(dead_code)]
-pub type SharedVocab = std::sync::Arc<VocabState>;
-
 /// 从 AI 结果构造可收藏的词条
 pub fn entry_from_lookup(lookup: &Lookup) -> Option<WordEntry> {
     match lookup {
@@ -283,12 +275,10 @@ pub fn differs(stored: &WordEntry, lookup: &Lookup) -> bool {
     }
 }
 
-#[allow(dead_code)]
-fn _unused(_: Example) {}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::model::Example;
 
     fn temp(name: &str) -> (PathBuf, PathBuf, PathBuf) {
         let dir = std::env::temp_dir().join(format!("lt-vocab-{}", name));
@@ -335,7 +325,7 @@ mod tests {
         assert_eq!(v2.all()[0].meaning, "检索；取回");
 
         v.remove(&e1.id).unwrap();
-        assert!(v.is_empty());
+        assert_eq!(v.len(), 0);
         let _ = fs::remove_dir_all(_dir);
     }
 
