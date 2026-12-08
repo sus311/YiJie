@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { NButton, NIcon, NInput, NSpin } from 'naive-ui'
-import { X, Copy, Crop, ChevronDown, ChevronUp, ArrowsMaximize, ArrowsMinimize } from '@vicons/tabler'
+import { X, Copy, Crop, ChevronDown, ChevronUp, ArrowsMaximize, ArrowsMinimize, Pinned } from '@vicons/tabler'
 import TranslateIcon from '../components/TranslateIcon.vue'
 import { getCurrentWindow, monitorFromPoint } from '@tauri-apps/api/window'
 import { LogicalSize, PhysicalPosition, PhysicalSize } from '@tauri-apps/api/dpi'
@@ -12,6 +12,7 @@ import type { QueryResponse, ScreenshotInfo } from '../lib/types'
 import { message } from '../lib/feedback'
 import ResultCard from '../components/ResultCard.vue'
 import type { OcrLanguage } from '../lib/screenshot-ocr'
+import { planWordList, briefMeaning, type WordListRow } from '../lib/wordlist'
 
 const win = getCurrentWindow()
 
@@ -33,9 +34,12 @@ const captureError = ref<string | null>(null)
 const regionError = ref<string | null>(null)
 const lastQuery = ref('')
 const content = ref<HTMLElement | null>(null)
-// 原文默认折叠，译文直接占满面板；识别失败时才自动展开，方便手动输入。
-const originalOpen = ref(false)
-const enlarged = ref(false)
+// 原文在上、译文在下。原文可以收起，识别失败时自动展开，方便手动输入。
+const originalOpen = ref(true)
+const wide = ref(false)
+const ON_TOP_STORAGE_KEY = 'ocr-panel-on-top'
+const onTop = ref(localStorage.getItem(ON_TOP_STORAGE_KEY) === '1')
+const listRows = ref<WordListRow[]>([])
 let request = 0
 let selectedText = ''
 let closing = false
@@ -44,58 +48,74 @@ let unlistenResize: (() => void) | undefined
 
 const DEFAULT_PANEL_WIDTH = 450
 const PANEL_MIN_WIDTH = 360
-const PANEL_MIN_HEIGHT = 260
-const ENLARGED_SHARE = 0.7
+const PANEL_MIN_HEIGHT = 200
+const WIDE_SHARE = 0.6
+const RESIZE_SETTLE_MS = 250
 const WIDTH_STORAGE_KEY = 'ocr-panel-width'
 // 标题栏 36px + 正文上下内边距 20px + 边框 2px
 const PANEL_CHROME_HEIGHT = 58
 
-// 面板宽度由用户调整后会记住；高度仍随内容自动适应，直到用户手动拖动窗口。
+// 宽度由用户决定并记住，文字按宽度换行；高度始终跟随内容，所以文字总是完整可见，不出现滚动条。
 let panelWidth = Number(localStorage.getItem(WIDTH_STORAGE_KEY)) || DEFAULT_PANEL_WIDTH
-let userSized = false
 let ignoreResizeUntil = 0
-let sizeBeforeEnlarge: { width: number; height: number } | null = null
+let widthBeforeWide: number | null = null
+let settleTimer: ReturnType<typeof setTimeout> | undefined
 
 async function setPanelSize(width: number, height: number) {
   ignoreResizeUntil = Date.now() + 400
   await win.setSize(new LogicalSize(Math.round(width), Math.round(height)))
 }
 
-async function onUserResized() {
+// 用户拖动窗口边缘时，等拖动停下来再记住宽度，并把高度收回到刚好放下内容。
+function onUserResized() {
   if (Date.now() < ignoreResizeUntil || mode.value !== 'result') return
-  userSized = true
+  clearTimeout(settleTimer)
+  settleTimer = setTimeout(() => {
+    void settleWidth().catch((problem) => {
+      if (!closing) console.warn(problem)
+    })
+  }, RESIZE_SETTLE_MS)
+}
+
+async function settleWidth() {
   const size = (await win.innerSize()).toLogical(await win.scaleFactor())
   panelWidth = Math.max(PANEL_MIN_WIDTH, Math.round(size.width))
   localStorage.setItem(WIDTH_STORAGE_KEY, String(panelWidth))
+  await fitPanel()
 }
 
-// 放大到工作区的 70%，再点一次还原。
-async function toggleEnlarge() {
+// 加宽到工作区宽度的 60%，再点一次还原。
+async function toggleWide() {
   const pos = await win.outerPosition()
   const monitor = await monitorFromPoint(pos.x + 1, pos.y + 1)
   if (!monitor) return
   const scale = monitor.scaleFactor
   const { position, size } = monitor.workArea
-  userSized = true
-  if (enlarged.value && sizeBeforeEnlarge) {
-    await setPanelSize(sizeBeforeEnlarge.width, sizeBeforeEnlarge.height)
-    enlarged.value = false
-    return
-  }
   const current = (await win.innerSize()).toLogical(scale)
-  sizeBeforeEnlarge = { width: current.width, height: current.height }
-  const width = (size.width / scale) * ENLARGED_SHARE
-  const height = (size.height / scale) * ENLARGED_SHARE
-  await setPanelSize(width, height)
-  const x = position.x + (size.width - width * scale) / 2
-  const y = position.y + (size.height - height * scale) / 2
-  await win.setPosition(new PhysicalPosition(Math.round(x), Math.round(y)))
-  enlarged.value = true
+  let target: number
+  if (wide.value && widthBeforeWide !== null) {
+    target = widthBeforeWide
+    wide.value = false
+  } else {
+    widthBeforeWide = current.width
+    target = (size.width / scale) * WIDE_SHARE
+    wide.value = true
+  }
+  await setPanelSize(target, current.height)
+  const rightLimit = position.x + size.width - target * scale
+  const x = Math.round(Math.max(position.x, Math.min(pos.x, rightLimit)))
+  await win.setPosition(new PhysicalPosition(x, pos.y))
+  await fitPanel()
 }
 
 function startResize() {
-  userSized = true
   void win.startResizeDragging('SouthEast')
+}
+
+async function toggleOnTop() {
+  onTop.value = !onTop.value
+  localStorage.setItem(ON_TOP_STORAGE_KEY, onTop.value ? '1' : '0')
+  await win.setAlwaysOnTop(onTop.value)
 }
 
 const selStyle = computed(() => ({
@@ -169,7 +189,7 @@ async function recognize() {
   ocrText.value = ''
   selectedText = ''
   recognitionError.value = ''
-  originalOpen.value = false
+  originalOpen.value = true
   request++
   response.value = null
   error.value = null
@@ -178,7 +198,9 @@ async function recognize() {
     const { recognizeScreenshot } = await import('../lib/screenshot-ocr')
     const text = await recognizeScreenshot(`data:image/png;base64,${preview.value}`, ocrLang.value)
     if (closing) return
-    ocrText.value = text
+    // 英文词表在原文框里排成一段自动换行，不让每个词独占一行。
+    const isEnglishWordList = /[A-Za-z]/.test(text) && planWordList(text) !== null
+    ocrText.value = isEnglishWordList ? text.replace(/\s+/g, '  ') : text
     if (text) void doQuery(text)
     else {
       recognitionError.value = '未识别到文字，可以切换语言、手动修改或重新框选。'
@@ -208,11 +230,10 @@ async function enterPanel(cx: number, cy: number) {
   } else {
     await setPanelSize(width, height)
   }
-  await win.setAlwaysOnTop(false)
+  await win.setAlwaysOnTop(onTop.value)
   await win.setResizable(true)
   await win.setMinSize(new LogicalSize(PANEL_MIN_WIDTH, PANEL_MIN_HEIGHT))
-  userSized = false
-  enlarged.value = false
+  wide.value = false
 }
 
 function changeLanguage(event: Event) {
@@ -223,7 +244,7 @@ function changeLanguage(event: Event) {
 // 面板高度跟随内容：整段译文都能直接看到，不用滚动。内容超过屏幕时才出现滚动条。
 async function fitPanel() {
   const el = content.value
-  if (!el || closing || mode.value !== 'result' || userSized) return
+  if (!el || closing || mode.value !== 'result') return
   const pos = await win.outerPosition()
   const monitor = await monitorFromPoint(pos.x + 1, pos.y + 1)
   const scale = monitor?.scaleFactor ?? 1
@@ -270,14 +291,45 @@ async function doQuery(t: string, force = false) {
   lastQuery.value = t
   response.value = null
   error.value = null
+  listRows.value = []
   loading.value = true
   try {
+    const plan = planWordList(t)
+    if (plan?.mayBePhrase) {
+      // 一行几个词可能是短语（machine learning），词典里有就按短语显示
+      const whole = await api.query(t, force)
+      if (current !== request) return
+      if (whole.lookup.kind === 'phrase') {
+        response.value = whole
+        return
+      }
+    }
+    if (plan) {
+      await translateItems(plan.items, current, force)
+      return
+    }
     const result = await api.query(t, force)
     if (current === request) response.value = result
   } catch (e) {
     if (current === request) error.value = errText(e)
   } finally {
     if (current === request) loading.value = false
+  }
+}
+
+// 词表：逐个查询，查到一个显示一个。
+async function translateItems(items: string[], current: number, force: boolean) {
+  for (const item of items) {
+    if (current !== request) return
+    let row: WordListRow
+    try {
+      const result = await api.query(item, force)
+      const phonetic = result.lookup.kind === 'word' ? result.lookup.phonetic : ''
+      row = { word: item, phonetic, meaning: briefMeaning(result.lookup) }
+    } catch {
+      row = { word: item, phonetic: '', meaning: '—' }
+    }
+    if (current === request) listRows.value.push(row)
   }
 }
 
@@ -325,6 +377,7 @@ async function reselect() {
   loading.value = false
   mode.value = 'overlay'
   response.value = null
+  listRows.value = []
   error.value = null
   regionError.value = null
   recognitionError.value = ''
@@ -368,6 +421,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
   contentObserver?.disconnect()
   unlistenResize?.()
+  clearTimeout(settleTimer)
 })
 </script>
 
@@ -400,11 +454,24 @@ onBeforeUnmount(() => {
             quaternary
             circle
             size="tiny"
-            :aria-label="enlarged ? '还原' : '放大'"
-            :title="enlarged ? '还原窗口大小' : '放大窗口'"
-            @click="toggleEnlarge"
+            class="pin-toggle"
+            :class="{ on: onTop }"
+            :aria-label="onTop ? '取消置顶' : '置顶'"
+            :aria-pressed="onTop"
+            :title="onTop ? '已置顶，点击取消置顶' : '置顶窗口'"
+            @click="toggleOnTop"
           >
-            <template #icon><NIcon :component="enlarged ? ArrowsMinimize : ArrowsMaximize" /></template>
+            <template #icon><NIcon :component="Pinned" /></template>
+          </NButton>
+          <NButton
+            quaternary
+            circle
+            size="tiny"
+            :aria-label="wide ? '还原' : '加宽'"
+            :title="wide ? '还原窗口宽度' : '加宽窗口'"
+            @click="toggleWide"
+          >
+            <template #icon><NIcon :component="wide ? ArrowsMinimize : ArrowsMaximize" /></template>
           </NButton>
           <NButton quaternary circle size="tiny" aria-label="关闭" @click="close">
             <template #icon><NIcon :component="X" /></template>
@@ -423,17 +490,6 @@ onBeforeUnmount(() => {
             </div>
             <p v-if="ocrLoading" class="status" role="status"><NSpin size="small" /> 正在离线识别</p>
             <p v-else-if="recognitionError" class="status" role="status">{{ recognitionError }}</p>
-            <ResultCard
-              v-if="response || loading || error"
-              :response="response"
-              :loading="loading"
-              :error="error"
-              @collect="collect"
-              @retranslate="retranslate"
-              @open-entry="openEntry"
-              @retry="doQuery(lastQuery)"
-              @requery="doQuery(lastQuery, true)"
-            />
             <div class="actions">
               <NButton
                 size="small"
@@ -466,6 +522,27 @@ onBeforeUnmount(() => {
                 @update:value="selectedText = ''"
               />
             </div>
+            <template v-if="listRows.length || response || loading || error">
+              <div class="section-label">译文</div>
+              <div v-if="listRows.length" class="wordlist" aria-label="逐词翻译">
+                <div v-for="row in listRows" :key="row.word" class="row">
+                  <span class="w">{{ row.word }}</span>
+                  <span class="p">{{ row.phonetic }}</span>
+                  <span class="m">{{ row.meaning }}</span>
+                </div>
+              </div>
+              <ResultCard
+                v-else
+                :response="response"
+                :loading="loading"
+                :error="error"
+                @collect="collect"
+                @retranslate="retranslate"
+                @open-entry="openEntry"
+                @retry="doQuery(lastQuery)"
+                @requery="doQuery(lastQuery, true)"
+              />
+            </template>
           </div>
         </div>
         <div class="grip" title="拖动调整窗口大小" aria-hidden="true" @pointerdown.prevent="startResize"></div>
@@ -623,5 +700,37 @@ select {
 }
 .grip:hover {
   opacity: 1;
+}
+.pin-toggle {
+  color: var(--text-2);
+}
+.pin-toggle.on {
+  color: var(--accent);
+}
+.section-label {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+.wordlist {
+  display: grid;
+  grid-template-columns: max-content max-content 1fr;
+  column-gap: 12px;
+  row-gap: 6px;
+  font-size: 14px;
+}
+.wordlist .row {
+  display: contents;
+}
+.wordlist .w {
+  font-weight: 600;
+}
+.wordlist .p {
+  color: var(--text-2);
+  font-size: 13px;
+}
+.wordlist .m {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 </style>
