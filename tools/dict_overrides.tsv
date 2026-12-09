@@ -1,0 +1,38 @@
+# 高频词的人工校对释义。ECDICT 的这些词只有专业词典来源的释义（带 [计]/[经] 等标签），
+# 日常含义缺失或不准确，所以由这里覆盖。格式：词<TAB>义项（用 | 分隔，每条以词性开头）。
+internet	n. 互联网, 因特网
+online	adj. 在线的, 联网的|adv. 在线地, 联网地
+palestinian	adj. 巴勒斯坦的|n. 巴勒斯坦人
+ie	abbr. 即, 也就是（拉丁语 id est）
+affordable	adj. 负担得起的, 价格合理的
+laptop	n. 笔记本电脑, 便携式电脑
+recycling	n. 回收利用, 再循环|adj. 回收利用的
+download	v. 下载|n. 下载, 下载的文件
+guiding	adj. 指导的, 引导的|n. 指导, 引导
+deployment	n. 部署, 调配, 展开
+globalization	n. 全球化
+privatization	n. 私有化
+em	n. 全身, 全方（印刷度量单位）
+illegally	adv. 非法地, 违法地
+hmo	abbr. 健康维护组织（美国的医疗保险机构）
+gdp	abbr. 国内生产总值
+restructuring	n. 重组, 改组, 结构调整
+genome	n. 基因组
+unrelated	adj. 无关的, 不相关的
+impeachment	n. 弹劾, 控告
+computing	n. 计算, 计算机技术|adj. 计算的
+extremist	n. 极端分子, 极端主义者|adj. 极端主义的
+benchmark	n. 基准, 基准点, 衡量标准|v. 以基准衡量
+competitiveness	n. 竞争力, 竞争性
+internally	adv. 在内部, 内部地
+hierarchical	adj. 分层的, 等级的, 层次的
+confidentiality	n. 保密, 机密性
+interdisciplinary	adj. 跨学科的, 多学科的
+limo	n. 豪华轿车（limousine 的简称）
+burgeoning	adj. 迅速发展的, 急速增长的
+interpretive	adj. 解释的, 阐释的
+abs	n. 腹肌（abdominals 的口语简称）|abbr. 防抱死制动系统, ABS 工程塑料
+holistic	adj. 整体的, 全面的, 整体论的
+para	n. 段落（paragraph 的简称）, 伞兵（paratrooper 的简称）
+analog	n. 类似物, 模拟量|adj. 模拟的
+orchestrator	n. 编曲者, 管弦乐配器者, 协调者, 编排者

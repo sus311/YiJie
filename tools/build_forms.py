@@ -6,6 +6,8 @@
 只收录满足下面条件的词形，让体积保持很小:
   * 词形还原后的原形在内置词典 dict-en-zh.tsv 里
   * 词形本身不在内置词典里（否则直接查词典就行）
+  * 运行时按后缀还原得不到这个原形（dictionary.rs 取第一个在词典里的候选，
+    例如 trading 会先命中 trad 而不是 trade，所以要写进表里）
 
 输出行格式（按词形排序，供 Rust 二分查找）:
     form \\t lemma \\t 词形说明
@@ -28,20 +30,30 @@ FORM_LABELS = {
 DATA = Path(__file__).resolve().parent.parent / "src-tauri" / "data"
 
 
-def suffix_stem_candidates(word: str) -> set[str]:
-    """与 dictionary.rs 的 stem_candidates 保持一致：这些词形运行时已经能还原，不必入表。"""
-    candidates: set[str] = set()
+def suffix_stem_candidates(word: str) -> list[str]:
+    """与 dictionary.rs 的 stem_candidates 保持一致（含尝试顺序）。"""
+    candidates: list[str] = []
+
+    def push(stem: str) -> None:
+        if len(stem) >= 3 and stem not in candidates:
+            candidates.append(stem)
+
     for suffix in ("ies", "ing", "ed", "es", "er", "or", "ly", "ness", "ment", "s"):
         if not word.endswith(suffix):
             continue
         stem = word[: -len(suffix)]
-        candidates.add(stem)
+        push(stem)
         if len(stem) >= 2 and stem[-1] == stem[-2] and stem[-1].isalpha():
-            candidates.add(stem[:-1])
-        candidates.add(stem + "e")
+            push(stem[:-1])
+        push(stem + "e")
     if word.endswith("ies"):
-        candidates.add(word[:-3] + "y")
-    return {candidate for candidate in candidates if len(candidate) >= 3}
+        push(word[:-3] + "y")
+    return candidates
+
+
+def runtime_stem(word: str, known: set[str]) -> str | None:
+    """运行时按后缀还原会命中的原形：第一个在词典里的候选。"""
+    return next((candidate for candidate in suffix_stem_candidates(word) if candidate in known), None)
 
 
 def dictionary_words() -> set[str]:
@@ -70,7 +82,7 @@ def main() -> None:
                     continue
                 if not all(c.isascii() and (c.isalpha() or c in "'-") for c in form):
                     continue
-                if lemma in suffix_stem_candidates(form):
+                if runtime_stem(form, known) == lemma:
                     continue
                 stored_lemma, stored_labels = labels.setdefault(form, (lemma, []))
                 if stored_lemma == lemma and FORM_LABELS[kind] not in stored_labels:
@@ -81,7 +93,7 @@ def main() -> None:
         for form, (lemma, form_labels) in sorted(labels.items())
     ]
     target = DATA / "dict-forms.tsv"
-    target.write_text("".join(lines), encoding="utf-8")
+    target.write_text("".join(lines), encoding="utf-8", newline="\n")
     print(f"写入 {len(lines)} 个词形，{target.stat().st_size / 1024:.0f} KiB -> {target}")
 
 

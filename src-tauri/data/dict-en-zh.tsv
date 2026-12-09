@@ -149,7 +149,7 @@ abrogation	.æbrәu'geiʃәn	n.	n. 废除, 取消
 abrupt	ә'brʌpt	adj.	adj. 突然的, 唐突的, 陡峭的, 不连贯的
 abruptly	ә'brʌptli	adv.	adv. 突然地, 唐突地
 abruptness	ә'brʌptnis	n.	n. 突然, 唐突
-abs			[计] 绝对, 美国标准局
+abs		n./abbr.	n. 腹肌（abdominals 的口语简称）abbr. 防抱死制动系统, ABS 工程塑料
 absalom	'æbsәlәm		押沙龙(《 圣经 》中 人物, 大卫王之第三子, 后因背叛其父被杀)
 abscess	'æbsis	n./vi.	n. 脓肿vi. 形成脓肿
 abscessed	'æbsist	adj.	adj. 有脓肿的
@@ -238,7 +238,6 @@ accede	æk'si:d	vi.	vi. 同意, 正式加入, 就任, 继任
 accelerant	әk'selәrәnt	n./adj.	n. 促进剂, 加速进程的东西adj. 促进的, 加速的
 accelerate	әk'selәreit	v.	v. 加速, 促进
 accelerated	әk'selәreitid	adj.	adj. 加快的[医] 加速的
-accelerating	æk'selәreitiŋ		[计] 加速
 acceleration	әk.selә'reiʃәn	n.	n. 加速, 促进, 加速度
 accelerative	әk'selәrәtiv	adj.	adj. 加速的, 促进的
 accelerator	әk'selәreitә	n.	n. 加速剂, 加速器, 油门[化] 加速器; 早强剂; 促进剂; 硫化促进剂
@@ -693,7 +692,6 @@ advance	әd'vɑ:ns	n./vi./vt.	n. 前进, 进展, 行过的路程vi. 前进, 进
 advanced	әd'vɑ:nst	adj.	adj. 在前的, 高级的, 先进的, 年老的[法] 预付的, 预支的, 垫付的
 advancement	әd'vɑ:nsmәnt	n.	n. 前进, 进步, 提升[医] 徙前术
 advancer	әd'vɑ:nsә	n.	n. 前进者；相位超前补偿器, 进相机
-advancing	æd'vɑ:nsiŋ		[计] 导前[医] 进行的
 advantage	әd'vɑ:ntidʒ	n./vt.	n. 优点, 便利, 好处, 优势vt. 有助于
 advantaged		adj.	adj. 占有利位置的；得天独厚的；有利的
 advantageous	.ædvәn'teidʒәs	adj.	adj. 有利的, 有益的
@@ -835,7 +833,7 @@ affluence	'æfluәns	n.	n. 富裕, 丰富, 流注[医] 丰富, 流入
 affluent	'æfluәnt	adj./n.	adj. 丰富的, 富裕的n. 支流, 富人
 afford	ә'fɒ:d	vt.	vt. 买得起, 足以, 给予
 affordability	əˌfɔdɚ'bɪlətɪ	n.	n. 支付能力；负担能力；可购性
-affordable			[计] 普及型
+affordable		adj.	adj. 负担得起的, 价格合理的
 affordably		adv.	adv. 不太昂贵地
 afforestation	æ.fɒri'steiʃәn	n.	n. 造林[经] 荒地造林
 affray	ә'frei	n.	n. 吵架, 滋事[法] 吵嘴, 打架, 闹事
@@ -1708,7 +1706,7 @@ anagram	'ænәgræm	n.	n. 回文构词法
 anal	'einәl	adj.	adj. 肛门的, 肛门附近的[计] 分析员
 analgesia	.ænæl'dʒi:zjә	n.	n. 止痛, 痛觉缺失[医] 痛觉缺失, 无痛法, 止痛法
 analgesic	.ænæl'dʒi:zik	adj./n.	adj. 止痛的, 痛觉缺失的n. 止痛剂
-analog	'ænәlɔ^		[计] 模拟
+analog	'ænәlɔ^	n./adj.	n. 类似物, 模拟量adj. 模拟的
 analogical	,ænә'lɔdʒikәl	adj.	adj. 相似的, 类推的, 比拟的
 analogize	ә'nælәdʒaiz	vt./vi.	vt. 对...作类比, 以类推来说明vi. 作类比推理
 analogous	ә'nælәgәs	adj.	adj. 类似的, 相似的[医] 类似的, 类同的
@@ -2013,7 +2011,6 @@ anstruther		n.	n. (Anstruther)人名；(英)安斯特拉瑟
 answer	'ɑ:nsә	n./vt./vi.	n. 答案, 回答, 回报, 答辩vt. 回答, 反驳, 适应, 响应, 符合vi. 回答, 答应, 负责, 符合, 成功
 answerable	'ɑ:nsәrәbl	adj.	adj. 有责任的, 可回答的[法] 应负责任的, 可驳斥的, 可答覆的
 answered		v.	v. 回答；回复（answer的过去式）
-answering			[计] 应答
 answerphone	'ænsɚ'fon	n.	n. 电话答录机
 ant	ænt	n.	n. 蚂蚁
 antacid	.ænt'æsid	adj./n.	adj. 中和酸的, 抗酸的n. 抗酸剂
@@ -2323,7 +2320,6 @@ applique	æ'pli:kei	n./adj.	n. 嵌花, 贴花, 加缝刺绣adj. 嵌花的, 贴�
 appliqued			在...上缝上饰物, 贴花（applique的过去式和过去分词）
 apply	ә'plai	vt./vi.	vt. 涂, 应用vi. 申请, 适用
 appoint	ә'pɒint	vt.	vt. 任命, 指定, 下令[法] 派, 派任, 任命
-appointed	ә'pɔintid		[法] 派任的, 任命的, 指定的
 appointee	ә.pɒin'ti:	n.	n. 被任命者[法] 被指定的人, 被任命者
 appointing	ə'pɔɪnt	v./adj.	v. 任命；指定；约定；装备（appoint的ing形式）adj. 委任的
 appointive	ә'pɒintiv	adj.	adj. 任命的[法] 派任的, 任命的
@@ -3201,7 +3197,6 @@ audiotape	'ɔ:diәuteip	n.	n. 录音磁带
 audiovisual		adj.	adj. 视听的, 视听教学的
 audit	'ɒ:dit	n./vt./vi.	n. 审计, 查帐vt. 查(帐), 旁听vi. 查账
 audited	ˈɔ:ditid	v.	v. 审计, 查账( audit的过去式和过去分词 )
-auditing	'ɔ:ditiŋ		[计] 审查, 审计处理[经] 查帐, 审计学
 audition	ɒ:'diʃәn	n.	n. 听, 听力, 试听[计] 审计命令
 auditor	'ɒ:ditә	n.	n. 审计员, 听者, 旁听生[经] 审计(查帐)员, 审计师, 会计检查员
 auditorium	.ɒ:di'tɒ:riәm	n.	n. 听众席, 礼堂[医] 大讲堂, 大会堂
@@ -3736,7 +3731,6 @@ balance	'bælәns	n./vi./vt.	n. 平衡, 差额vi. 平衡, 相等vt. 称, 权�
 balanced	'bælәnst	adj.	adj. 公平的, 平衡的[计] 平衡的, 对称的, 均衡的
 balancer	'bælәnsә	n.	n. 起平衡作用的人, 平衡器, 走钢丝者[化] 平衡器; 均衡器
 balanchine	ˈbælənˌtʃi:n		巴兰钦
-balancing	'bælәnsiŋ		[计] 平衡, 均衡, 结算[经] 平衡, 结出余额
 balboa	bæl'bәuә	n.	n. 巴波亚(巴拿马货币单位)
 balcombe		n.	n. (Balcombe)人名；(英)巴尔科姆
 balcon			[人名] 鲍尔肯
@@ -4186,7 +4180,6 @@ battenberg	'bætən,bə:ɡ	n.	n. （德）巴腾堡蛋糕
 batter	'bætә	v./n.	v. 连续猛打（尤其指妇女），猛击n. 面糊（食物），击球员，打击手
 battered	'bætәd	adj.	adj. 磨损的；弄垮的；破旧的；受到虐待的
 batterer	'bætərər	n.	n. 虐妻者; 虐待家属者
-battering	'bætәriŋ		[机] 打碎, 捶薄, 混合
 battersea	'bætəsi	n.	n. 巴特西（伦敦西北区）
 battery	'bætәri	n.	n. 电池, 殴打[化] 蓄电池
 batting	'bætiŋ	n.	n. 击球, 球棒的使用, 棉絮[机] 棉胎
@@ -4617,7 +4610,7 @@ bench	bentʃ	n.	n. 长椅子[机] 台
 benched	'bentʃid	adj.	adj. 台阶形状的；陡坎的；换下场的
 bencher	'bentʃә	n.	n. 坐凳子的人, 律师协会的主管委员, 划手
 benching	'bentʃiŋ	n./v.	n. 钳工加工；阶梯式开采；台阶式挖土法v. 形成阶地；为…设置条凳（bench的ing形式）
-benchmark			[计] 基准程序; 基准
+benchmark		n./v.	n. 基准, 基准点, 衡量标准v. 以基准衡量
 bend	bend	vi./vt.	vi. 变弯曲, 屈服vt. 使弯曲, 使屈服
 bendable			可弯曲的
 bended	'bendid	adj.	adj. 弯曲的
@@ -5403,7 +5396,6 @@ blissful	'blisful	adj.	adj. 充满喜悦的
 blissfully	'blɪsfəlɪ	adv.	adv. 幸福地, 充满喜悦地
 blister	'blistә	n.	n. 水疱[化] 砂眼
 blistered	'blɪstəd	adj./v.	adj. 水疮状的, 泡状的v. （使）起水泡( blister的过去式和过去分词 ); （使表皮等）涨破, 爆裂
-blistering	'blistәriŋ		[计] 起泡, 生泡[医] 发疱, 发疱的
 blisteringly	'blistəriŋli	adv.	adv. 极度地；极快地；猛烈地；愤怒地
 blithe	blaið	adj.	adj. 愉快的, 高兴的
 blithely		adv.	adv. 欢乐的, 轻率的, 无忧无虑的, 愉快的
@@ -5428,7 +5420,6 @@ blocked	blɔkt	adj.	adj. 堵塞的；被封锁的
 blocker	'blɔkә		[医] 阻滞物, 阻滞剂, 阻滞抗体
 blockhead	'blɒkhed	n.	n. 笨蛋, 傻子
 blockhouse	'blɒkhaus	n.	n. 碉堡
-blocking	'blɔkiŋ		[计] 组成块; 粘连[化] 封闭
 blocks	'blɔks	n.	n. 积木；黑金石；街区；[音]双头木鱼；楼群（block的复数）
 blockwork	'blɔkwә:k		砌块墙, 预制砌块体, 大方块
 blocky	'blɔki	adj.	adj. 短而结实的, 斑驳的
@@ -5883,7 +5874,6 @@ borough	'bә:rәu	n.	n. 自治的市镇, 区
 borrow	'bɒrәu	vt.	vt. 借, 借入, 借用[计] 借位; 借位数
 borrowed	'bɒrәud	adj.	adj. 借来的, 伪造的, 虚构的
 borrower	'bɒrәuә	n.	n. 借用人, 剽窃者[经] 借款人, 借用人
-borrowing	'bɔrәuiŋ		[经] 借款, 贷款
 borscht	bɔ:ʃt	n.	n. 罗宋汤(俄罗斯甜菜浓汤)
 borstal	'bɔ:stl		[法] 青少年感化院, 教养院
 borzoi	'bɒ:zɒi	n.	n. 俄国狼狗
@@ -6230,7 +6220,6 @@ breakdown	'breikdaun	n.	n. 崩溃, 故障[化] 事故; 击穿
 breaker	'breikә	n.	n. 断路器[化] 破碎机
 breakfast	'brekfәst	n.	n. 早餐
 breakfront	'breikfrʌnt	adj.	adj. (橱、书架等)断层式的(指中间部分突出或上半部缩进)
-breaking	'breikiŋ		[计] 断开, 停止, 设断点[化] 打开; 分割; 打碎; 轧碎; 破碎
 breakneck	'breiknek	adj.	adj. 要使颈骨折断似的, 非常危险的
 breakout	'breikajt	n.	n. 爆发, 越狱, 突围[计] 中断, 断裂
 breakpoint			[计] 断点
@@ -6584,7 +6573,6 @@ bruin	'bru:m	n.	n. 布伦熊(民间故事<<列那狐传奇>>中的熊)
 bruise	bru:z	n./vi./vt.	n. 青肿, 挫伤, 擦伤vi. 受伤, 擦伤vt. 使受伤, 研碎
 bruised		adj.	adj. [医]青肿的；瘀紫的
 bruiser	'bru:zә(r)	n.	n. 职业拳击家, 彪形大汉, 气力大爱打架的人[化] 压碎机
-bruising			[化] 硬伤
 bruit	bru:t	vt.	vt. 散播[医] [杂]音
 brummie	'brʌmi		<英口>Ⅰ n.伯明翰人
 brunch	brʌntʃ	n.	n. 早午餐
@@ -6651,7 +6639,6 @@ bub	bʌb	n.	n. 小弟弟, 小家伙
 bubba	'bʌbə	n.	n. （美）好老弟
 bubble	'bʌbl	n./vi./vt.	n. 泡沫vi. 冒泡, 沸腾vt. 使冒泡, 滔滔不绝地说
 bubblegum	ˈbʌblgʌm		<美俚>泡泡糖摇滚舞曲
-bubbling			[化] 起泡; 冒泡; 沸腾
 bubbly	'bʌbli	adj./n.	adj. 多泡的, 起泡的n. 香槟酒
 bubonic	bju:'bɔnik		[医] 腹股沟淋巴结炎的
 buccal	'bʌkәl	adj.	adj. 颊的, 口的, 口腔的
@@ -6753,7 +6740,6 @@ bulgaria	bʌl'^eәriә	n.	n. 保加利亚
 bulgarian	bʌl'ɡεәriәn	n.	n. 保加利亚人；保加利亚语
 bulge	bʌldʒ	n./vi./vt.	n. 胀, 膨胀vi. 凸出vt. 使膨胀
 bulger	'bʌldʒә	n.	n. 凸面木杆
-bulging	'bʌldʒiŋ		[机] 打气, 膨胀
 bulgur	'bjl^jә(r)	n.	n. 碾碎的干小麦
 bulimia	bju:'limiә	n.	n. 食欲过盛[医] 善饥, 食欲过盛
 bulimic			[医] 善饥的, 食欲过盛的
@@ -6878,7 +6864,7 @@ burford		n.	n. (Burford)人名；(英)伯福德
 burg	bә:^	n.	n. 城, 镇
 burge		n.	n. (Burge)人名；(法)比尔热；(英)伯奇
 burgeon	'bә:dʒәn	n./v.	n. 芽, 嫩枝v. 萌芽, 发芽
-burgeoning			[计] 急速增长的
+burgeoning		adj.	adj. 迅速发展的, 急速增长的
 burger	'bә:ɡә	n.	n. 汉堡包（等于hamburger）
 burgess	'bә:dʒis	n.	n. (自治市的)市民, 自由民[法] 自治市公民, 市民
 burgh	'bә:g	n.	n. 自治市
@@ -7031,7 +7017,6 @@ buxton		n.	n. (Buxton)人名；(英)巴克斯顿
 buy	bai	vt./n.	vt. 买, 获得n. 购买, 买得的东西
 buyback	'baibæk	n.	n. 回购, 回买协议
 buyer	'baiә	n.	n. 买主, 买方[经] 买主, 买方, 买手
-buying	'baiiŋ		[经] 买气; 买进
 buyout	ˈbaɪaʊt	n.	n. 全部买下; 买下（公司或产业）
 buz	'bʌz	abbr.	abbr. buzzer 蜂音器, 蜂鸣器
 buzz	bʌz	n./vi./vt.	n. 嗡嗡声, 流言vi. 发出嗡嗡声, 说闲话vt. 使嗡嗡叫, 散布
@@ -7529,7 +7514,6 @@ capone		n.	n. 卡波尼（歌手）；卡蓬（美国黑手党老大）
 capp			[化] 计算机辅助生产计划
 capped		vi.	vi. 脱帽致意（cap的过去式与过去分词形式）
 capper	'kæpә	n.	n. 诱骗者, 帽商, 封口机[建] 封口机, 压盖机
-capping	'kæpiŋ		[医] 髓盖, 盖髓术, 盖髓物
 cappuccino	kæpj'tʃi:nәj	n.	n. 热牛奶咖啡
 capra		n.	n. (Capra)人名；(罗、英、法、德、西、意)卡普拉山羊属
 capri	'kɑ:pri:	n.	n. 卡普里酒（产于卡普里岛）；（意大利南方的）卡普里岛
@@ -7780,7 +7764,6 @@ carruthers		n.	n. (Carruthers)人名；(英)卡拉瑟斯
 carry	'kæri	n./vt./vi.	n. 进位, 射程, 运载vt. 携带, 运送, 支持, 传送, 包含vi. 被携带, 能达到
 carryall	'kæriɔ:l	n.	n. 一种四轮马车, 军用大轿车, 一种载客汽车, 大提包/箱, 轮式铲运机
 carrycot	'kærikɔt	n.	n. 轻便婴儿床
-carrying	'kæriiŋ		[法] 运载
 carryover		n.	n. 移后扣减；移行
 carshalton		n.	n. 卡苏顿（位于伦墩郊区）
 carsick	'kɑ:sik	adj.	adj. 晕车的
@@ -8452,7 +8435,6 @@ chargehand	'tʃɑ:dʒhænd	n.	n. <英>工头,领班
 chargepayer	tʃɑ:dʒɪ'peɪə	n.	n. 人头税纳税人
 charger	'tʃɑ:dʒә	n.	n. 充电器, 冲锋者, 战马[化] 充电器; 装料机; 加料机
 charges		n.	n. 费用；手续费；运费
-charging	'tʃɑ:dʒiŋ		[计] 计费的[化] 充电; 装料
 charing	'tʃɑ:riŋ		[建] 炭化
 chariot	'tʃæriәt	n.	n. 二轮战车
 charioteer	.tʃæriә'tiә	n.	n. 战车的御者
@@ -8557,7 +8539,6 @@ cheapskate	'tʃi:pskeit	n.	n. <美俚>守财奴,吝啬鬼
 cheat	tʃi:t	n./v.	n. 欺骗, 作弊, 骗子v. 欺骗, 逃脱, 骗取
 cheated	tʃi:tid	v.	v. 欺骗, 哄骗( cheat的过去式和过去分词 ); （尤指在游戏、比赛、考试等中）欺诈; 作弊; 已婚或有固定性伙伴的人与他人有秘密性关系
 cheater	'tʃi:tә	n.	n. 骗子, 诈手
-cheating	'tʃi:tiŋ		[经] 行骗
 chechen	tʃə'tʃen	n.	n. 车臣
 check	tʃek	n./vt./vi.	n. 检查, 支票, 阻止物, 寄物牌, 象棋中将军vt. 检查, 阻止, 核对, 寄存, 托运vi. 逐项相符, 开支票
 check-in		n.	n. 报到, 抵达, 签到
@@ -8569,7 +8550,6 @@ checked	tʃekt	adj.	adj. 有格子图案的, 闭音节的, 选中的
 checker	'tʃekә	n.	n. 制止者, 查对者, 阻止者[计] 检查程序, 检验程序, 检验器, 西洋跳棋
 checkerboard	'tʃekәbɔ:d	n./vt.	n. 棋盘, 方格图案vt. 在...上面纵横交错地排列/分布[计] 检测板, 西洋棋盘
 checkered	'tʃekәd	adj.	adj. 盛衰无常的, 多波折的, 有格子花的, 有...交错着的, 变化多端的[机] 网纹板[钢板]
-checking	'tʃekiŋ		[计] 检查的[化] 校核; 检验; 浅裂纹
 checklist		n.	n. 清单, (美)选举人名单, 名册, 目录册
 checkmark	'tʃek,ma:k	n.	n. 选择目录；检查标志；注销记录
 checkmate	'tʃekmeit	n./vt.	n. 击破, 彻底失败vt. 制止, 大败, 将死
@@ -8674,7 +8654,6 @@ chew	tʃu:	vt./vi./n.	vt. 咀嚼, 嚼碎vi. 咀嚼, 细想n. 咀嚼, 咀嚼物
 chewable		adj.	adj. chew的变形
 chewed	tʃu:d	v.	v. 咀嚼, 咬( chew的过去式和过去分词 ); （因为紧张等）咬住, 不停地啃, （为尝味道）不停地咀嚼
 chewer	'tʃu:ə	n.	n. 反刍动物；咀嚼口香糖的人
-chewing			[医] [咀]嚼
 chewy	'tʃu:i	adj.	adj. 需要多嚼的, 难嚼的
 cheyne		n.	n. (Cheyne)人名；(英)切恩
 chez	ʃei	prep.	prep. 于(某宅), 在
@@ -8744,7 +8723,6 @@ chill	tʃil	n./adj./vt.	n. 寒冷, 寒意, 失意adj. 寒冷的, 冷漠的vt. 
 chilled	tʃild	adj.	adj. 已冷的, 冷硬了的, 冷冻了的[建] 冷却了的, 冷凝了的, 淬火迟的
 chiller	'tʃilә	n.	n. 惊险小说, 冰箱内的食物冷冻格, 脱蜡冷冻结晶器, 冷却装置, 冷冻工人[化] 激冷器
 chilli	'tʃili	n.	n. 红辣椒
-chilling	'tʃiliŋ		[计] 冷却, 致冷
 chillingly		adv.	adv. 冷淡地, 令人寒心地
 chilly	'tʃili	adj.	adj. 寒冷的, 冷淡的, 不友好的[建] 番椒, 冷
 chiltern	'tʃiltә:n		白垩质, 砂质
@@ -8890,7 +8868,6 @@ chophouse	'tʃɒphaus	n.	n. 排骨餐馆
 chopin		n.	n. 肖邦（波兰钢琴家）
 chopped	tʃɔpt	v.	v. 砍；斩碎；大量削减（chop的过去分词）
 chopper	'tʃɒpә	n.	n. 切物之人, 斧头, 切肉大刀[化] 切碎机; 切...机; 断裂剂(热原子化学); 断路器; 斩波器; 断续器
-chopping	'tʃɔpiŋ		[电] 截断
 choppy	'tʃɒpi	adj.	adj. 猛地一动一停的, 突变的[经] 震荡的
 chopstick	'tʃɔpstik	n.	n. 筷子
 chopsticks	'tʃɒpstiks	n.	n. 筷子
@@ -9316,7 +9293,6 @@ cleanness	'kli:nnis	n.	n. 清洁, 干净
 cleanout		n.	n. 清除, 清洗[化] 清除; 清焦(如裂化炉,分馏塔盘)
 cleanse	klenz	vt.	vt. 使清洁, 净化, 使纯净[建] 纯化, 净化, 精炼
 cleanser	'klenzә	n.	n. 使清洁的东西, 清洁剂, 清洁工[建] 泸清器, 清洁器, 刮净器
-cleansing	'klenziŋ		[医] 洗净, 清洗法
 cleanup	'kli:nʌp	n.	n. 清除, 暴利[经] 清扫工作, 扫除
 clear	kliә	adj./adv./vt.	adj. 清楚的, 明确的, 澄清的adv. 清晰地vt. 澄清, 清除障碍
 clear-cut		adj.	adj. 轮廓清晰的, 明确的, 清楚的[法] 清晰的, 明确的, 轮廓清楚的
@@ -9462,7 +9438,6 @@ clonal	'klәjnәl	adj.	adj. 无性系的, 克隆的[医] 无性系的, 纯系�
 clone	klәun	n.	n. 无性系[计] 代用件
 cloned	kləund	v.	v. （使某物）无性繁殖( clone的过去式和过去分词 )
 clonidine	'klɔnidi:n		[化] 可乐定
-cloning	'klɔniŋ		[计] 研制兼容产品[化] 克隆
 clop	klɒp	n./vi.	n. 马蹄声vi. 发得得声
 close	klәuz	n./adj./vt.	n. 结束, 完结adj. 靠近的, 亲近的, 亲密的, 严密的, 关闭的, 狭窄的, 秘密的vt. 关, 结束, 使靠近, 封闭, 使接近
 close-up	'klәuzʌp	n.	n. 特写镜头, 仔细的观察, 小传[化] 闭合; 接通
@@ -9545,7 +9520,6 @@ clunky	ˈklʌŋki	adj.	adj. 粗笨的；笨重的
 cluny	'klu:ni	n.	n. 克卢尼市（城市名）
 cluster	'klʌstә	n./vi./vt.	n. 串, 丛, 群, 簇vi. 成串, 丛生vt. 使聚集
 clustered		adj.	adj. 成群的, 集束的
-clustering	'klʌstәriŋ		[计] 分类归并; 聚类
 clutch	klʌtʃ	n./vt.	n. 抓紧, 掌握, 离合器, 一窝小鸡vt. 抓住, 踩汽车离合器踏板[计] 联轴器; 离合器
 clutter	'klʌtә	n./vt.	n. 杂乱vt. 弄乱, 使凌乱
 cluttered	ˈklʌtəd	v.	v. 杂物, 零乱的东西<X>零乱<DDX>vt.( clutter的过去式和过去分词 ); 乱糟糟地堆满, 把…弄得很乱; （以…） 塞满…
@@ -10106,7 +10080,6 @@ commission	kә'miʃәn	n./vt.	n. 委任状, 任官令, 所委职责, 佣金, 犯
 commissionaire	kә,miʃә'neә	n.	n. (电影院/剧院/旅馆等处的)门卫, 穿制服的看门人, 门警
 commissioned		adj.	adj. 受委任的, 现役的, 受任命的[法] 经授权的, 委任的, 受任命的
 commissioner	kә'miʃәnә	n.	n. 委员, 理事, 行政长官[法] 委员, 政府的特派员, 地方地官
-commissioning	kә'miʃәniŋ		[计] 试的[化] 试运转; 试车; 投产; 投入生产
 commit	kә'mit	vt.	vt. 委托(托付), 犯罪, 指派...作战, 使承担义务[法] 犯, 做, 把...交托给
 commitment	kә'mitmәnt	n.	n. 委托, 交押, 承担义务, 赞助[医] 院禁
 committal	kә'mitәl	n.	n. 委托, 交押, 承担义务, 犯罪[经] 评论
@@ -10143,7 +10116,6 @@ communicability			[医] 传染性
 communicable	kә'mju:nikәbl	adj.	adj. 可传达的, 会传染的, 爱说话的[医] 有传染性的
 communicant	kә'mju:nikәnt	n./adj.	n. 领圣餐的人, 传达信息者, 通知者adj. 共有的
 communicate	kә'mju:nikeit	vt./vi.	vt. 显露, 传达, 感染vi. 通讯
-communicating			[计] 通信的
 communication	kә.mju:ni'keiʃәn	n.	n. 交流, 交通, 通讯[计] 通信
 communicational	kəmjuːnɪ'keɪʃənəl	adj.	adj. 通信的；通讯的；交往的
 communicative	kә'mju:nikeitiv	adj.	adj. 健谈的, 爱说话的, 交际的
@@ -10223,7 +10195,7 @@ competing		adj.	adj. 相互矛盾的；抵触的
 competition	.kɒmpi'tiʃәn	n.	n. 竞争, 竞赛[经] 竞争, 竞销, 比赛
 competitive	kәm'petitiv	adj.	adj. 竞争的
 competitively		adv.	adv. 好竞争地；有竞争力地
-competitiveness			[经] 竞争
+competitiveness		n.	n. 竞争力, 竞争性
 competitor	kәm'petitә	n.	n. 竞争者[经] 竞争者, 竞争对手
 compilation	.kɒmpi'leiʃәn	n.	n. 编辑, 编纂, 编辑(编纂)物[计] 编译
 compile	kәm'pail	vt.	vt. 编译, 编辑, 编纂, 收集
@@ -10305,7 +10277,6 @@ compressive	kәm'presiv	adj.	adj. 有压缩力的[机] 有压缩力, 压缩性�
 compressor	kәm'presә	n.	n. 压缩物, 压缩机, 压肌
 comprise	kәm'praiz	vt.	vt. 包含, 构成
 compromise	'kɒmprәmaiz	n./vi./vt.	n. 妥协, 折中, 折中方案, 和解vi. 妥协处理vt. 危害
-compromised	ˈkɔmprəmaizd		[医]妥协, 让步的, 缺乏抵抗力的, 缺乏免疫力的, 妥协的
 compromiser		n.	n. compromise的变形
 compromising		adj.	adj. 妥协的；让步的
 compton	'kɔmptәn	n.	n. 康普顿（姓氏, 美国城市）
@@ -10330,7 +10301,7 @@ computerization	kәm,pju:tәrai'zeiʃәn; -ri'z-	n.	n. 给...装备电子计算�
 computerize	kәm'pju:tәraiz	vt.	vt. 用电脑处理, 使电脑化[经] 给...装备电脑, 用电脑计算
 computerized	kәm'pju:tәraizd	adj.	adj. 电脑的；用电脑处理的；电脑化的
 computers		n.	n. 计算机, 电脑（computer的复数）
-computing	kәm'pju:tiŋ		[计] 计算
+computing	kәm'pju:tiŋ	n./adj.	n. 计算, 计算机技术adj. 计算的
 comrade	'kɒmreid	n.	n. 同志, 伙伴
 comradely	'kɔmreidli	adj.	adj. 同志式的, 同志般的
 comradeship	'kɔmreidʃip	n.	n. 同志关系, 友谊, 伙伴情谊
@@ -10508,7 +10479,7 @@ confide	kәn'faid	vt./vi.	vt. 吐露, 委托vi. 信赖
 confidence	'kɒnfidәns	n.	n. 信心[电] 可靠
 confident	'kɒnfidәnt	adj.	adj. 有信心的, 有把握的
 confidential	.kɒnfi'denʃәl	adj.	adj. 机密的, 获他人信赖的, 易于信任他人的[经] 秘密件
-confidentiality			[计] 机密性[经] 保密
+confidentiality		n.	n. 保密, 机密性
 confidentially		adv.	adv. 秘密地；作为心腹话地
 confidently		adv.	adv. 自信地；安心地
 confiding	kәn'faidiŋ	adj.	adj. 深信不疑的, 易于相信别人的
@@ -10644,7 +10615,6 @@ connect	kә'nekt	v.	v. 连接, 联合, 联系
 connected	kә'nektid	adj.	adj. 连接的, 连贯的, 有联系的, 关联的, 连结的, 有关系的
 connectedness			[计] 连通性
 connecticut	kә'netikәt	n.	n. 康涅狄格
-connecting	kә'nektiŋ		[计] 接线的
 connection	kә'nekʃәn	n.	n. 连接, 关系, 前后关系
 connective	kә'nektiv	adj./n.	adj. 易于连接的, 连接的n. 连接物, 关联词[计] 连接词
 connectivity	kәnek'tiviti		[计] 连通性, 连通度
@@ -10871,7 +10841,6 @@ contemptuous	kәn'temptʃuәs	adj.	adj. 轻蔑的, 鄙视的, 瞧不起人的
 contemptuously		adv.	adv. 轻蔑地
 contend	kәn'tend	vi./vt.	vi. 奋斗, 斗争, 竞争vt. 为...斗争
 contender	kәn'tendә(r)	n.	n. 参赛者, 争论者, 斗争者, 竞争者
-contending			[计] 争先的
 content	kәn'tent	n./adj./vt.	n. 内容, 满足, 意义, 要旨adj. 满足的, 满意的vt. 使...满足, 使...安心
 contented	kәn'tentid	adj.	adj. 满足的, 心安的
 contentedly		adv.	adv. 满足地；安心地
@@ -10933,7 +10902,6 @@ contract	'kɒntrækt	n./vt./vi.	n. 合约, 婚约, 契约vt. 使皱缩, 使缩�
 contracted	kәn'træktid	adj.	adj. 收缩了的, 已定约的, 契约的
 contractile	kәn'træktail	adj.	adj. 会缩的, 有收缩性的[医] 收缩的
 contractility	.kɒntræk'tiliti	n.	n. 收缩性, 缩小性, 伸缩力[医] 收缩性, 收缩力
-contracting	'kɔntræktiŋ		[法] 缔约的, 承包的
 contraction	kәn'trækʃәn	n.	n. 收缩, 缩写式, 害病[医] 收缩; 挛缩; 牙弓内缩
 contractionary	kənt'rækʃənrɪ	adj.	adj. （如以抑制消费增长等方式）引起经济萎缩（或紧缩）的
 contractor	'kɒntræktә	n.	n. 立契约的人, 承包商[化] 承包者; 承包工厂
@@ -10982,7 +10950,6 @@ controllability			[计] 可控制性[化] 可控性; 能控性
 controllable	kәn'trәulәbl	adj.	adj. 可管理的, 能操纵的, 可控制的
 controlled	kәn'trәuld	adj.	adj. 受约束的, 克制的[法] 受管制的, 受控制的, 受管辖的
 controller	kәn'trәulә	n.	n. 控制器, 管理者
-controlling			[计] 控制的
 controversial	.kɒntrә'vә:ʃәl	adj.	adj. 争论的, 论争的, 被议论的
 controversially	,kɔntrə'və:ʃəli	adv.	adv. 颇有争议地；引起争议地
 controversy	'kɒntrәvә:si	n.	n. 论争, 辩论, 论战, 争论[法] 论战, 争论, 争吵
@@ -11097,7 +11064,6 @@ coonskin	'ku:nskin	n.	n. 浣熊毛皮
 coop	ku:p	n./vt.	n. 狭小空间, 鸡笼, 捕鱼篓vt. 关进鸡舍, 监禁
 cooper	'ku:pә	n.	n. 制桶工人
 cooperate	kәu'ɒpәreit	vi.	vi. 合作, 协力, 配合
-cooperating	kәu'ɔpәreitiŋ		[计] 协同操作
 cooperation	kәu.ɒpә'reiʃәn	n.	n. 合作, 协力, 配合
 cooperative	kәu'ɔpәrәtiv	adj.	adj. 合作的；合作社的
 cooperatively	kəu'ɔpəreitivli	adv.	adv. 合作地
@@ -11107,7 +11073,6 @@ coopers	'kuːpə	n./vt./vi.	n. 桶匠, 制桶工人, 修桶工vt. 制造(桶)�
 coopt	kəu'ɔpt	vt.	vt. 增补…为新成员
 coordinate	kәu'ɒ:dineit	n./adj./v.	n. 同等的人(或物), 坐标adj. 同等的, 并列的v. (使)协调
 coordinated		vt.	vt. 调节；调整；整理；使调和（coordinate的过去分词）
-coordinating			[计] 协调的
 coordination	kәu.ɒ:di'neiʃәn	n.	n. 同等, 协调[计] 协调; 进程协调
 coordinator	kәu'ɒ:dineitә	n.	n. 协调者, 同等的人或物[化] 协调器
 coot	ku:t	n.	n. 白骨顶(鸟), 笨人, 傻瓜
@@ -11445,7 +11410,6 @@ councilor	'kaunsilә	n.	n. 地方议会成员, 议会委员, 顾问, 评议员, 
 councilwoman	'kajnsәl,wjmәn		[法] 女议员
 counsel	'kaunsәl	n./v.	n. 商议, 忠告, 法律顾问v. 商议, 劝告
 counseling	'kaunsәliŋ	n.	n. 咨询服务
-counselling			[法] 评议, 商议, 指导
 counsellor	'kaunsәlә	n.	n. 顾问, 辅导员, 律师
 counselor	'kaunsәlә	n.	n. 顾问, 参事, 法律顾问
 count	kaunt	vt./vi./n.	vt. 计算, 视为vi. 计数n. 计算, 合计, 计数, 伯爵
@@ -12713,7 +12677,6 @@ datebook	'deitbuk		记事册(记载重要日期、约会等)
 dated	'deitid	adj.	adj. 有日期的, 陈旧的
 dateless	'deitlis	adj.	adj. 无日期的, 无限期的, 远古的, 经住时间考验的, 无伴侣的
 dateline		n.	n. 日期
-dating	'deitiŋ		[计] 记日期的[经] 注明日期
 datsun			大产牌汽车
 datum	'deitәm	n.	n. 论据, 材料, 资料, 已知数[医] 材料, 资料, 论据
 daub	dɒ:b	v./n.	v. 涂抹, 乱画, 弄脏n. 污迹, 劣画
@@ -12784,7 +12747,6 @@ dce			[计] 数据电路终端设备, 数据通信设备
 dcf			[医] 直接离心浮选[法]
 dci			[计] 直接通道接口
 dcm		abbr.	abbr. 资料通信多工器；扩张型心肌病；直流电源（Direct-Current Main）
-dcs			[计] 分布式计算机系统
 dd			神学博士[计] 数据定义, 数据词典, 磁盘驱动器, 双密度
 ddr			[计] 与设备有关的程式, 数字数据记录器, 设备动态重配置
 ddt	,di:,di:'ti:	n.	n. 滴滴涕[计] 数字数据收发器, 动态调试技术, 动态调试工具
@@ -12948,7 +12910,6 @@ decide	di'said	v.	v. 决定, 判决
 decided	di'saidid	adj.	adj. 确定的, 坚决的
 decidedly	di'saididli	adv.	adv. 决定了, 坚决, 明显, 显而易见, 显然, 明确, 果断, 毫无疑问
 decider		n.	n. 决定者, 决赛, 裁决者[计] 判定器, 求解部件
-deciding	di'saidiŋ		[计] 判定
 deciduous	di'sidjuәs	adj.	adj. 每年落叶的, 非永久性的[医] 脱落的
 decile	'desil	n.	n. & adj.[数][统]十分位数(的)
 deciliter	'desili:tә(r)	n.	n. 分升, 十分之一升
@@ -13038,7 +12999,6 @@ decoupling	di'kʌpliŋ		[计] 去耦, 退耦[化] 解耦; 去偶; 去偶合
 decoy	di'kɒi	n.	n. 圈套, 诱骗
 decrease	'di:kri:s	n.	n. 减少, 减少量
 decreased	di:ˈkri:st	v.	v. （使）缩短, 减小, 减少( decrease的过去式和过去分词 )
-decreasing	di'kri:siŋ		[计] 下降的
 decree	di'kri:	n./vt./vi.	n. 法令, 判决, 天意vt. 颁布, 判决vi. 发布命令
 decrement	'dekrimәnt	n.	n. 渐减, 减少, 减少量[计] 减量; 减
 decrepit	di'krepit	adj.	adj. 衰老的
@@ -13134,7 +13094,6 @@ definable	di'fainәbl	adj.	adj. 可解说的, 可下定义的, 可解释的
 define	di'fain	vt.	vt. 定义, 规定, 使明确
 defined	di'faind	adj.	adj. 清晰的, 轮廓分明的；有定义的, 确定的
 definer		n.	n. 定义者（define的名词形式）
-defining			[计] 定义的
 definite	'definit	adj.	adj. 明确的, 一定的[法] 明确的, 确切的, 一定的
 definitely	'definitli	adv.	adv. 明确无疑地, 清楚地
 definiteness	de'fɪnətnes		确定性
@@ -13513,7 +13472,6 @@ dependant	di'pendәnt	n.	n. 家眷, 侍从, 食客[法] 受赡养人, 家庭负
 dependence	di'pendәns	n.	n. 依赖, 依存, 信赖[医] 依赖(如对药物的依赖,即瘾或癖), 从属, 偏利共生
 dependency	di'pendәnsi	n.	n. 属国, 保护地, 从属物[医] 从属, 从属部
 dependent	di'pendәnt	n./adj.	n. 依赖他人者adj. 依赖的, 从属的
-depending			[计] 依赖
 depersonalization	di:,p:sәnәlai'zeiʃәn; -li'z-		[医] 人格解体
 depersonalize	di:'pә:sәnә,laiz	vt.	vt. 使失去个性, 使失去个人自我感, 使与个人无关, 使变得客观
 depersonalized	di:ˈpə:sənəˌlaizd	v.	v. 使失去个性( depersonalize的过去式和过去分词 )
@@ -13529,7 +13487,7 @@ deplore	di'plɒ:	vt.	vt. 悲悼, 哀叹, 对...深感遗憾
 deploy	di'plɒi	v.	v. 展开, 配置
 deployable		adj.	adj. 可开展的
 deployed	diˈplɔid	v.	v. （尤指军事行动）使展开( deploy的过去式和过去分词 ); 施展; 部署; 有效地利用
-deployment			[计] 展开
+deployment		n.	n. 部署, 调配, 展开
 depoliticization	'di:pə-,litisai'zeiʃən; -si'z-	n.	n. 非政治化, 脱离政治；不涉及政治, 不过问政治, 退出政界
 depoliticize	ˌdi:pə'lɪtəˌsaɪz	vt.	vt. 使非政治化
 depoliticized	diːpə'lɪtɪsaɪz	vt.	vt. 使…非政治化
@@ -14725,7 +14683,6 @@ disseminator		n.	n. 播种者, 传播者
 dissension	di'senʃәn	n.	n. 意见不合, 纠纷, 争吵[法] 异议, 纷争
 dissent	di'sent	n./vi.	n. 异议vi. 持异议, 不同意
 dissenter	di'sentә	n.	n. 持异议者, 不同意者, 不顺从国教者
-dissenting	di'sentiŋ		[法] 不同意的, 不赞成的
 dissention	dɪ'sentaɪən	n.	n. 异议; 纠纷
 dissertation	.disә'teiʃәn	n.	n. 论文
 disservice	dis'sә:vis	n.	n. 伤害, 帮倒忙的行为
@@ -14883,7 +14840,6 @@ divide	di'vaid	vi./vt./n.	vi. 分开, 分配, 分裂vt. 分, 分开, 分裂, �
 divided	dә'vaidid	adj.	adj. 分开的
 dividend	'dividend	n.	n. 被除数, 股利
 divider	di'vaidә	n.	n. 划分者, 分隔物, 间壁[计] 除法器
-dividing	di'vaidiŋ		[机] 分度
 divination	.divi'neiʃәn	n.	n. 占卜, 卜卦, 预测
 divinatory	di'vinәtәri	adj.	adj. 占卜的, 预见的, 预言的
 divine	di'vain	adj./n.	adj. 神的, 神圣的, 非凡的n. 神学家
@@ -15149,7 +15105,6 @@ dopaminergic	,dәjpәmi'n:dʒik	adj.	adj. [生]多巴胺能的
 dopant	'dәupәnt	n.	n. 掺杂物, 掺杂剂
 dope	dәup	n./vt.	n. 吸毒者, 笨蛋, 麻醉药物, 粘稠物vt. 麻痹, 上涂料, 预测出
 dopey	'dәupi	adj.	adj. 被麻醉的, 呆笨的, 迟钝的
-doping	'dәupiŋ		[计] 掺杂
 doppelganger	'dɒpelɡɑ:nɡər	n.	n. <德>（德国民间传说中活人的）幽灵; ; 面貌相似的人, 另一个我
 doppler	'dɔplә	adj.	adj. （奥地利物理学家）多普勒的
 dora	'dɔ:rә	abbr.	abbr. 运筹学与分析局（Directorate of Operational and Analysis）
@@ -15276,7 +15231,7 @@ downie		n.	n. (Downie)人名；(英)唐尼
 downing			唐宁
 downland		n.	n. 丘陵地
 downlink	'dajnliŋk		[计] 下行链路
-download			[计] 卸载, 下栽
+download		v./n.	v. 下载n. 下载, 下载的文件
 downloadable		adj.	adj. 可下载的
 downloaded	ˈdaunləudid	v.	v. 将（程序, 资料等）从大计算机系统输入小计算机系统, 下载( download的过去式和过去分词 )
 downloading	'daunlaudiŋ	n.	n. 下装, 下载；下传
@@ -15292,7 +15247,6 @@ downshift	'daun,ʃift	v.	v. (汽车等)调低速档
 downside	'daunsaid	n.	n. 底侧；下降趋势
 downsize	daun'saiz	vt.	vt. 以较小尺寸设计；缩小尺寸；裁减人数
 downsized	ˈdaunˌsaizd	v.	v. 以较小尺寸设计（或制造）, 缩小（汽车等的）外部尺寸( downsize的过去式和过去分词 )
-downsizing			[计] 小型化
 downslide		n.	n. 行市下跌, 工商业下降
 downslope	'daʊnsləʊp	adj./adv.	adj. 下坡的adv. 向着坡下
 downspout	'daunspaut		[化] 降液管; 溢流管
@@ -15534,7 +15488,6 @@ drover	'drәuvә	n.	n. 把家畜赶到市集的人, 家畜贩子
 droves	d'rəʊvz	n.	n. 人群
 drown	draun	vi./vt.	vi. 淹死vt. 把...淹死, 淹没
 drowned	draund	v.	v. （使）淹没, （使）溺死( drown的过去式和过去分词 ); 浸透; 浸泡; 压过
-drowning	'drauniŋ		[医] 淹溺, 淹死
 drowse	drauz	n./vi./vt.	n. 瞌睡vi. 打瞌睡vt. 使瞌睡
 drowsily	'drauzili	adv.	adv. 爱睡地, 昏昏欲睡地, 懒洋洋地
 drowsiness	'drauzinis	n.	n. 睡意[医] 倦睡, 瞌睡
@@ -15559,7 +15512,6 @@ drum	drʌm	n./vi./vt.	n. 鼓, 鼓声vi. 击鼓, 作鼓声vt. 打鼓奏出
 drumbeat	'drʌmbi:t	n.	n. 鼓声
 drumhead	'drʌmhed	n.	n. 鼓面皮, 鼓膜, 绞盘头
 drummer	'drʌmә	n.	n. 鼓手, 旅行推销员[经] 跑街, 旅行商人, 旅行销货人
-drumming	'drʌmiŋ		[机] 转鼓加工
 drummond		n.	n. (Drummond)人名；(英)德拉蒙德；(葡、捷)德鲁蒙德；(法)德吕蒙
 drumroll	'drʌmrәjl	n.	n. 击鼓, 击鼓声
 drumstick	'drʌmstik	n.	n. 鼓槌, 鸡腿下段
@@ -15575,7 +15527,6 @@ dry	drai	adj./vt./vi.	adj. 干的, 无酒的, 枯燥无味的, 干燥的vt. 把
 dryad	'draiәd	n.	n. 树神
 dryden		n.	n. 屈莱顿（英国诗人）
 dryer	'draiә	n.	n. 干衣机, 干燥剂[化] 干燥剂; 催干剂; 干燥器; 干燥设备; 烘箱
-drying	'draiiŋ		[计] 干燥的
 dryish	'draiiʃ	adj.	adj. 稍干的
 dryland	'drailænd	n.	n. 旱地
 dryly	'draili	adv.	adv. 冷淡地, 枯躁无味地
@@ -16494,7 +16445,7 @@ elwyn	'elwin	n.	n. 埃尔温（男子名, 等于Elwin）
 ely	'i:li	n.	n. 伊利（男子名）
 elysees		n.	n. (Elysees)人名；(法)埃利塞
 elysian	i'liʒiәn	adj.	adj. 乐土的, 象天堂的
-em	em		[计] 媒体用毕符[化] 射气
+em	em	n.	n. 全身, 全方（印刷度量单位）
 emaciate	i'meisieit	vt.	vt. 使消瘦, 使憔悴
 emaciated	i'meisieitid	adj.	adj. 瘦弱的, 衰弱的
 emaciation	i.meisi'eiʃәn	n.	n. 瘦弱, 憔悴, 衰弱[医] 消瘦
@@ -16582,7 +16533,6 @@ emergence	i'mә:dʒәns	n.	n. 出现, 浮现, 发生
 emergencies		n.	n. 紧急需要；紧急事件
 emergency	i'mә:dʒәnsi	n.	n. 紧急状况, 紧急事件, 紧急需要[化] 紧急情况
 emergent	i'mә:dʒәnt	adj.	adj. 紧急的, 浮现的, 出现的, 自然发生的[医] 紧急的, 意外的
-emerging			[法] 出现的, 发生的, 形成的
 emerita	i'merәtә	adj./n.	adj. (妇女)荣誉退职的,退休后保留头衔的n. 荣誉退休的妇女
 emeritus	i'meritәs	adj.	adj. 名誉退休的, 退休后保留头衔的
 emerson	'emәsn	n.	n. 爱默生（Ralph Waldo Emerson 美国思想家, 诗人）
@@ -16682,7 +16632,6 @@ emptily	'emptili	adv.	adv. 空虚地, 虚无地
 emptiness	'emptinis	n.	n. 空虚, 无知
 empty	'empti	adj./n./vt.	adj. 空的, 空虚的, 空腹的, 空洞的n. 空的东西, 空车vt. 倒空, 使变空, 使排出
 empty-handed		adj.	adj. 空手的, 徒手的
-emptying	'emptiiŋ		[化] 排空
 empyreal	.empai'ri:әl	adj.	adj. 最高天的, 九天的, 苍天的
 empyrean	.empai'ri:әn	n.	n. 最高天, 九天, 苍天
 ems			扩展内存规范[计] 电子邮件系统, 电子报文系统, 特快专递, 扩展内存规范
@@ -17922,7 +17871,6 @@ expand	ik'spænd	vt./vi.	vt. 使膨胀, 详述, 扩张vi. 张开, 发展vt. �
 expandable	ik'spændәbl	adj.	adj. 可张开的；可膨胀的
 expanded	ik'spendid	adj.	adj. 扩充的；展开的
 expander	ik'spændә	n.	n. 扩展器, 扩管器[计] 扩展器; 扩大器
-expanding	iks'pændiŋ		[机] 扩张工作
 expanse	ik'spæns	n.	n. 宽阔区域, 宽阔, 天空
 expansion	ik'spænʃәn	n.	n. 扩充, 开展, 膨胀[计] 扩展
 expansionary	ik'spænʃәnәri	adj.	adj. 扩张性的, 发展性的, 展开性的
@@ -18153,7 +18101,7 @@ extraverted	'ekstrəvə:tid	adj./v.	adj. 外向的（等于extroverted）v. 使
 extreme	ik'stri:m	n./adj.	n. 极端, 末端adj. 极端的, 尽头的, 极度的, 偏激的
 extremely	ik'stri:mli	adv.	adv. 极端地, 非常地
 extremism	ik'stri:mizm	n.	n. 极端倾向, 极端论, 过激主义
-extremist	iks'tri:mist		[经] 偏激份子
+extremist	iks'tri:mist	n./adj.	n. 极端分子, 极端主义者adj. 极端主义的
 extremity	ik'stremiti	n.	n. 极端, 极点, 困境, 绝境[医] 肢, 端
 extremophile	ɪks'təi:məfɪl	n.	n. “嗜极生物”, 或称作“嗜极菌”, 生活在各种极端恶劣环境下的微生物。
 extricable	'ekstrikәbl	adj.	adj. 可救出的, 可解救的
@@ -18290,7 +18238,6 @@ faddy	'fædi	adj.	adj. 一时流行的, 喜爱时尚的
 fade	feid	vi./vt./n.	vi. 褪色, 消失, 凋谢vt. 使褪色n. 淡入, 淡出
 fadeaway	'feidә,wei	n.	n. 消退, 低速曲球
 faded	'feidid	adj.	adj. 已褪色的, 已凋谢的
-fading	'feidiŋ		[计] 衰落[化] 褪色
 fado	'fɑ:du:	n.	n. 法多(葡萄牙民谣)
 faecal	'fi:kәl	adj.	adj. 排泄物的, 渣滓的
 faeces	'fi:si:z	n.	n. 粪便
@@ -18525,7 +18472,6 @@ fastball	'fɑ:stbɔ:l	n.	n. [棒](投手投出的)快球
 fasten	'fɑ:sәn	vt./vi.	vt. 拴紧, 使固定, 系, 集中于, 强加于vi. 扣紧
 fastener	'fɑ:sәnә	n.	n. 结扎工, 使系牢之物[化] 紧固零件
 fastening	'fɑ:sәniŋ	n.	n. 紧固件, 系结物
-faster			[计] 加快
 fastest		adj.	adj. 最快速的（far 的最高级）
 fastidious	fæs'tidiәs	adj.	adj. 难取悦的, 挑剔的, 苛求的
 fastidiously	fæs'tidiәsli	adv.	adv. 非常讲究地, 一丝不苟地
@@ -19032,7 +18978,6 @@ filo	'failәu	n.	n. 制酥点用的擀成极薄层的生面
 filofax	ˈfaɪləʊfæks	n.	n. 备忘记事本（商标名称）
 filter	'filtә	n./vt./vi.	n. 滤波器, 过滤器, 滤光器, 过滤嘴, 去尘器vt. 过滤, 渗透, 走漏vi. 滤过, 渗入
 filtered		adj.	adj. 滤过的
-filtering	'filtәriŋ		[计] 过滤
 filth	filθ	n.	n. 污秽, 不洁, 猥亵[法] 污秽, 污物, 淫猥
 filthy	'filθi	adj.	adj. 污秽的, 丑恶的
 filtration	fil'treiʃәn	n.	n. 过滤
@@ -19607,7 +19552,6 @@ fn		n.	n. 功能, 函数
 fo			(英)空军中尉, (英国)外交部, 前进观察员, 校官, 野战命令
 foal	fәul	n./v.	n. 驹v. 生仔
 foam	fәum	n./vi./vt.	n. 泡沫, 水沫, 泡沫材料vi. 起泡沫, 吐白沫vt. 使起泡沫
-foaming	'fәumiŋ		[计] 泡沫的[化] 发泡; 泡沫层
 foamy	'fәumi	adj.	adj. 全是泡沫的, 起泡沫的, 泡沫的
 fob	fɒb	n./vt.	n. 诡计, 表袋, 短表链vt. 骗人, 混骗
 foca		n.	n. (Foca)人名；(塞)福察；(意、罗)福卡
@@ -19777,7 +19721,6 @@ forebrain	'fɒ:brein	n.	n. 前脑
 forecast	'fɒ:kɑ:st	n.	n. 预想, 预测, 预报[计] 趋势预测
 forecasted			forecast的过去式和过去分词
 forecaster	'fɔ:kɑ:stә	n.	n. 预报员
-forecasting	'fɔ:kɑ:stiŋ		[计] 预报, 预测
 foreclose	fɒ:'klәus	vt.	vt. 阻止, 排除, 预先处理, 取消抵押品赎回权
 foreclosed	fɔ:ˈkləʊzd	v.	v. 取消（抵押品）赎回权( foreclose的过去式和过去分词 ); 取消（抵押人的）赎回抵押品的权利; 排除; 阻止
 foreclosure	fɔ:'klәjʒә(r)	n.	n. 取消抵押品赎回权[经] 取消抵押品赎回权的法律手续
@@ -19995,7 +19938,6 @@ foundationalism			基础主义
 founded	'faundid	adj./v.	adj. 有基础的v. 创办, 成立(found的过去式和过去分词)
 founder	'faundә	n./vt./vi.	n. 创立者, 建立者vt. 使沉没, 使摔倒, 弄跛, 浸水, 破坏vi. 沉没, 摔到, 变跛, 倒塌, 失败
 foundering			[经] 沉没, 全船沉没
-founding	'faundiŋ		[计] 铸造
 foundling	'faundliŋ	n.	n. 弃儿, 拾来的孩儿
 foundress	'faundris	n.	n. 女创立者
 foundry	'faundri	n.	n. 铸造, 铸造厂, 铸造类
@@ -20066,7 +20008,6 @@ framed		adj.	adj. 遭到陷害的；有构架的
 frameless			[计] 无框架的
 framer	'freimә	n.	n. 组成者, 构成者, 筹划者[电] 调帧器
 framework	'freimwә:k	n.	n. 结构, 骨架, 参照标准, 准则, 观点[医] 构架组织
-framing	'freimiŋ		[计] 成帧
 framlingham		n.	n. 弗瑞林姆学院
 fran	fræn	n.	n. 弗兰（Frances的昵称, 女子名）
 franc	fræŋk	n.	n. 法郎
@@ -20474,7 +20415,6 @@ funder	ˈfʌndə(r)	n.	n. 投资者
 fundholder	'fʌndhәuldә	n.	n. 公债所有者[法] 公债持有人, 证券持有人
 fundholding			费用负责制（英国政府发给全科医生支付某些医院服务费用的制度）
 fundic	'fʌndik		[医] 底的, 基底的
-funding	'fʌndiŋ		[经] 债务转期
 fundraise	'fʌnd,reiz	n.	n. 募捐
 fundraiser	'fʌndˌreɪzə	n.	n. 资金筹集活动; 筹款人
 fundraising	'fʌndˌreɪzɪŋ	n./adj.	n. 筹款, 募款adj. 筹款的
@@ -20912,7 +20852,7 @@ gce			普通教育文凭
 gcse	ˌdʒi: si: es ˈi:	abbr.	abbr. 普通中等教育证书(General Certificate of Secondary Education)
 gd			[计] 图形显示[医] 钆(64号元素)
 gdansk	^ә'dɑ:nsk		格但斯克(旧称Danzig但泽, 波兰港市)
-gdp			[化] 鸟苷二磷酸
+gdp		abbr.	abbr. 国内生产总值
 gdr		abbr.	abbr. guard rail 保护栏杆, 护轨
 gdynia	^ә'dinjә		格丁尼亚[波兰北部港市]
 ge	ʒei		通用电气公司[计] 通用电气公司, 通用图形编辑程序
@@ -21016,7 +20956,7 @@ genoa	'dʒenәuә	n.	n. 热那亚
 genocidal	.dʒenә'saidәl	adj.	adj. 种族灭绝的
 genocide	'dʒenәu,said	n.	n. 种族灭绝, 灭绝整个种族的大屠杀[医] 种族灭绝(侵略军队加害居民的罪行)
 genoese	.dʒenәu'i:z	adj.	adj. 热那亚的, 热那亚人的
-genome	'dʒi:nәum		[化] 基因组[医] 染色体组
+genome	'dʒi:nәum	n.	n. 基因组
 genomic	dʒi:'ŋəʊmɪk		染色体组的
 genomics	dʒə'nəʊmɪks		基因组学
 genotype	'dʒenәtaip	n.	n. 基因型, 遗传型[医] 遗传型, 基因型
@@ -21473,7 +21413,7 @@ glob	^lɔb	n.	n. 一滴,一小滴水珠, (可塑性物质的)一团
 global	'glәubl	adj.	adj. 通用的, 全球的, 球形的, 综合的, 普遍的[计] 共用
 globalisation	,gləubəlai'zeiʃən	n.	n. 全球化, =globalization
 globalism	'^lәubәlizm	n.	n. 全球主义,全球政策
-globalization	,^lәjbәlai'zeiʃәn;-li'z-		[计] 全球化, 普及到世界范围
+globalization	,^lәjbәlai'zeiʃәn;-li'z-	n.	n. 全球化
 globalize	'ɡlәubәlaiz	vt.	vt. 使全球化
 globalized	ˈɡləubəlaizd	v.	v. （使）全球化, 全世界化( globalize的过去式和过去分词 )
 globalizing	ˈɡləubəlaizɪŋ	v.	v. （使）全球化, 全世界化( globalize的现在分词 )
@@ -21819,7 +21759,6 @@ governable	'gʌvәnәbl	adj.	adj. 可统治的, 可支配的, 可控制的[法]
 governance	'gʌvәnәns	n.	n. 统治, 统辖, 管理[法] 统治, 管理, 支配
 governed	ˈɡʌvənd	v.	v. 统治( govern的过去式和过去分词 ); 管理; 治理; 支配（词或短语的形式或用法）
 governess	'gʌvәnis	n.	n. 女家庭教师
-governing	'^ʌvәniŋ		[计] 调节, 控制
 government	'gʌvәnmәnt	n.	n. 政府, 内阁[经] 政府, 政治, 政体
 governmental	.gʌvәn'mentl	adj.	adj. 政治的, 统治上的, 政府的[法] 政府的, 统治的, 政治上的
 governmentally		adv.	adv. governmental的变形
@@ -21862,7 +21801,6 @@ grade	greid	n./vt./vi.	n. 等级, 年级, 阶段, 成绩, 程度, 坡度, 斜坡
 graded	'ɡreidid	adj.	adj. 分等级的；按年级分的
 grader	'^reidә	n.	n. 把东西分类别的人/机器, 平路机, 推土机
 gradient	'greidiәnt	n./adj.	n. 倾斜度, 梯度, 坡度, 斜率adj. 渐升的, 渐降的, 步行的
-grading	'^reidiŋ		[经] 分级, 归类
 gradual	'grædʒuәl	adj./n.	adj. 逐渐的, 渐增的n. 弥撒升阶圣歌
 gradualism	'^rædʒuәlizәm	n.	n. 渐进主义
 gradualist	'ɡrædʒʊəlɪst		渐进主义者（的）
@@ -22070,8 +22008,6 @@ greasewood	'gri:swud	n.	n. 黑肉叶刺茎藜
 greasy	'gri:zi	adj.	adj. 油腻的, 含脂肪多的
 great	greit	adj./adv./n.	adj. 大的, 非常的, 主要的, 重大的, 崇高的, 伟大的adv. 顺利地, 得意地n. 全部, 大人物, 大师
 greatcoat	'^reitkәjt	n.	n. 厚大衣
-greater	'^reitә(r)		[计] 大的
-greatest	'^reitist		[计] 最大的
 greatly	'greitli	adv.	adv. 很, 非常
 greatness	'greitnis	n.	n. 大, 巨大, 广大
 greaves	gri:vz	n.	n. 油渣
@@ -22405,7 +22341,7 @@ guideline	'gaidlain	n.	n. 指导路线, 方针, 指标[经] 指导路线, 方�
 guidepost	'gaidpәust	n.	n. 路标, 路牌
 guider	'ɡaɪdə(r)	n.	n. 指导者
 guideway	'^aidwei	n.	n. 导沟, 导向槽
-guiding	'^aidiŋ		[计] 引导的
+guiding	'^aidiŋ	adj./n.	adj. 指导的, 引导的n. 指导, 引导
 guido	'^aidәj	n.	n. <美>太空飞行工程师,导航控制中心负责人
 guil		n.	n. (Guil)人名；(西、法)吉尔
 guild	gild	n.	n. 团体, 协会, 行业协会[经] 同业公会
@@ -23796,7 +23732,7 @@ hie	hai	vt.	vt. 使急行, 催促
 hierarch	'haiәrɑ:k	n.	n. 教主, 高僧, 掌权者
 hierarchal	,haɪə'rɑːkəl	adj.	adj. 祭司长的, 大主教的, 教主的, 高僧的; 位高有权势者的, 有权者的
 hierarchic			[计] 分级的, 分层的, 层次的
-hierarchical	,haiә'rɑ:kikәl		[计] 分级的, 分层的, 层次的
+hierarchical	,haiә'rɑ:kikәl	adj.	adj. 分层的, 等级的, 层次的
 hierarchically	,haiə'rækikəli	adv.	adv. 分等级地, 分级体系地
 hierarchy	'haiәrɑ:ki	n.	n. 等级制度, 僧侣统治, 等级体系[计] 分级结构; 分层结构; 新闻组, 新闻组分层
 hieratic	haiә'rætik	adj.	adj. 僧侣的, 僧侣书写体的
@@ -23823,9 +23759,7 @@ highboy	'haibɒi	n.	n. 高脚五斗橱
 highbrow	'haibrau	n./adj.	n. (自以为)文化修养高的人, 卖弄知识的人adj. 自炫博学的, 知识分子的, 不切实际的
 highbury		n.	n. 海布里球场
 highchair		n.	n. 小孩吃饭时用的高脚椅子
-higher	'haiә		[经] 上扬
 highers	ˈhaɪə(r)	adj.	adj. high的变形
-highest	'haiist		[计] 最高
 highfield		n.	n. 强电场；高磁场
 highgate	'hai^it		Cemetery 海格特墓地[英国伦敦北郊]( 内有马克思及其家人的坟墓)
 highland	'hailәnd	n.	n. 高地, 苏格兰高地
@@ -23845,7 +23779,6 @@ hijab	hɪˈdʒɑ:b	n.	n. 穆斯林妇女戴的面纱或头巾
 hijack	'haidʒæk	vt.	vt. 抢劫, 劫持, 敲诈[法] 挡路抢劫, 抢劫, 绑架
 hijacked	ˈhaidʒækt	v.	v. 劫持( hijack的过去式和过去分词 ); 绑架; 拦路抢劫; 操纵（会议等, 以推销自己的意图）
 hijacker	'haidʒækә	n.	n. 强盗, 劫盗, 劫持犯[法] 劫持者, 绑架者, 抢劫者
-hijacking			[法] 劫持, 绑架
 hijinks	'haidʒiŋks		[复]n.= high jinks
 hijra	'hɪdʒrə	n.	n. 逃亡;  （印度的）中性人
 hike	haik	n./vi./vt.	n. 徒步旅行, 远足, 涨价, 提高vi. 步行, 徒步旅行, 上升vt. 使高涨, 拉起
@@ -23930,7 +23863,6 @@ hire	haiә	n./vt./vi.	n. 租金, 租用, 雇用vt. 雇请, 出租vi. 受雇
 hired		v.	v. 租用；雇用（hire的过去式及过去分词形式）
 hireling	'haiәliŋ	n./adj.	n. 雇工, 可被雇用者, 佣工, 雇员adj. 被雇用的
 hirer	'haiәrә	n.	n. 租借者, 雇主[经] 雇主, 租借者
-hiring	'haiәriŋ		[法] 租用, 雇用
 hirohito	'hi:rɔ:'hi:tɔ:	n.	n. 裕仁（日本天皇）
 hiroshi		n.	n. 藤原浩（男子名）
 hiroshima	,hirә'ʃi:mә		广岛[日本本州岛西南岸港市]
@@ -24009,7 +23941,7 @@ hmg			[化] 人绝经促性腺素
 hmi		abbr.	abbr. 集线器管理接口；人机接口（Human Machine Interface）；英国督学（Her/His Majesty 's Inspector）
 hmm		abbr.	abbr. 隐马尔可夫模型（Hidden Markov Model）；Hardware Maintenance Manual；Hyundai Merchant Marine
 hmmm		abbr.	abbr. 六甲氧基甲基三聚氰胺；氨基树脂
-hmo			[化] 休克尔分子轨道法
+hmo		abbr.	abbr. 健康维护组织（美国的医疗保险机构）
 hms	,eitʃ em 'es	abbr.	abbr. 英国政府公务（Her/ His Majesty's Service）；皇家海军舰艇（Her/ His Majesty's Ship）
 hmso		abbr.	abbr. 英国文书局（His Majesty's Stationery Office）
 hmv		abbr.	abbr. 英国"主人之声"牌唱片（His Master's Voice）
@@ -24109,7 +24041,7 @@ holidaymaker	'hɒlәdi.meikә	n.	n. 度假者
 holiness	'hәulinis	n.	n. 神圣；圣座（大写, 对教宗等的尊称）
 holism	'hәulizm		[医] 机能整体性
 holist	'hәulist		整体论者
-holistic	hәj'listik		[计] 完整的, 整体的[医] 机能整体性的
+holistic	hәj'listik	adj.	adj. 整体的, 全面的, 整体论的
 holistically	-kli	adv.	adv. holistic（整体的, 全盘的）的副词形式
 holland	'hɒlәnd	n.	n. 荷兰
 hollandaise	,hɔlәn'deiz		(= hollandaise sauce)蛋黄奶油酸辣酱, 荷兰式的
@@ -25115,7 +25047,7 @@ idris		n.	n. (Idris)人名；(英、西、哈萨、乌兹、吉尔、塔吉、�
 idyll	'idil, 'aidil	n.	n. 叙事诗, 田园景色, 田园诗, 田园乐曲, 牧歌
 idyllic	ai'dilik	adj.	adj. 田园诗的, 牧歌的, 悠闲的
 idyllically		adv.	adv. idyllic的变形
-ie	'i:ei		[计] 中断启动
+ie	'i:ei	abbr.	abbr. 即, 也就是（拉丁语 id est）
 ieuan		n.	n. (Ieuan)人名；(英)叶延
 if	if	conj./n.	conj. 如果, 是否, 无论何时, 假设, 即使n. 条件[计] DOS批处理命令:根据所测试的条件决定是否执行另一条命令
 ifa		abbr.	abbr. 整合档案衔接器（Integrated File Adapter）；国际演员联合会（International Federation of Actors）
@@ -25166,7 +25098,7 @@ ill	il	n./adj./adv.	n. 疾病, 坏事, 罪恶, 灾难adj. 生病的, 邪恶的,
 ill-fated		adj.	adj. 恶运的, 不幸的, 不吉的
 illegal	i'li:gәl	adj.	adj. 违法的, 不合规定的[经] 非法的, 犯规的
 illegality	.ili:'gæliti	n.	n. 非法行为, 犯规[法] 违法, 不合法, 非法
-illegally			[法] 非法地, 不合法地, 违法地
+illegally		adv.	adv. 非法地, 违法地
 illegibility	i.ledʒi'bilәti	n.	n. 模糊；不清不楚
 illegible	i'ledʒәbl	adj.	adj. 难辨认的, 字迹模糊的
 illegitimacy	.ili'dʒitimәsi	n.	n. 不法, 私生, 不规则性, 不合逻辑[医] 私生, 违法
@@ -25224,7 +25156,6 @@ imaginative	i'mædʒinәtiv	adj.	adj. 想像的, 虚构的
 imaginatively		adv.	adv. 想象上地
 imagine	i'mædʒin	vt./vi.	vt. 想像, 设想, 猜测vi. 想像起来
 imagined	iˈmædʒind	v.	v. 想( imagine的过去式和过去分词 ); 想像; 料想; 误认为
-imaging	i'mædʒiŋ		[计] 成象[化] 成像
 imagining	iˈmædʒinɪŋ	v.	v. 想( imagine的现在分词 ); 想像; 料想; 误认为
 imagistic			意象主义的; 意象派的
 imago	i'meigәu	n.	n. 意象, 成虫[医] 成虫(昆虫), 意像(心理)
@@ -25362,7 +25293,7 @@ impatiently		adv.	adv. 不耐烦, 忍受不了, 急躁, [表]急欲, 急切
 impeach	im'pi:tʃ	vt.	vt. 控告, 怀疑, 检举, 弹劾[法] 控告, 检举, 弹劾
 impeachable	im'pi:tʃәbl	adj.	adj. 可控告的, 可弹劾的, 可怀疑的
 impeached	ɪmˈpi:tʃt	v.	v. 控告（某人）犯罪( impeach的过去式和过去分词 ); 弹劾; 对（某事物）怀疑; 提出异议
-impeachment	im'pi:tʃmәnt		[法] 控告, 检举, 弹劾
+impeachment	im'pi:tʃmәnt	n.	n. 弹劾, 控告
 impeccable	im'pekәbl	adj.	adj. 无懈可击的, 勿容置疑的, 无瑕疵的, 不会做坏事的
 impeccably	-bli		完美地; 毋庸置疑地; 无瑕疵地
 impecunious	.impi'kju:njәs	adj.	adj. 没有钱的, 身无分文的, 贫穷的
@@ -25768,7 +25699,6 @@ incorruptibility	'inkә,rʌptә'bilәti	n.	n. 不腐败, 不能收买, 清廉
 incorruptible	.inkә'rʌptibl	adj.	adj. 不腐败的, 不能收买的, 清廉的
 increase	in'kri:s	n./vt./vi.	n. 增加, 增进, 利益vt. 增加, 加大vi. 增加, 繁殖
 increased	in'kri:st	adj.	adj. 增强的（increase的过去分词）
-increasing	in'kri:siŋ		[经] 递增
 increasingly	in'kri:siŋli	adv.	adv. 逐渐地, 渐增地
 incredible	in'kredәbl	adj.	adj. 难以置信的
 incredibly	in'kredәbli	adv.	adv. 不能相信地
@@ -25845,7 +25775,6 @@ indexation	,indek'seiʃәn		[经] 指数化
 indexed	'indekst	adj.	adj. 编入索引的；有索引的
 indexer	in'deksә	n.	n. 编索引的人[计] 位标, 变址器, 编索引者
 indexical	in'deksikәl	adj.	adj. 索引的, 像索引排列的
-indexing	'indeksiŋ		[计] 标引; 变址[化] 指标化
 india	'indjә	n.	n. 印度
 indian	'indiәn	n./adj.	n. 印度人, 印第安人, 印第安语adj. 印度的, 印度群岛的, 印第安语的
 indiana	.indi'ænә	n.	n. 印地安那州
@@ -26633,7 +26562,7 @@ interdependency			[计] 相关性, 相依性
 interdependent	.intәdi'pendәnt	adj.	adj. 相互依赖的, 相互依存的
 interdict	.intә'dikt	vt./n.	vt. 禁止, 封锁, 停止, 制止n. 禁令, 禁止
 interdiction	.intә'dikʃәn	n.	n. 禁止, 停止, 阻断
-interdisciplinary	,intә(:)'disiplinәri		[计] 学科间的
+interdisciplinary	,intә(:)'disiplinәri	adj.	adj. 跨学科的, 多学科的
 interest	'intrist	n./vt.	n. 兴趣, 嗜好, 利息, 利益, 爱好, 趣味, 势力vt. 使感兴趣, 与...有关系
 interested	'intristid	adj.	adj. 感兴趣的[法] 有利害关系的, 有股份的, 偏私的
 interestedly	'ɪntrəstɪdlɪ	adv.	adv. 抱持兴趣地
@@ -26705,7 +26634,7 @@ internalization	in,t:nәlai'zeiʃən;-li'z-	n.	n. 成为主观, 内在化
 internalize	in'tә:nәlaiz	vt.	vt. 使内在化
 internalized	inˈtə:nəˌlaizd	v.	v. 使内在化( internalize的过去式和过去分词 )
 internalizing	inˈtə:nəˌlaizɪŋ	v.	v. 使内在化( internalize的现在分词 )
-internally	in'tәnәli		[计] 内部的
+internally	in'tәnәli	adv.	adv. 在内部, 内部地
 international	.intә'næʃәnәl	adj./n.	adj. 国际的n. 国别设定
 internationale	,intәnæʃә'nɑ:l, -'næʃәnәl		[法]《国际歌》
 internationalisation	ɪntɜ:næʃənəlaɪ'zeɪʃən	n.	n. 国际化
@@ -26718,7 +26647,7 @@ internationally	.intә'næʃәnәli	adv.	adv. 国际性地, 在国际间
 internationals		n.	n. 世界赛选手；国际组织；侨居外国者；国家代表队（international的复数）
 internecine	.intә'ni:sain	adj.	adj. 互相残杀的, 两败俱伤的, 致命的[法] 互相残杀的, 两败俱伤的, 杀人的
 internee	.intә'ni:	n.	n. 被拘留者[法] 拘留犯, 被拘留者
-internet	'intәnet		[计] 因特网, 国际互连网, 网际网络, 互连网络, 广域网
+internet	'intәnet	n.	n. 互联网, 因特网
 internist	in'tә:nist	n.	n. 内科医师
 internment	in'tә:nmәnt	n.	n. 拘留[法] 拘留, 收容, 禁闭
 internode	'intә,nәud		[医] 结间部
@@ -26749,7 +26678,7 @@ interpretative	in'tә:priteitiv	adj.	adj. 作为说明的, 解释的
 interpreted	inˈtə:pritid	v.	v. 解释( interpret的过去式和过去分词 ); 理解; 把…理解为; 演绎（按自己的感觉演奏音乐或表现角色）
 interpreter	in'tә:pritә	n.	n. 直译程序, 解释者, 口译者, 注释器
 interpreting			[计] 解释的
-interpretive	in'tә:pritiv		[计] 解释的, 翻译的
+interpretive	in'tә:pritiv	adj.	adj. 解释的, 阐释的
 interquartile			[经]四分点
 interracial	.intә'reiʃjәl	adj.	adj. 人种间的, 人种混合的
 interracially	,intə'reiʃiəli	adv.	adv. interracial（不同种族间的）的变形
@@ -26801,7 +26730,6 @@ interurban	.intә'ә:bәn	adj./n.	adj. 都市间的n. 市间铁路
 interval	'intәvәl	n.	n. 间隔, 距离, 间歇, 间隙[计] 时间间隔
 intervene	.intә'vi:n	vi.	vi. 插入, 调停, 干涉[经] 进场干预
 intervener			[法] 介入诉讼人, 调停者, 干涉者
-intervening			[计] 中间的, 插入的
 intervenor	,intә'vi:nә(r)	n.	n. 干涉者, 介入者, 调停者
 intervention	.intә'venʃәn	n.	n. 插入, 介入, 调停[经] 干预
 interventional			[医]介入的； 干涉的
@@ -26972,7 +26900,6 @@ investigative	in'vestigeitiv	adj.	adj. 审查的, 调查的, 好研究的[法] 
 investigator	in'vestigeitә	n.	n. 调查者, 审查者[法] 审查员, 侦查员, 调查员
 investigators	ɪn'vestɪɡeɪtəz	n.	n. 调查者, 审查者( investigator的名词复数 )
 investigatory	in'vesti^eitәri	adj.	adj. 调查的, 审查的
-investing			[医] 包埋, 围模
 investiture	in'vestitʃә	n.	n. 授职, 封爵[法] 授受, 授职, 授权
 investment	in'vestmәnt	n.	n. 投资[医] 包埋料, 围模料, 包埋法, 围模法
 investor	in'vestә	n.	n. 投资者
@@ -28496,7 +28423,6 @@ knock-on	'nɔk'ɔn	n.	n. 漏球
 knockabout	'nɒkәbaut	adj./n.	adj. 乱打的, 喧嚣的, 放荡性的n. 喧闹的争论(或吵架), 单桅帆船
 knockdown	'nɒkdaun	adj./n.	adj. 击倒的, 可拆卸的, 廉价的n. 压倒, 可拆卸家具
 knocker	'nɒkә	n.	n. 敲击者(或物), 敲门者, 门环[电] 开锤
-knocking	'nɔkiŋ		[机] 爆震内燃机
 knockoff	'nɒkɔ:f	n.	n. 名牌仿制品; 冒牌服装
 knockout	'nɔ'kaut	n./adj.	n. (拳击)击倒对方, 被击倒, 击倒, (非正式)令人倾慕的人/物, 轰动的事物adj. 击倒的, 引人注目的, 轰动的, 使昏迷的
 knoll	nәul	n./vt./vi.	n. 小山, 圆丘vt. 敲钟vi. 敲响
@@ -28660,7 +28586,6 @@ label	'leibl	n./vt.	n. 标签, 称号, 商标, 标志vt. 贴标签于, 标注[
 labeled		adj.	adj. 有标签的；示踪的
 labeling			[经] 贴标签
 labelled		adj.	adj. 贴上标签的
-labelling			[计] 标号的, 标明, 标记[医] 贴标签, 标记
 labia	'leibiә		唇, 阴唇
 labial	'leibiәl	adj./n.	adj. 唇的, 嘴唇的, 唇音的n. 唇音, 风琴管
 labile	'leibail	adj.	adj. 不安定的, 易发生变化的[医] 不稳定的, 易变的
@@ -28925,7 +28850,7 @@ laporte		n.	n. (Laporte)人名；(英、法)拉波特
 lapping	'læpiŋ		[计] 研磨, 抛光
 lapse	læps	n./vi./vt.	n. 过失, 流逝, 失效vi. 犯错, 堕落, 减退, 消失, 流逝vt. 使失效
 lapsed	læpst	adj.	adj. 丧失的, 堕落的[法] 失效的, 过期的
-laptop			[计] 膝上型的
+laptop		n.	n. 笔记本电脑, 便携式电脑
 lapwing	'læpwiŋ	n.	n. 鸟头麦鸡
 lara	'lærә,'lɑ:rә	n.	n. 拉腊（Laura的异体, 女子名）
 larcenous	'lɑ:sәnәs	adj.	adj. 盗窃的[法] 构成盗窃罪的, 犯盗窃罪的, 偷窃的
@@ -29125,10 +29050,8 @@ layaway	ˈleɪəweɪ		保留供将来客户付清货款的商品
 layby	'leɪbɑɪ		路侧停车处；独头岔道
 layer	'leiә	n./vt.	n. 层, 产卵鸡, 放置者vt. 分层堆积, 压植
 layered	'leiәd	adj.	adj. 层状的；分层的
-layering	'leiәriŋ		[计] 分层
 layette	lei'et		[医] 新生儿衣被
 layfield		n.	n. (Layfield)人名；(英)莱菲尔德
-laying	'leiiŋ		[计] 布置, 敷设[化] 敷设; 铺设(管道等)
 layman	'leimәn	n.	n. 俗人, 门外汉, 凡人[医] 外行, 业外人
 layoff	'leiɒf	n.	n. 临时解雇, 操作停止, 活动停止期间
 layout	'leiaut	n.	n. 布局, 陈列, 规划图, 页面布局, 版面编排
@@ -29483,7 +29406,6 @@ letterhead	'letәhed	n.	n. 信笺上方的印刷文字, 印有抬头的信笺
 lettering	'letәriŋ	n.	n. 写字, 印字, 刻字
 letterman	'letәmæn	n.	n. (得奖的)运动员
 letterpress	'letәpres	n.	n. 文字部分, 正文, 书信复印器[化] 活版印刷
-letting	'letiŋ		[法] 租金
 lettuce	'letis	n.	n. 莴苣, 生菜, 纸币
 leuchars			卢赫斯（地名）
 leucine	'lu:si:n	n.	n. 白氨酸[化] 亮氨酸; 白氨酸; 异己氨酸
@@ -29676,7 +29598,6 @@ liffey		n.	n. 利菲河
 lift	lift	n./vt./vi.	n. 举起, 帮助, 昂扬, 电梯vt. 升高, 提高, 鼓舞, 清偿, 空运, 举起, 剽窃vi. 升起, 消散, 耸立
 lift-off		n.	n. 离地升空
 lifter	'liftә	n.	n. 举起的人, 贼, 升降机[机] 提砂钩, 夹钳, 升降杆
-lifting	'liftiŋ		[化] 吊装; 提升
 liftoff	'lɪftˌɒf	n.	n. （火箭发射时）起飞, 启动
 ligament	'ligәmәnt	n.	n. 结带, 纽带, 韧带
 ligand	'li^әnd, 'lai^әnd		[化] 配体; 配基
@@ -29761,7 +29682,7 @@ limitlessness	'lɪmɪtləsnəs	n.	n. limitless（无限的）的变形
 limn	lim	vt.	vt. 描写, 描绘
 limner	'limnә	n.	n. 画家, 画匠
 limnology	lim'nɒlәdʒi	n.	n. 湖沼学, 湖泊学[医] 淡水生物学
-limo	'limәu		[医] 柠檬
+limo	'limәu	n.	n. 豪华轿车（limousine 的简称）
 limoge		n.	n. (Limoge)人名；(法)利摩日
 limousin			[地名] [法国] 利穆赞（地区）
 limousine	'limәzi:n	n.	n. 轿车
@@ -29831,7 +29752,6 @@ link-up	liŋk ʌp	n.	n. 联系; 连接; 联接
 linkage	'liŋkidʒ	n.	n. 联合, 连锁, 结合, 联动[计] 连接
 linked	liŋkt	adj.	adj. 连接的；显示连环遗传的；联合的
 linker	'liŋkә		[计] 连接程序, 链接程序
-linking	'liŋkiŋ		[计] 连接, 链接
 links	liŋks	n.	n. 高尔夫球场
 linlithgow	'lin'liθɡəu	n.	n. 林利斯戈（苏格兰地名）
 linnaean	li'ni:ən	adj.	adj. 林奈的（瑞典博物学家）；林奈式动植物分类法的
@@ -29900,7 +29820,6 @@ listening	'lisniŋ	n./adj.	n. 听, 监听adj. 助听用的
 lister	'listә	n.	n. 双耕犁, 制表人
 listeria			[医] 李司忒氏菌属
 listeriosis	lis,tiәri'әjsis		[医] 李司忒氏菌病
-listing	'listiŋ		[计] 列表, 清单, 编目[经] 挂牌, 上市, 编表
 listless	'listlis	adj.	adj. 倦怠的, 无精打采的[经] 交易清淡的
 listlessly	'lɪstləslɪ	adv.	adv. 无精打采地, 冷淡地
 listlessness		n.	n. 精神萎靡；无精打采
@@ -30373,7 +30292,6 @@ lowercase	'lәuәkeis	n.	n. 小写字母
 lowered		v.	v. 降低；削弱（lower的过去分词）
 lowering	'lәuәriŋ	adj.	adj. 皱眉的, 愠怒的, 昏暗的
 lowermost	'lәuәmәust	adj.	adj. 最低的, 最底下的
-lowest	'lәuist		[法] 最低的, 基层的
 lowestoft	'lәjstɔft	n.	n. 洛斯托夫特瓷[英格兰城名]
 lowing	'lәuiŋ	n.	n. 牛鸣
 lowish	'lәuiʃ	adj.	adj. 有点儿低的, 小声的
@@ -30856,7 +30774,6 @@ magnifico	mæg'nifikәu	n.	n. 贵族, 大官, 显要人物
 magnified		adj.	adj. 放大的
 magnifier	'mægnifaiә	n.	n. 放大镜, 放大器
 magnify	'mægnifai	vt./vi.	vt. 放大, 扩大, 赞美, 夸大vi. 有放大能力
-magnifying	'mæ^nifaiiŋ		[医] 放大的
 magniloquent	mæg'nilәukwәnt	adj.	adj. 使用夸大文句的, 夸张的, 吹牛的
 magnitude	'mægnitju:d	n.	n. 巨大, 重大, 重要, 大小, 数量, 星等(指星的亮度)[计] 大小; 值
 magnolia	mæg'nәuliә	n.	n. 木兰, 浅桃红色[医] 木兰属
@@ -31218,7 +31135,6 @@ manny	'mæni:	n.	n. 曼尼（男子名）
 manoeuvrability	mә,nu:vrә'biliti	n.	n. 机动性, 操纵的灵敏性
 manoeuvrable	mә'nu:vrәbl	adj.	adj. 机动的, 易操纵的, 操纵灵敏的, 可调动的
 manoeuvre	mә'nu:vә	n./vi./vt.	n. 调遣, 演习, 策略vi. 调动, 演习, 用策略vt. 调动, 操纵
-manoeuvring	mә'nu:vәriŋ		[军]调遣, 部署, 操纵
 manolo		n.	n. (Manolo)人名；(意、西、塞)马诺洛
 manometric	.mænә'metrik	adj.	adj. 压力计的, 用压力计测量的[医] 测压计的, 测压的
 manometry	mә'nɔmitri	n.	n. 测压法[医] 测压法, [液体]压力测法
@@ -31276,7 +31192,6 @@ mapmaker	'mæp,meikә(r)	n.	n. 地图制作者, 制图师
 mapped		v.	v. 计划；绘制...之地图；映射（map的过去式和过去分词形式）
 mapper	'mæpә	n.	n. 制图人[化] 绘图仪; 制图人
 mappin		n.	n. (Mappin)人名；(法)马潘；(英)马平
-mapping	'mæpiŋ		[计] 映射; 变换; 映象[化] 测绘; 绘图
 mapplethorpe			马普尔索普（人名）
 maquette	mæ'ket	n.	n. 初步设计模型
 maquiladora	mækwɪlə'dɔ:rə	n.	n. （外资公司在墨西哥开办的、产品回销本国的）组装工厂
@@ -31309,7 +31224,6 @@ marchand		n.	n. (Marchand)人名；(德、法)马尔尚；(英)马钱德；(西)
 marcher		n.	n. 边界地区居民, 行进者, 游行者, 行军者
 marchesa	mɑ:'keizɑ:		<意> n.女侯爵, 侯爵夫人
 marchese	mɑ:'keize		<意> n.侯爵
-marching			[计] 步进式的
 marchioness	'mɑ:ʃәnis	n.	n. 侯爵夫人, 女侯爵
 marcia	'mɑ:sjә	n.	n. 玛西亚（拉丁女战神）
 marciano		n.	n. (Marciano)人名；(意)马尔恰诺；(西、葡)马西亚诺
@@ -31529,7 +31443,6 @@ mask	mæsk	n./vt./vi.	n. 面具, 假面具, 掩饰, 石膏面模vt. 戴面具, 
 masked	mæskt	adj.	adj. 戴假面具的, 隐现的, 伪装的[医] 掩蔽的, 隐蔽的
 maskell		n.	n. (Maskell)人名；(英)马斯克尔
 masker	'mɑ:skә(r);'mæ-	n.	n. 戴假面具的人, 参加假面舞会的人
-masking	'mɑ:skiŋ		[计] 屏蔽, 掩蔽, 掩模[化] 掩蔽; 隐蔽
 maslin	'mæzlin		[英](小麦和黑麦等的)混合粉, 混合粉面包, 谷类和豆类间种的庄稼, 混合物
 maslow	'mæzləu	n.	n. 马斯洛（姓氏）
 masochism	'mæzәkizm	n.	n. 被虐待狂, 受虐狂
@@ -32269,7 +32182,6 @@ merganser	mә:'gænsә	n.	n. 秋沙鸭
 merge	mә:dʒ	vt./vi.	vt. 使合并, 使消失, 吞没vi. 合并, 渐渐消失
 merged		v.	v. 合并；融合（merge的过去分词）
 merger	'mә:dʒә	n.	n. 合并, 归并[经] 购并
-merging			[计] 合并, 归并
 meridian	mә'ridiәn	n./adj.	n. 子午线, 经线, 顶点adj. 子午线的, 最高点的, 顶点的
 meridional	mә'ridiәnәl	adj./n.	adj. 南部的, 南欧的, 子午线的n. 南欧人
 meringue	mә'ræŋ	n.	n. 糕饼, 蛋白甜馅饼, 蛋白甜饼, 蛋白酥皮筒/酥皮卷, 蛋白酥皮[化] 蛋糖霜
@@ -33387,7 +33299,6 @@ monism	'mɒnizm	n.	n. 一元论
 monistic	mɔ'nistik,mәj-	adj.	adj. [哲]一元论的
 monitor	'mɒnitә	n./v.	n. 监督器, 级长, 监听员, 班长, 监视器, 告诫物v. 监视, 监听, 监督[计] 监视器, 监视程序; 监视
 monitored		v.	v. 指导, 检测；监控（monitor的过去分词）
-monitoring	'mɔnitәriŋ		[计] 监控, 监督, 监视[经] 检验, 检查, 控制
 monk	mʌŋk	n.	n. 修道士, 僧侣, 和尚
 monkey	'mʌŋki	n./vi./vt.	n. 猴子, 猿, 打桩锤vi. 淘气, 胡闹vt. 嘲弄
 monkfish	'mʌŋkfɪʃ		扁鲨；僧鲨
@@ -33818,7 +33729,6 @@ mpa			[化] 多光子吸收
 mpg			每加仑汽油能行驶的英里数
 mph			每小时...英里, 哩/时
 mphil		abbr.	abbr. 哲学硕士（Master of Philosophy）
-mps			[计] 微处理机系统
 mr	'mistә(r)		先生[计] 存储器回收程序, 多重请求
 mrc		abbr.	abbr. 医学研究理事会（Medical Research Council）；医务后备队（Medical Reserve Corps）
 mrd			[医] 毫卢[瑟福](放射性单位)
@@ -34344,7 +34254,6 @@ narrator		n.	n. 讲述者, 叙述者[法] 陈述者, 叙述者
 narratorial			叙述的
 narrow	'nærәu	n./adj./vi.	n. 狭窄部分, 隘路adj. 狭窄的, 仔细的, 有限的, 勉强的, 狭隘的, 手紧的vi. 变窄
 narrowed	ˈnærəud	adj./v.	adj. [医]狭窄的v. （使）变窄( narrow的过去式和过去分词 )
-narrowing	'nærәuiŋ		[计] 缩小性
 narrowly	'nærәuli	adv.	adv. 狭窄地, 严密地, 仔细地, 几乎不, 勉强地, 仅仅
 narrowness	'nærәunis	n.	n. 狭小, 小气
 narthex	'nɑ:θәks	n.	n. 古代礼拜堂的前廊, 教堂前厅
@@ -34661,7 +34570,6 @@ nessie	'nesi	n.	n. <口>(英国苏格兰北部的)尼斯湖水怪
 nest	nest	n./vi./vt.	n. 巢, 窝, 休息所, 隐匿处vi. 筑巢, 找鸟巢vt. 为...设窝, 使套叠
 nested	'nestid	adj.	adj. 嵌套的
 nester	'nestә	n.	n. 穴居的兽；筑巢的鸟；放牧地自耕农；试验筛组的单位筛
-nesting	'nestiŋ		[计] 嵌套
 nestle	'nesl	vi./vt.	vi. 舒适地坐定, 挨靠, 偎依vt. 抱, 安置
 nestled	ˈnesəld	v.	v. 舒适而温暖地安定下来( nestle的过去式和过去分词 ); 依偎; 温暖舒服地靠拢; 偎依
 nestling	'nesliŋ	n.	n. 刚孵出的雏, 未离巢的雏, 幼儿
@@ -34685,7 +34593,6 @@ netware			[计] NetWare网络操作系统
 network	'netwә:k	n.	n. 网络, 广播网, 网状物
 networked		adj.	adj. 网路的；广播电视联播的
 networker	ˈnetwə:kə	n.	n. 致力于建立关系网的人
-networking			[计] 连网, 建网
 neue			尼（姓氏）
 neumann			[计] 诺伊曼
 neural	'njuәrәl	adj.	adj. 神经的, 神经系统的, 神经中枢的, 背的
@@ -35999,7 +35906,7 @@ ongoing	'ɒngәuiŋ	adj./n.	adj. 前进的, 进行的, 不间断的n. 前进, �
 onion	'ʌnjәn	n./vt.	n. 洋葱vt. 因洋葱使掉泪
 onionskin	'ʌnjәnskin	n.	n. 薄光泽纸, 洋葱皮
 onliest	'әjnlist,'ɔ:n-	adj.	adj. <方>=only
-online			[计] 联机
+online		adj./adv.	adj. 在线的, 联网的adv. 在线地, 联网地
 onlooker	'ɔnljkә(r)	n.	n. 旁观者, 袖手旁观者
 only	'әunli	adj./adv./conj.	adj. 唯一的, 仅有的, 最佳的adv. 只有, 仅仅, 只能conj. 但是, 不过
 ono		abbr.	abbr. 或最近报价（售货广告用语）
@@ -36188,7 +36095,7 @@ orchestral	ɒ:'kestrәl	adj.	adj. 管弦乐队的
 orchestrate	'ɒ:kistreit	v.	v. 编管弦乐曲
 orchestrated	ˈɔ:kɪˌstreɪtid	v.	v. 把（乐曲）编成管弦乐( orchestrate的过去式和过去分词 ); 和谐地安排, 精心策划
 orchestration	.ɒ:kes'treiʃәn	n.	n. 协调的结合, 管弦乐编曲
-orchestrator			[医]管弦乐演奏家
+orchestrator		n.	n. 编曲者, 管弦乐配器者, 协调者, 编排者
 orchid	'ɒ:kid	n.	n. 兰花, 淡紫色[医] 兰科植物
 orcs		n.	n. 奥克斯（半兽人）
 ord		abbr.	abbr. 研究与开发处（Office for Research and Development）；运筹学部（Operational Research Division0；旋光色散谱, 旋光分散作用（Optical Rotatory Dispersion）
@@ -36242,7 +36149,6 @@ organizationally		adv.	adv. organizational的变形
 organize	'ɒ:gәnaiz	vt./vi.	vt. 组织, 有机化, 给予生机vi. 组织起来
 organized	'ɔ:^әnaizd	adj.	adj. 有组织的, 组织起来的
 organizer	'ɒ:gәnaizә	n.	n. 组织者, 编制者, 创立者, 组织导体[医] 组织导体, 机化中心(胚)
-organizing			[经] 组织
 organochlorine	,ɔ:^әnәj'klɔ:ri:n,ɔ:,^ænә-	n.	n. & adj.有机氯(的), 有机氯杀虫剂(的)
 organophosphate	,ɔ:^әnәu'fɔsfeit		[机] 有机磷酸酯
 organza	ɒ:'gænzә	n.	n. 透明硬纱
@@ -36718,7 +36624,6 @@ overkill	'әuvәkil	n./vt.	n. 超量毁伤, 过度杀伤威力vt. 过度地杀�
 overlain	,әuvә'lein		overlie的过去分词
 overland	'әuvәlænd	adj./adv.	adj. 经由陆路的, 经过陆地的adv. 经由陆路地
 overlap	.әuvә'læp	n./vt./vi.	n. 重叠, 重复, 部分的同时发生vt. 重叠, 重复, 与...同时发生vi. 迭盖, 部分的同时发生
-overlapping	'әuvә'læpiŋ		[计] 重叠, 覆盖[医] 重迭
 overlarge	əʊvə'lɑ:dʒ	adj.	adj. 过大的, 超大的
 overlay	.әuvә'lei	n.	n. 覆盖, 覆盖图, 使负担过重overlie的过去式
 overleaf	'әuvәli:f	adv.	adv. 在背面, 在次页
@@ -36770,7 +36675,6 @@ overreaction			[经] 反应过度
 overrepresentation			比例过高
 overridden			override的过去分词
 override	.әuvә'raid	vt.	vt. 推翻, 无视, 对...有最后发言权, 制服, 践踏, 奔越过[经] 代理佣金, 代销佣金
-overriding			[医] [骨折端]重迭, 架迭
 overripe	'әuvә'raip	adj.	adj. 过熟的, 衰萎的, 颓废的
 overrode			override的过去式
 overrule	.әuvә'ru:l	vt.	vt. 统治, 威压, 打败, 驳回[法] 否决, 驳回, 批驳
@@ -37029,7 +36933,6 @@ paintless	'peɪntlɪs	adj.	adj. 无油漆的
 paintwork	'peintw:k	n.	n. 油漆的表面
 pair	pєә	n./v.	n. 一双, 一对, 一副v. (使)成对
 paired		adj.	adj. 成对的；配对的
-pairing	'peәriŋ		[计] 配对, 成对
 pairwise	peər'waɪz		成对[双]地, 两个两个地
 paisano	'peɪzənəʊ	n.	n. 农民, 乡下人
 paisley	'peizli		(苏格兰)佩斯利涡纹旋花呢(的)
@@ -37071,7 +36974,7 @@ paleontology	.pæliɒn'tɒlәdʒi	n.	n. 古生物学
 paleozoic	.pæliәu'zәuik	adj.	adj. 古生代的
 palermo	pә'lә:mәu	n.	n. 巴勒莫（西西里首府）
 palestine	'pælәstain	n.	n. 巴勒斯坦
-palestinian	,pælis'tiniәn		[经] 巴勒斯坦的
+palestinian	,pælis'tiniәn	adj./n.	adj. 巴勒斯坦的n. 巴勒斯坦人
 palette	'pælit	n.	n. 调色板, 颜料
 paley	'peili		佩利(姓氏)
 palfrey	'pɒ:lfri	n.	n. (妇女骑的)驯马
@@ -37238,7 +37141,7 @@ papuan	'pæpjuәn	adj./n.	adj. 巴布亚岛的n. 巴布亚人, 巴布亚语
 papworth		n.	n. (Papworth)人名；(英)帕普沃思
 papyrus	pә'paiәrәs	n.	n. 纸草, 草制成之纸
 par	pɑ:	n./adj.	n. 标准, 票面价值, 平均数量, 同等水平adj. 票面的, 平常的, 标准的, 平价的[计] 重新传输的肯定回答
-para	'pɑ:rә		[经] 帕拉
+para	'pɑ:rә	n.	n. 段落（paragraph 的简称）, 伞兵（paratrooper 的简称）
 parable	'pærәbl	n.	n. 寓言, 隐晦的比较
 parabola	pә'ræbәlә	n.	n. 抛物线
 parabolic	,pærә'bɔlik	adj.	adj. 寓言的, 比喻的, 抛物线的, 抛物线状的
@@ -39373,7 +39276,6 @@ polisario	,pəuli'sɑ:riəu	n./adj.	n. 西撒哈拉独立阵线adj. 西撒哈�
 polish	'pɒliʃ	adj./n./vt.	adj. 波兰的n. 波兰人, 上光剂, 光泽, 优雅vt. 擦亮, 擦去, 使完美
 polished	'pɒliʃt	adj.	adj. 擦亮的, 优雅的, 精良的
 polisher	'pɒliʃә	n.	n. 磨亮的人, 磨光器[化] 磨光机
-polishing	'pɔliʃiŋ		[计] 磨光, 擦光[化] 精制; 抛光
 politburo	pә'litbjuәrәu		[经] 政治局
 polite	pә'lait	adj.	adj. 有礼貌的, 文雅的, 客气的, 有教养的
 politely	pә'laitli	adv.	adv. 有礼貌地, 文雅地, 客气地
@@ -39726,7 +39628,6 @@ postgraduate	'pәust'^rædjuit, 'pәust'^rædʒuit	adj./n.	adj. 大学毕业后�
 posthole	'pәusthәul	n.	n. 埋桩用的洞
 posthumous	'pɒstjumәs	adj.	adj. 遗腹的, 死后的
 posthumously		adv.	adv. 父死后出生, 遗腹, 著作者死后出版, 身后, 死后
-posting	'pәustiŋ		[计] 记入, 记录, 稿件, 邮件[经] 过帐, 誊入总帐
 postlethwaite			[人名] [英格兰人姓氏] 波斯尔思韦特住所名称, 来源于中世纪英语, 含义是“使徒+开垦地”(apostle+clearing)
 postman	'pәustmәn	n.	n. 邮递员[法] 邮递员, 理财法庭的高级律师
 postmark	'pәustmɑ:k	n./vt.	n. 邮戳vt. 盖邮戳于
@@ -39824,7 +39725,6 @@ pounding	'pәundiŋ	n.	n. 重击；重击声
 pounds	paundz	n.	n. 磅, 英镑；重击（pound复数形式）
 pour	pɒ:	n./vt./vi.	n. 流出, 倾泻, 骤雨vt. 倒, 灌, 注, 倾泻, 诉说, 倾吐vi. 倾泻, 蜂涌而来, 下大雨
 poured	pɔ:d	v.	v. 涌出( pour的过去式和过去分词 ); 倾, 倒; 涌流; 倾泻
-pouring	'pɔ:riŋ		[机] 浇铸, 浇注
 poussin	pu:'sæŋ	n.	n. (肉食用的)小鸡,童子鸡
 pout	paut	n.	n. 撅嘴, 生气, 条鳕
 pouting	paʊtɪŋ	v.	v. 撅（嘴）( pout的现在分词 )
@@ -40288,7 +40188,6 @@ priced	praist	adj.	adj. 有定价的, 定价的[经] 已标价, 有定价的, �
 priceless	'praislis	adj.	adj. 无价的, 极贵重的
 pricey	'praisi	adj.	adj. 昂贵的, 价格高的
 prichard	'pritʃəd	n.	n. 普里查德（美国城市）
-pricing	'praisiŋ		[经] 定价, 标价
 prick	prik	vt./vi./n.	vt. 刺, 戳, 刺痛, 使竖起vi. 刺, 竖起n. 扎, 一刺, 刺痛
 pricked	prikt	v.	v. 刺, 扎, 戳( prick的过去式和过去分词 ); 刺伤; 刺痛; 使剧痛
 pricking	'prikiŋ	n.	n. 刺, 刺痛感
@@ -40390,7 +40289,7 @@ privation	prai'veiʃәn	n.	n. 缺乏, 穷困
 privatisation	ˌpraɪvətaɪ'zeɪʃən	n.	n. 私有化, 非国营化（将国营企业转为民营）
 privatise	p'rɪvətɪs	vt.	vt. 使私有化
 privatised			(privatise 的过去分词) vt. 使私有化
-privatization			[计] 私有化
+privatization		n.	n. 私有化
 privatize			vt.vi. 私有化
 privatized	ˈpraɪvəˌtaɪzd	v.	v. 使私有化( privatize的过去式和过去分词 )
 privatizer			主张私有化者
@@ -40424,7 +40323,6 @@ probationary	prәj'beiʃәnәri	adj.	adj. 试用的, 预备期的, 见习的, �
 probationer	prә'beiʃәnә(r)	n.	n. 试用人员, 见习护士, 见习生, 见习人员, 缓刑犯[经] 学徙工, 实习工
 probative	'prәubәtiv	adj.	adj. 试验性的, 证明的, 提供证据的[法] 提供证据或证明的, 证明的, 检验的
 probe	prәub	n./v.	n. 探索, 调查, 探针, 探测器v. 用探针探测, 调查, 探索
-probing	'prәubiŋ		[电] 探求
 probiotic	prә,bai'ɔtik		[生]前生命期的
 probity	'prәubәti	n.	n. 诚实, 正直
 problem	'prɒblәm	n./adj.	n. 问题, 难题adj. 成问题的, 难处理的
@@ -40442,7 +40340,6 @@ proceedings		n.	n. 诉讼, 事项, 行径, 事件, 活动, 项目, 会议录, �
 proceeds	'prәusi:dz	pl.	pl. 收益[经] 收入, 收款, 所得
 process	'prɒses	n./vt./adj.	n. 程序, 进行, 过程vt. 加工, 使...接受处理, 对...处置, 对...起诉adj. 经加工的, 有特殊光效的
 processed		adj.	adj. 处理的, 加工过的
-processing	prәu'sesiŋ		[计] 处理[化] 加工
 procession	prә'seʃәn	n.	n. 队伍, 连续, 列队行进, 涌出
 processional	prә'seʃәnl	adj./n.	adj. 列队行进的n. 列队行进礼仪书, 列队行进音乐
 processor	prә'sesә	n.	n. 信息处理机, 加工者, 处理者[计] 处理器
@@ -40510,7 +40407,6 @@ proficiently		adv.	adv. 精通地
 profile	'prәufail	n./vt.	n. 侧面, 轮廓, 传略vt. 描绘...轮廓, 写...的传略[计] 提问档; 剖面图法; 剖面法
 profiled		v.	v. 描绘…轮廓, 评论人物（profile的过去式）
 profiler	'prәufailә		靠模工具机, 仿形铣床, 靠模工, 仿形工, 模制者
-profiling	'prәufailiŋ		[机] 靠模机, 靠模切削
 profit	'prɒfit	n./vi./vt.	n. 利润, 赢利, 利益vi. 有益, 获利, 赚钱vt. 有益于
 profit-taking			[经] 获利了结
 profitability	.prɒfitә'biliti	n.	n. 收益性, 利益率[经] 可获利润率
@@ -40892,7 +40788,6 @@ pry	prai	n./vi./vt.	n. 杠杆, 窥探, 好奇者vi. 打听, 窥探vt. 撬动, 
 pryce			普赖斯（人名）
 prying	'praiiŋ	adj.	adj. 窥探
 pryor		n.	n. (Pryor)人名；(英、西)普赖尔一种熏干的烟草
-ps			[计] 实际顺序, 图象系统, 电源, 保护状态[化] 磷脂酰丝氨酸
 psa			[化] 酞磺醋胺; 酞磺胺醋酰[医] 酞酰磺乙酰胺, 酞[酰]磺醋胺, 羟苯甲酰磺乙酰胺
 psalm	sɑ:m	n./vt.	n. 圣诗, 圣歌, 诗篇vt. 唱(圣歌)
 psalmist	'sɑ:mist	n.	n. 赞美诗作者, 领唱者
@@ -41034,7 +40929,6 @@ puffer	'pʌfә	n.	n. 喷烟的人, 吹嘘的人, 小绞车工[法] 吹捧者, �
 puffery	'pʌfәri	n.	n. 夸大广告, 吹捧
 puffin	'pʌfin	n.	n. 角嘴海雀
 puffiness	'pʌfɪnəs	n.	n. 膨胀, 肿胀; 虚胖; 虚肿
-puffing			[法] 言过其实的吹嘘
 puffy	'pʌfi	adj.	adj. 胀大的, 肥胖的, 喘气的, 一阵阵吹的[医] 虚肿的, 浮肿的
 pug	pʌg	n./vt.	n. 哈巴狗, 泥料, 拳击运动员, (兽)脚印vt. 捣, 跟踪追寻
 pugh	pju:		interj. 呸(表示轻蔑、嫌恶)
@@ -41156,7 +41050,6 @@ purcell	'pә:sl		珀塞尔(①姓氏 ②Edward Mills, 1912-, 美国物理学家,
 purchase	'pә:tʃәs	n./vt.	n. 购买, 购买品, 紧握, 绞辘vt. 购买, 赢得, 努力取得, 用滑轮起(锚等)
 purchased		adj.	adj. 已经购买的
 purchaser	'pә:tʃәsә	n.	n. 买方, 购买者[经] 买主, 购买人
-purchasing			[计] 采购的
 purdah	'pә:dɑ:	n.	n. 窗帘, 帷幕
 purdy		n.	n. (Purdy)人名；(英)珀迪
 pure	pjuә	adj.	adj. 纯的, 纯净的, 纯洁的, 清白的, 完美的, 无瑕的, 抽象的
@@ -41356,7 +41249,6 @@ qualifications		n.	n. 职位要求；任职资格；资格证书；限定性条�
 qualified	'kwɒlifaid	adj.	adj. 有资格的[经] 合格的, 有条件的, 有限制的
 qualifier	'kwɒlifaiә	n.	n. 取得资格的人, 限定语[计] 限定词
 qualify	'kwɒlifai	vi./vt.	vi. 取得资格, 有资格vt. 使有资格, 使合格, 限定, 限制, 准予
-qualifying			[计] 限定的, 限制的
 qualitative	'kwɒlitәtiv	adj.	adj. 性质的, 质的, 定性的
 qualitatively	'kwɒlɪtətɪvlɪ	adv.	adv. 质量上
 quality	'kwɒlәti	n./adj.	n. 品质, 特性, 才能, 质量adj. 优质的
@@ -41452,7 +41344,6 @@ questionable	'kwestʃәnәbl	adj.	adj. 可疑的[法] 可疑的, 有问题的, 
 questionably	'kwestʃənəblɪ	adv.	adv. 可疑地; 不真实地; 有问题地
 questioned	ˈkwestʃənd	v.	v. 问（某人）问题( question的过去式和过去分词 ); 对（某事物）表示[感到]怀疑
 questioner	'kwestʃәnә	n.	n. 质问者, 发问者[法] 质问者, 询问者
-questioning	'kwestʃәniŋ		[法] 审问, 讯问, 质问
 questioningly	'kwestʃәniŋli	adv.	adv. 质问地, 疑惑地
 questionnaire	kwestʃә'nєә	n.	n. 调查表, 问卷
 questions		n.	n. 问题（question的复数）
@@ -41728,7 +41619,6 @@ raise	reiz	n./vt.	n. 上升, 高地, 增高vt. 升起, 举起, 唤起, 提高, 
 raised	reizd	adj.	adj. 凸起的, 浮雕的, 发酵的[医] 隆起的
 raiser	'reizә	n.	n. 提高者, 饲养者, 招募者
 raisin	'reizn	n.	n. 葡萄干
-raising	'reiziŋ		[机] 起油
 raison			[人名] [英格兰人姓氏] 雷森绰号, 有才智者, 来源于中世纪英语、古法语, 含义是“推论, 智能”(reasoning,intellectual faculty)
 raita	ˈraɪtə	n.	n. 一印度菜色：黄瓜优酪乳/酸奶沙拉
 raj	rɑ:dʒ	n.	n. 主权, 统治[法] 统治, 支配, 主权
@@ -42186,7 +42076,6 @@ receive	ri'si:v	vt./vi.	vt. 收到, 接到, 得到, 接待, 迎接, 承受vi. �
 received	ri'si:vd	adj.	adj. 被一般承认的, 公认的
 receiver	ri'si:vә	n.	n. 接收器；接受者；收信机；收款员, 接待者
 receivership	ri'si:vәʃip		[经] 清算人(接收人)办公室, 清算人职能
-receiving	ri'si:viŋ		[计] 接收
 recency	'ri:snsi	n.	n. 崭新, 新近
 recent	'ri:snt	adj.	adj. 最近的, 近代的, 最新的[经] 最近的, 新进的
 recently	'ri:sntli	adv.	adv. 最近
@@ -42362,7 +42251,6 @@ recur	ri'kә:	vi.	vi. 复发, 回到, 重现, 再来, 诉诸, 采用, 循环
 recurrence	ri'kʌrәns	n.	n. 再现, 再发生, 反复, 循环[医] 复发, 再发
 recurrent	ri'kʌrәnt	adj.	adj. 再发生的, 定期重复的, 循环的[医] 复发的, 再发的, 回归的
 recurrently	rɪ'kʌrəntlɪ		时作时辍
-recurring			[计] 循环的[医] 复发的, 再发的
 recursion	ri'kә:ʃәn		[计] 递归; 循环
 recursive	ri'kә:siv	adj.	adj. 循环的, 递归的
 recursively			[计] 递归地
@@ -42374,7 +42262,7 @@ recyclable	ˌri:ˈsaɪkləbl	adj.	adj. 可循环再用的
 recycle	.ri:'saikl	vt.	vt. 使再循环, 重新利用, 再制
 recycled	ˌri:ˈsaikld	v.	v. 回收利用( recycle的过去式和过去分词 ); 再利用; 再次应用; 重新使用（概念、方法、玩笑等）
 recycler			[计] 再循环器, 反复循环器
-recycling			[电] 再循环
+recycling		n./adj.	n. 回收利用, 再循环adj. 回收利用的
 red	red	adj./n.	adj. 红的, 红色的, 红肿的, 流血的n. 红色, 红颜料, 赤字[计] 简化, 减少
 red-hot		adj.	adj. 炽热的, 热烈的, 激烈的
 redacted			[电影]波湾阴谋; 编译
@@ -42568,7 +42456,6 @@ reformation	.refә'meiʃәn	n.	n. 改革, 改正, 重新形成, 重新组成
 reformatory	ri'fɔ:mәtәri	n./adj.	n. 教养院adj. 改革的, 革新的
 reformed	ri'fɒ:md	adj.	adj. 改革过的, 改革派的
 reformer	ri'fɒ:mә	n.	n. 改革家, 改革运动者[化] 转化炉; 转化器; 重整器; 重整炉
-reforming	ri'fɔ:miŋ		[计] 变换, 重整, 改进
 reformism	ri'fɒ:mizm	n.	n. 改良主义
 reformist	ri'fɒ:mist	n.	n. 改良主义者, 改革者
 reformulate	ri'fɒ:mjuleit	vt.	vt. 再用公式表示
@@ -42890,7 +42777,6 @@ rely	ri'lai	vi.	vi. 信赖, 依赖, 信任
 rem	rem		眼的迅速跳动[计] 识别存储器; DOS内部命令:可在批处理或CONFIG.SYS文件中加上注释行
 remain	ri'mein	vi.	vi. 保持, 逗留, 剩余[法] 停留, 居住, 继续
 remainder	ri'meindә	n./v./adj.	n. 剩余物, 其他人, 残余, 余数v. 削价出售(图书)adj. 剩余的, 出售削价剩书的
-remaining			[电] 剩余的
 remains	ri'meins	n.	n. 剩余物, 废墟, 残余[法] 遗体, 尸体, 遗骸
 remake	ri'meik	vt./n.	vt. 再作, 再制, 重作n. 再制, 改作, 重制物
 remaking	ri:ˈmeɪkɪŋ	v.	v. 重制, 改造( remake的现在分词 )
@@ -43386,13 +43272,12 @@ restrictiveness		n.	n. 限制（性）, 约束（性）
 restroom	'restru:m	n.	n. 洗手间；休息室；更衣室；厕所
 restructure	ri:'strʌktʃә	vt.	vt. 更改结构, 重建, 调整
 restructured	ˌri:ˈstrʌktʃəd	v.	v. 重建, 改建, 重组( restructure的过去式和过去分词 )
-restructuring			[计] 重构的
+restructuring		n.	n. 重组, 改组, 结构调整
 restyle	ri:'stail		vt.改变…的风格(或格调),改变…的式样[款式]
 restyled		v.	v. 改变…的式样；改变…的风格（restyle的过去分词）
 resubmit	rɪzəb'mɪt	vt.	vt. 重发
 result	ri'zʌlt	n./vi.	n. 结果, 成绩, 答案vi. 产生, 结果, 致使
 resultant	ri'zʌltәnt	adj./n.	adj. 结果的, 合成的n. 结果, 合力, 生成物
-resulting	ri'zʌltiŋ		[计] 结果的, 合成的
 results		n.	n. 结果；成绩（result的复数）
 resume	ri'zju:m	vt./vi./n.	vt. 重新开始, 取回, 恢复vi. 再开始n. 摘要, 个人简历
 resumption	ri'zʌmpʃәn	n.	n. 取回, 恢复, 再开始[经] 再取回, 恢复, 重新占用
@@ -43481,7 +43366,6 @@ retransmission	,ri:trænz'miʃәn		[计] 重发, 重传, 转发
 retransmit	,ri:trænz'mit		转播, 转发, 中继站发送
 retread	.ri:'tred	vt./n.	vt. 给...装胎面, 翻新n. 新胎面
 retreat	ri'tri:t	n./vi./vt.	n. 休息寓所, 撤退, 隐居, 退避vi. 撤退, 隐退, 向后倾vt. 退(棋)
-retreating			[化] 再精制; 再处理
 retrench	ri'trentʃ	vt./vi.	vt. 紧缩, 减少, 删除vi. 削减费用
 retrenchment	ri'trentʃmәnt,ri:-	n.	n. 紧缩, 节省, 删节[医] 赘余组织切除术
 retrial	ri:'traiәl	n.	n. 再审, 复试, 再试验[法] 再审, 复审
@@ -44039,7 +43923,6 @@ robinson	'rɔbinsn	n.	n. 罗宾逊（男子名）
 robocop			机械战警
 robot	'rәubәt	n.	n. 机械人, 自动机械, 机械般工作的人[计] 机器人; 自动机
 robotic	rәu'bɔtik	adj.	adj. 自动的；机器人的, 像机器人的
-robotics	rәu'bɔtiks		[计] 机器人学, 自动机工程学
 robots		n.	n. 机器人（robot的复数形式）
 robson		n.	n. 罗布森街（位于温哥华）；罗伯森（姓氏）
 robust	rәu'bʌst	adj.	adj. 健康的, 强健的, 要用力气的, 坚定的, 粗野的[计] 健壮性
@@ -44276,7 +44159,6 @@ rotary	'rәutәri	adj./n.	adj. 旋转的, 轮流的n. 旋转式机器
 rotatable	'rәuteitәbl	adj.	adj. 可旋转的, 可转动的, 可循环的, 可轮流的
 rotate	'rәuteit	adj./vt./vi.	adj. 辐状的vt. 使旋转, 使转动, 使轮流vi. 旋转, 循环
 rotated	rəuˈteitid	v.	v. （使某物）旋转[转动]( rotate的过去式和过去分词 ); （使某人或某物）轮流[按顺序循环]
-rotating			[医] 旋转的, 转动的
 rotation	rәu'teiʃәn	n.	n. 旋转, 循环, 轮流
 rotational	rәu'teiʃәnәl	adj.	adj. 转动的, 轮流的
 rotator	'rәuteitә	n.	n. 旋转的人, 旋转装置, 回旋肌
@@ -44709,7 +44591,6 @@ sagan		n.	n. (Sagan)人名；(法)萨冈；(英)萨根
 sage	seidʒ	n./adj.	n. 圣人, 哲人, 鼠尾草属植物adj. 贤明的, 明智的
 sagebrush	'seidʒbrʌʃ		[医] 三齿嵩
 sagely	'seidʒli	adv.	adv. 贤能地, 贤明地
-sagging	'sæ^iŋ		[化] 流挂
 saggy	'sægi	adj.	adj. 松懈的, 下垂的
 sagittarius	,sædʒi'teәriәs	n.	n. 人马座
 sago	'seigәu	n.	n. 西谷米, 西米[医] 西米(西谷椰子淀粉)
@@ -44868,7 +44749,6 @@ sampdoria			桑普多利亚（意大利职业足球队）
 sample	'sæmpl	n./vt.	n. 样品, 范例, 样本vt. 抽样, 尝试[计] 示例, 字样
 sampled		adj.	adj. 取样的, 抽样的
 sampler	'sæmplә	n.	n. 样品检验员, 刺绣样品[化] 取样器; 进样器
-sampling	'sɑ:mpliŋ		[计] 抽样; 采样[化] 取样
 sampras			桑普拉斯（人名, 著名网球运动员）
 sampson		n.	n. 桑普森（人名）
 sams		abbr.	abbr. 卫星自动监视系统（Satellite Auto-Monito
@@ -44911,7 +44791,6 @@ sandbox	'sændbɒks	n.	n. 沙箱, 沙盒
 sandcastle	'sændkɑ:s(ә)l	n.	n. 沙堡
 sanded	'sændid	adj.	adj. 铺沙的, 满地是沙的, 沙地的
 sander	'sændә		[电] 散沙
-sanders	'sændәs		[医] 檀香, 檀木
 sanderson			桑德森（英国墙纸公司）
 sandford			桑福德（人名）
 sandhill	'sændhil		crane[鸟]沙丘鹤
@@ -45015,7 +44894,6 @@ sartorial	sɑ:'tɒ:riәl	adj.	adj. 裁缝匠的, 缝工的, 裁缝的
 sartorially	sa:'tɔ:riəli	adv.	adv. 裁缝地；在服装方面；在服装式样上
 sartre	'sɑ:trә		萨特 (①姓氏 ②Jean Paul, 1905-1980, 法国哲学家、小说家、剧作家, 存在主义的提倡者, 曾以“谢绝一切来自官方的荣誉”为由拒绝接受 1964年诺贝尔文学奖)
 sarum	'seәrәm, 'sær-	n.	n. 塞勒姆(英国索尔兹伯里教区的古罗马名)
-sas			[计] 单一连接站
 sash	sæʃ	n./vt.	n. 框格, 肩带, 腰带vt. 装以窗框, 系上腰带
 sasha		n.	n. 萨莎（女子名）
 sashay	sæ'ʃei	vi.	vi. 行走, 漫步, 探身, 短途旅行
@@ -45196,7 +45074,6 @@ scania		n.	n. 斯堪尼亚公司（瑞典商用车制造商）
 scanlon		n.	n. (Scanlon)人名；(意)斯坎隆；(英)斯坎伦
 scanned		adj.	adj. 已扫描的
 scanner	'skænә	n.	n. 扫描仪, 扫描盘, 审视者[计] 扫描器; 词法分析程序; 扫描程序; 扫视程序
-scanning	'skæniŋ		[计] 扫描[医] 断续言语, 扫描
 scansion	'skænʃәn	n.	n. 韵律分析[医] 断续言语
 scant	skænt	adj./vt.	adj. 不充分的, 不足的vt. 减少, 吝啬, 限制, 藐视, 忽略
 scantily	ˈskæntɪlɪ	adv.	adv. 缺乏地; 不充足地; 吝啬地; 狭窄地
@@ -45429,7 +45306,6 @@ scoreline	'skɔ:lain	n.	n. (报刊上报道体育比赛结果的)分数栏
 scorer	'skɒ:rә	n.	n. 记录员, 刻痕者
 scores	skɔ:z	n.	n. 大量, 众多; 二十( score的名词复数 ); （游戏或比赛中的）得分; 大量; 百分数
 scoresheet	'skɔ:ʃi:t	n.	n. [体]记分单
-scoring	'skɔ:riŋ		[化] 擦伤; 划伤
 scorn	skɒ:n	n./vt.	n. 轻蔑, 藐视, 嘲笑, 被嘲弄的人vt. 轻蔑, 不屑做
 scorned	skɔ:nd	v.	v. 轻视, 蔑视( scorn的过去式和过去分词 ); 不屑做; 不屑于（接受或做）, 轻蔑地拒绝
 scornful	'skɒ:nful	adj.	adj. 轻蔑的
@@ -45511,7 +45387,6 @@ screed	skri:d	n.	n. 冗长的文章, (瓦工用的)抹灰靠尺[法] 事故陈�
 screen	skri:n	n./vt./vi.	n. 幕, 银幕, 屏风, 掩蔽物, 屏蔽, 筛子vt. 掩蔽, 放映, 拍摄, 掩护, 筛, 甄别vi. 拍电影
 screened		adj.	adj. 筛过的, 屏蔽的
 screener	'skri:nә		筛
-screening	'skri:niŋ		[医] 筛选, 筛分(如普查癌、结核等病), 萤光屏检查
 screenplay	'skri:nplei	n.	n. 电影剧本
 screensaver	skrɪn'seɪvə	n.	n. 屏幕保护（程序）
 screenwriter	'skri:nraitә	n.	n. 电影剧本作家, 编剧家
@@ -46044,7 +45919,6 @@ sentence	'sentәns	n./vt.	n. 句子, 命题, 宣判vt. 宣判, 判决
 sentenced	ˈsentənst	v.	v. 宣判, 判决( sentence的过去式和过去分词 )
 sentencer	'sentənsə	n.	n. 宣判者；判决
 sentences	ˈsentənsiz	n./v.	n. [律]判决, 宣判; 句子（ sentence的名词复数 ）v. 宣判, 判决（ sentence的第三人称单数 ）
-sentencing			[法] 判决, 宣判
 sentential	sen'tenʃәl	adj.	adj. 判决的, 命题的, 句子的
 sententious	sen'tenʃәs	adj.	adj. 简洁的, 警句的, 富于格言的
 sentience	'senʃәns	n.	n. 有感觉性, 有知觉
@@ -46068,7 +45942,6 @@ separate	'sepәreit	n./adj./vi.	n. 独立件, 抽印本adj. 分开的, 各别�
 separated	'sepәreitid	adj.	adj. 分居；分开的；不在一起生活的
 separately	'sepәrәtli	adv.	adv. [表]分开, 不相连, 分隔, 分离, 不同, 单独, 独立, 各自, 各别, 脱离肉体, 灵魂[计] 分离地
 separateness	'sepәritnis	n.	n. 分开, 分离, 单独
-separating	'sepәreitiŋ		[计] 分离的, 分隔的
 separation	.sepә'reiʃәn	n.	n. 分离, 分居, 缺口, 退职
 separatism	'sepәrәtizm	n.	n. 分离主义
 separatist	'sepәreitist	n.	n. 分离主义者, 独立派
@@ -46099,7 +45972,6 @@ sequela	si'kwi:lә	n.	n. 结果, 后遗症[医] 后遗症, 后发病, 遗患
 sequence	'si:kwәns	n./vt.	n. 序列, 续发事件, 顺序, 连续vt. 按顺序排好
 sequenced		vt.	vt. 使按顺序排列, 安排顺序（sequence的过去式与过去分词形式）
 sequencer	'si:kwәnsә	n.	n. 程序装置[计] 音序器
-sequencing	'si:kwәnsiŋ		[计] 排序; 定序
 sequent	'si:kwәnt	n./adj.	n. 后果, 随之而来的事adj. 连续的, 结果的
 sequential	si'kwenʃәl	adj.	adj. 继续的, 后果的[计] 顺序的
 sequentially	si'kwenʃәli	adv.	adv. 继续地, 从而[电] 循序地
@@ -46375,7 +46247,6 @@ sharer	'ʃєәrә	n.	n. 分配者, 共同收受者, 参与者[计] 共享者
 shareware			[计] 试用软件
 sharia	ʃә'ri:ә	n.	n. 伊斯兰教教法
 sharif	ʃɑ:'ri:f	n.	n. 沙里夫(m.)n. =sherif
-sharing	'ʃeәriŋ		[计] 共享, 公用
 sharjah	'ʃɑ:dʒə	n.	n. 沙迦
 shark	ʃɑ:k	n./v.	n. 鲨鱼, 骗子v. 诈骗
 sharkey		n.	n. (Sharkey)人名；(英)夏基
@@ -46523,7 +46394,6 @@ shift	ʃift	n./vt./vi.	n. 变化, 移动, 轮班, 手段, 应急办法, 移位v
 shifted	ʃiftid	v.	v. 改变( shift的过去式和过去分词 ); 去掉; 摆脱掉; 换挡
 shifter	'ʃiftә	n.	n. 搬移东西者, 回避论点者, 领班, 辅助工, 移动装置, 开关[计] 移头器; 移位器; 移带器
 shiftiness			奸诈
-shifting	'ʃiftiŋ		[计] 移位, 移位操作
 shiftless	'ʃiftlis	adj.	adj. 无计谋的, 偷懒的, 不中用的, 无能的
 shiftwork	'ʃɪftwɜ:k		轮班工作
 shifty	'ʃifti	adj.	adj. 变化的[法] 善于应变的, 多策略的, 诡诈的
@@ -46752,7 +46622,6 @@ shrimping	ˈʃrɪmpɪŋ		捕虾
 shrine	ʃrain	n./vt.	n. 圣地, 神龛, 庙vt. 将...置于神龛内
 shrink	ʃriŋk	n./vi./vt.	n. 收缩, 萎缩, 回避vi. 收缩, 退缩, 萎缩, 缩小, 回避vt. 使收缩, 使缩小
 shrinkage	'ʃriŋkidʒ	n.	n. 收缩, 收缩量, 减低[化] 起皱; 收缩; 收缩量
-shrinking			[医] 皱缩
 shrivel	'ʃrivl	v.	v. (使)起皱纹, (使)枯萎, (使)束手无策
 shriveled	'ʃrɪvəld	v.	v. （因热力, 严寒、干燥、年老等而）枯萎, 皱缩( shrivel的过去式和过去分词 )
 shrivelled	ˈʃrɪvəld	v.	v. （因热力, 严寒、干燥、年老等而）枯萎, 皱缩( shrivel的过去式和过去分词 ); 瘪; 干巴; 干瘪
@@ -46776,7 +46645,6 @@ shuddering	'ʃʌdərɪŋ	v.	v. 战栗( shudder的现在分词 ); 发抖; （机�
 shuffle	'ʃʌfl	n./v.	n. 拖着脚走, 曳步, 混乱, 蒙混, 洗纸牌v. 拖曳, 马虎地做, 笨手笨脚地穿(脱)衣, 推诿, 洗牌
 shuffleboard	'ʃʌflbɒ:d	n.	n. 推圆盘游戏
 shuffled	ˈʃʌfəld	v.	v. 洗（纸牌）( shuffle的过去式和过去分词 ); 拖着脚步走; 粗心地做; 摆脱尘世的烦恼
-shuffling			[法] 支唔的, 含混的, 可疑的:躲躲闪闪的
 shul	ʃu:l, ʃjl		<意第绪> n.= synagogue
 shulman		n.	n. (Shulman)人名；(英、俄)舒尔曼
 shultz		n.	n. (Shultz)人名；(英)舒尔茨
@@ -46909,7 +46777,6 @@ signage	ˈsaɪnɪdʒ	n.	n. 标记； 标识系统
 signal	'signl	n./vt./vi.	n. 信号, 暗号, 近因, 导火线vt. 向...作信号, 标志, 用信号通知vi. 发信号
 signaling	'siɡnәliŋ	n.	n. 发信号；打信号
 signaller		n.	n. 信号手, 通信兵, 信号装置
-signalling	'si^nәliŋ		[计] 信号传输法
 signally	'signәli	adv.	adv. 显著地, 显眼地
 signalman	'signәlmәn	n.	n. 信号手
 signatory	'si^nәtәri	n./adj.	n. 协议的签署者, 签约国adj. 签署的, 签约的
@@ -46926,7 +46793,6 @@ signification	.signifi'keiʃәn	n.	n. 含义, 意义, 表示
 signified		n.	n. [语]意指；受指；所指
 signifier	ˈsɪgnɪfaɪə(r)		信号物
 signify	'signifai	vt./vi.	vt. 象征, 预示vi. 要紧, 重要
-signing			[法] 签署, 签字
 signor	'si:njɔ:	n.	n. 绅士, 男人, 先生
 signora	si:'njɔ:rә	n.	n. 夫人, 太太, 已婚女子
 signorina	,si:njә'ri:nә	n.	n. 未婚女子, 姑娘
@@ -47475,7 +47341,6 @@ slovenliness	'slʌvnlinis	n.	n. 邋遢；马虎；懒散
 slovenly	'slʌvәnli	adj./adv.	adj. 邋遢的, 不修边幅的, 不整洁的, 懒散的, 潦草的, 马虎的adv. 邋遢地, 不修边幅地, 不整洁地, 懒散地, 潦草地, 马虎地
 slow	slәu	adj./adv./v.	adj. 慢的, 缓慢的, 迟缓的, 迟钝的, 冷漠的, 落后的adv. 慢地, 迟缓地v. (使)慢下来
 slowdown	'slәudaun	n.	n. 降低速度, 减速
-slower			[计] 减慢
 slowing		n.	n. 放慢；减速；慢化
 slowly	'slәuli	adv.	adv. 慢慢地, 迟缓地
 slowness	'slәunis	n.	n. 缓慢, 迟钝
@@ -47869,7 +47734,6 @@ softcover	sɒft'kʌvər	n.	n. 软封面; 平装（书）
 soften	'sɒftn	v.	v. (使)变柔软, (使)变柔和
 softened		adj.	adj. 退火的, 软化
 softener	'sɔfnә	n.	n. 软化剂, 硬水软化器
-softening	'sɔfniŋ		[机] 软化处理
 softie	'sɔ(:)fti	n.	n. 1.柔弱的人 2.笨人
 softly	'sɒftli	adv.	adv. 柔和地, 静静地, 温柔地
 softness	'sɒftnis	n.	n. 柔和, 温柔
@@ -48076,7 +47940,6 @@ sorta	'sɔ:tә	adv.	adv. 有几分地
 sorted	'sɔ:tid	adj.	adj. 分选的；分类的；挑选的
 sorter	'sɒ:tә	n.	n. 从事分类的人, 分拣的人[计] 分类机; 分类人员
 sortie	'sɒ:ti:	n.	n. 出击, 突围
-sorting	'sɔ:tiŋ		[计] 排序[经] 分类拣选, 整理
 sos	esәj'es		紧急呼救信号[计] 独立操作系统
 sot	sɒt	n./vt.	n. 醉鬼, 酗酒者vt. 因酗酒浪费掉
 soteriological			救赎论救赎性
@@ -48619,11 +48482,9 @@ sprawling		adj.	adj. 蔓生的, 不规则地伸展的
 spray	sprei	n./vt./vi.	n. 水沫, 浪花, 水花, 喷雾, 喷雾器, 小树枝vt. 喷雾, 扫射, 喷射vi. 喷, 溅开
 sprayed		adj.	adj. 喷雾的
 sprayer	'spreiә	n.	n. 喷水车, 喷枪, 喷雾器[化] 喷水器; 喷头
-spraying	'spreiiŋ		[化] 喷镀; 喷涂[医] 喷雾, 喷水
 spread	spred	n./adj./vt.	n. 传播, 散布, 伸展adj. 双唇展开的, 伸展的vt. 展开, 铺开, 传播, 推广, 伸出, 涂, 敷, 延伸
 spreadable	'spredәbl	adj.	adj. (黄油等) 容易被涂开的
 spreader	'spredә	n.	n. 散布者, 传播者, 涂黄油用的小刀, 撒布机, 分纱器, 分经筘[化] 刮胶机; 分流梭; 分布器; 涂胶机; 涂布机; 涂铺器; 扩张器; 沥青喷洒车
-spreading	'sprediŋ		[医] 摊开, 涂布[经] 套期图利
 spreadsheet	'spredʃi:t	n.	n. 空白表格程序, 电子制表软件, 电子数据表[计] 电子表格
 spree	spri:	n./vi.	n. 戏耍, 喧闹, 宴会, 狂饮vi. 狂欢, 狂饮
 sprig	sprig	n./vt.	n. 小树枝, 无头钉vt. 用小树枝装饰, 用钉子钉上, 使蔓生
@@ -48682,7 +48543,6 @@ sputum	'spju:tәm	n.	n. 唾液, 痰
 spy	spai	n./vt./vi.	n. 间谍, 侦探, 侦察vt. 侦察, 找出, 发现vi. 做密探, 侦查
 spyglass	'spaiglæs	n.	n. 小望远镜
 spyhole	'spaihәul	n.	n. 窥视孔
-spying			[法] 间谍活动, 侦探
 spymaster	'spai,mɑ:stә(r); -,mæs-	n.	n. 间谍组织的首脑
 spyware			间谍软件；后门程式
 sq		n.	n. 正方形, 方形物, 平方, 广场, 直角尺, 矩尺, 棋盘上的方格, 纵横字谜, 方阵
@@ -48838,7 +48698,6 @@ staid	steid	adj.	adj. 认真的, 沉着的, 固定的
 stain	stein	n./vt./vi.	n. 污染, 污点, 着色剂vt. 沾染, 染污, 着色vi. 变脏
 stained	steind	adj.	adj. 沾污的, 褪色的, 着色的, 染色的[化] 染污
 staines		n.	n. (Staines)人名；(英、葡)斯坦斯
-staining	'steiniŋ		[医] 染色法, 染色
 stainless	'steinlis	adj.	adj. 无瑕疵的, 不锈的[机] 不绣的, 污染的
 stainton		n.	n. (Stainton)人名；(英)斯坦顿
 stair	stєә	n.	n. 梯级, 楼梯, 阶梯
@@ -49056,7 +48915,6 @@ steamboat	'sti:mbәut	n.	n. 汽船, 轮船
 steamed		adj.	adj. 蒸熟的, 蒸的
 steamer	'sti:mә	n.	n. 汽船, 蒸汽机[化] 蒸汽发生器; 蒸汽机
 steamiest			steamy（蒸汽的, 充满水汽的）的最高级形式
-steaming	'sti:miŋ		[化] 通入蒸汽
 steamroll	'sti:mrɒl	vt./vi.	vt. 用压路机碾, 压倒vi. 以不可抗拒之势前进
 steamroller	'sti:mrәjlә(r)	n.	vt.vi. 压垮, 压服n. 蒸汽压路机, 高压力量, 高压手段
 steamship	'sti:mʃip	n.	n. 汽船, 轮船
@@ -49138,7 +48996,6 @@ stepparent	'steppeәrәnt	n.	n. 继父, 继母
 steppe	step	n.	n. 大草原
 stepped	stept	v.	v. 踏；行走（step的过去式和过去分词）
 stepper	'stepә	n.	n. 快马, 跳舞者, (美)(非正式)花很多时间参加社交活动的学生[计] 步进
-stepping	'stepiŋ		[计] 步进式, 改变
 steps		n.	n. （楼外的）台阶；步伐；步幅；步数
 stepsister	'stepsistә	n.	n. 异父(母)姊妹
 stepson	'stepsʌn	n.	n. 妻与前夫所生的儿子, 夫与前妻所生的儿子[法] 妻与前夫所生的儿子, 继子
@@ -49282,7 +49139,6 @@ stitch	stitʃ	n./v.	n. 一针, 疼痛, 针法, 碎布条, 针脚v. 缝, 缝合,
 stitched	stitʃt	v.	v. 缝, 缝补, 缝合( stitch的过去式和过去分词 ); [引申]把某物连在一起
 stitcher	'stitʃә		钉书机
 stitchery	'stitʃәri		针线活, [pl. ]刺绣品
-stitching	'stitʃiŋ		[机] 缀缝熔接, 柄, 货; 库存的, 现有的; 买进, 装柄, 储藏
 stoat	stәut	n.	n. 白鼬
 stochastic	stәu'kæstik	adj.	adj. 随机的
 stock	stɒk	n./adj./vt.	n. 树干, 祖先, 血统, 原料, 备料, 库存, 牲畜, 股票, 股份, 保留剧目adj. 存货的, 常备的, 平凡的, 普通的, 股票的, 保留剧目的, 繁殖用的vt. 装把手于, 进货, 备有, 放牧
@@ -49534,7 +49390,6 @@ strength	streŋθ	n.	n. 力量, 实力, 强度, 浓度, 人数, 抵抗力
 strengthen	'streŋθәn	vt./vi.	vt. 加强, 变坚固vi. 变强, 股票上涨
 strengthened	ˈstreŋθnd	v.	v. 加强, 巩固( strengthen的过去式和过去分词 )
 strengthener	'sreŋθənə		助力器
-strengthening	'streŋθәniŋ		[医] 强化的; 强化, 加固
 strenuous	'strenjuәs	adj.	adj. 奋发的, 费劲的, 艰苦的
 strenuously		adv.	adv. 勤奋地；费力地
 strep	strep	adj.	adj. 链球菌的
@@ -49635,7 +49490,6 @@ structuralist	'strʌktʃәrәlist	n.	n. 结构主义者, 结构语言学家
 structurally			[计] 结构地
 structure	'strʌktʃә	n./vt.	n. 结构, 构造, 建筑物vt. 构成, 组织
 structured		adj.	adj. 有结构的
-structuring			[计] 结构的
 strudel	'stru:dәl	n.	n. 果馅卷
 struggle	'strʌgl	n./vi.	n. 斗争, 努力, 奋斗vi. 努力, 奋斗, 挣扎
 struggler		n.	n. 斗争者, 奋斗者, 挣扎着的人
@@ -50021,7 +49875,6 @@ sufficient	sә'fiʃәnt	adj.	adj. 充分的, 足够的
 sufficiently	sә'fiʃәntli	adv.	adv. 足够, 充分
 suffix	'sʌfiks	n./vt.	n. 后缀, 下标vt. 添后缀
 suffocate	'sʌfәkeit	vt./vi.	vt. 使窒息, 噎住, 闷熄vi. 闷死, 窒息, 受阻
-suffocating			[医] 窒息性的
 suffocation	.sʌfә'keiʃәn	n.	n. 窒息
 suffolk	'sʌfәk	n.	n. 萨福克（英国东部一郡）；萨克福马；萨福克羊
 suffragan	'sʌfrәgәn	n./adj.	n. 副监督, 副主教adj. 辅佐的, 副的, 副监督的
@@ -50422,7 +50275,6 @@ survivable	sә'vaivәbl		可长存的, 可存活的, 可免于死亡的
 survival	sә'vaivәl	n./adj.	n. 生存, 残存, 幸存者adj. 赖以生存的
 survivalist	sә'vaivәlist	n.	n. 成功地活下来的人,活命主义者
 survive	sә'vaiv	vt./vi.	vt. 比...活得长, 生存, 生还, 幸免于vi. 活下来, 幸存
-surviving	sә'vaiviŋ		[法] 继续存在的, 未死的, 依然健在的
 survivor	sә'vaivә	n.	n. 生还者, 幸存者[法] 生还者, 生存者, 辛存者
 sus	sʌs	n.	n. 可疑行为；嫌疑犯
 susan	'su:zn	n.	n. 苏珊（女子名）
@@ -50534,11 +50386,9 @@ swaziland	'swɑ:zilænd	n.	n. 斯威士兰
 swb		abbr.	abbr. 主观幸福感（subjective well-being）；短轴距（Short Wheelbase）
 swe		n./abbr.	n. (Swe)人名；(缅)瑞abbr. 女工程师学会（Society of Women Engineers）；瑞典（Sweden）
 swear	swєә	vt./vi./n.	vt. 发誓, 咒骂, 使宣誓vi. 发誓, 诅咒n. 诅咒, 誓言
-swearing			[法] 发誓, 宣誓
 sweat	swet	n./vi./vt.	n. 汗, 汗水, 水珠, 焦急vi. 出汗, 渗出, 冒出水气, 结水珠, 烦恼, 懊恼vt. 使出汗, 流出, 榨出, 使汗流浃背
 sweatband	'swetbænd	n.	n. 防汗带
 sweater	'swetә	n.	n. 毛衣, 毛线衫, 运动衫, 出汗者[化] 发汗器
-sweating	'swetiŋ		[化] 发汗[医] 出汗[经] 汗损
 sweatshirt		n.	n. 园领长袖运动衫
 sweatshop	'swet,ʃɔp	n.	n. 血汗工厂
 sweatsuit	ˈswetsu:t	n.	n. （长袖）运动服
@@ -50617,7 +50467,6 @@ switched	switʃt	adj.	adj. 转换的
 switcher	'switʃә	n.	n. 交换机；转换开关；调车机车
 switcheroo	,switʃә'ru:	n.	n. 骤变, 惊人的大变
 switchgrass	'switʃ^rɑ:s; -^ræs	n.	n. [植]柳枝稷
-switching	'switʃiŋ		[计] 交换[经] 转换, 调换, 调头
 switchover	'switʃәuvә	n.	n. 替换, 转换[计] 切换
 switzerland	'switsәlәnd	n.	n. 瑞士
 swivel	'swivl	n./v.	n. 转环, 旋转轴承, 转椅座架v. (使)旋转
@@ -51014,7 +50863,6 @@ tanker	'tæŋkә	n.	n. 坦克手, 油船, 空中加油飞机, 运油飞机, 油�
 tankful	'tæŋkful	n.	n. (一)满箱
 tankini			坦基尼（两件套泳装, 包括无袖短上衣和比基尼下裤）
 tankless		adj.	adj. 即热式的。这里的胆指贮水或其他液体的容器; 比如热水瓶胆、某些电热水器的贮水胆等; 无胆即不需要预先贮存; 随时可以直接供应。
-tanned	tænd		[医]鞣酸处理的
 tannenbaum		n.	n. (Tannenbaum)人名；(英、德、罗)坦嫩鲍姆
 tanner	'tænә	n.	n. 制革工人, 硝皮匠, 六便士
 tannery	'tænәri	n.	n. 制革厂, 硝皮厂[化] 鞣革厂; 皮革厂
@@ -51071,7 +50919,6 @@ tardis		abbr.	abbr. Traffic and Roads Drive Integrated Systems 交通和道路�
 tardy	'tɑ:di	adj.	adj. 慢的, 迟到的, 勉强的, 拖拉的, 迟的
 tare	tєә	n./vt.	n. 巢菜, 稗子, 皮重vt. 称皮重
 target	'tɑ:git	n./vt.	n. 目标, 靶子, 指标vt. 对准, 订指标
-targeted	'tɑːɡɪtɪd		[医]定向的
 targeting	'tɑ:ɡitiŋ	n.	n. 目标市场选择；确定目标市场
 tariff	'tærif	n./vt.	n. 关税, 关税表, 价格表, 收费表vt. 课以关税[计] 价目表
 tariq		n.	n. (Tariq)人名；(阿拉伯、巴基)塔里克
@@ -51239,7 +51086,6 @@ tease	ti:z	n./vt.	n. 揶揄, 戏弄, 逗惹vt. 戏弄, 取笑, 强求, 梳理, 
 teased	ti:zd	v.	v. 取笑, 戏弄( tease的过去式和过去分词 ); 梳理（羊毛等）
 teaser	'ti:zә	n.	n. 戏弄者, 起绒机
 teashop	'ti:ʃɒp	n.	n. 茶馆, 茶室
-teasing			[医] 针拨开法
 teasingly	'ti:ziŋli	adv.	adv. 烦恼地,受嘲弄地
 teaspoon	'ti:spu:n	n.	n. 茶匙[医] 茶匙(4毫升)
 teaspoonful		n.	n. 一茶匙的容量
@@ -52078,7 +51924,6 @@ tigerish	'taigәriʃ	adj.	adj. 虎一般的, 狂暴的, 残忍的
 tight	tait	adj./adv.	adj. 紧的, 密封的, 吝啬的, 严厉的adv. 紧紧地
 tighten	'taitn	vt./vi.	vt. 勒紧, 使变紧vi. 变紧, 绷紧
 tightened	ˈtaɪtnd	v.	v. 收紧( tighten的过去式和过去分词 ); （使）变紧; （使）绷紧; 加紧
-tightening	'taitniŋ		[化] 拧紧
 tighter	taitə	adj.	adj. 紧的( tight的比较级 ); （安排）紧凑的; 紧身的; 严密的
 tightfisted	'tait'fistid	adj.	adj. 吝啬的
 tightly	'taitli	adv.	adv. 紧紧地, 坚固地
@@ -52679,7 +52524,6 @@ track	træk	n./vt./vi.	n. 轨迹, 足迹, 径迹, 小道, 轨道, 磁轨, 途径
 trackball		n.	n. 追踪球；轨迹球
 tracked		adj.	adj. 有履带的
 tracker	'trækә	n.	n. 追踪者, 跟踪雷达, 拉纤者[法] 追踪人, 探索者, 追踪空中移动物体的仪器
-tracking	'trækiŋ		[计] 跟踪, 追踪
 trackless	'træklis	adj.	adj. 无足迹的, 无路的[法] 无足迹的, 不留足迹的, 无路的
 trackside	'træksaid		[铁]n.轨道旁,线路旁
 tracksuit		n.	n. 运动服
@@ -52704,7 +52548,6 @@ trademarked	'treɪdmɑːk	n.	n. 商标标志
 trader	'treidә	n.	n. 商人, 商船[经] 交易者, 商船
 tradesman	'treidzmәn	n.	n. 零售商, 工匠[经] 商人, 店主, 零售商
 tradespeople		n.	n. 商人, 商界
-trading	'treidiŋ		[经] 交易
 tradition	trә'diʃәn	n.	n. 传说, 传统, 交付[法] 传统, 惯例, 移交
 traditional	trә'diʃәnl	adj.	adj. 传统的, 惯例的
 traditionalism	trә'diʃәnlizm	n.	n. 传统主义
@@ -52918,7 +52761,6 @@ trapezoidal	,træpi'zɔidәl		梯形的
 trapline	t'ræplaɪn		陷丝
 trapped	'træpid	adj.	adj. 陷入困境的；受到限制的；捕获的；收集的
 trapper	'træpә	n.	n. 设陷阱捕兽者, 设陷阱猎兽者, 看门工
-trapping	'træpiŋ		[计] 设陷, 陷入, 俘获[化] 截留; 捕俘
 trappings	'træpiŋz	n.	n. 马饰, 服饰, 礼服, 装饰品, 外部标志
 trappist	'træpist	n.	n. [宗](天主教西多会中的)特拉普派(的)(此派强调缄口苦修)
 trash	træʃ	n./vt.	n. 垃圾, 废物vt. 丢弃
@@ -53542,7 +53384,6 @@ twirling	'twә:liŋ	v.	v. 使快速转动（twirl的ing形式）
 twist	twist	n./vt./vi.	n. 一扭, 扭曲, 曲折, 歪曲, 螺旋状, 新手法vt. 拧, 扭, 捻, 编织, 使扭转, 缠绕, 盘绕, 歪曲, 使转动, 使苦恼, 使混乱, 使旋转vi. 转向, 弯曲, 缠绕, 扭动, 呈螺旋形
 twisted	'twistid	adj.	adj. 扭曲的
 twister	'twistә	n.	n. 缠绕者, 缠绕机, 不老实的人[医] 扭转器
-twisting	'twistiŋ		[医] 扭转, 捩转
 twisty	'twisti	adj.	adj. 扭曲的, 狡猾的, 不老实的[法] 歪曲事实的, 不正直的
 twit	twit	vt./n.	vt. 责难, 愚弄, 嘲笑n. 谴责, 责骂, 嘲笑
 twitch	twitʃ	vi./vt.	vi. 急拉, 抽搐, 阵痛vt. 急拉, 攫取, 抽动
@@ -54377,7 +54218,6 @@ unfocused	.ʌn'fәukәst	adj.	adj. 不聚成焦点的
 unfocussed	ʌn'fəʊkəst	adj.	adj. 未聚成焦点的； 不集中于一点的, 无一定目标的
 unfold	.ʌn'fәuld	vt./vi.	vt. 展开, 打开, 披露, 开展, 挑明vi. 伸展, 开花, 呈现
 unfolded		adj.	adj. 展开的；未折叠的；[石油]未褶皱的
-unfolding	ʌn'fәuldiŋ		[化] 解折叠; 开折; 伸展
 unforced	.ʌn'fɒ:st	adj.	adj. 非强迫的, 自然的, 不勉强的[法] 自动的, 自发的, 非强迫的
 unforeseeable			[法] 不能预见的, 预料不到的
 unforeseen	.ʌnfɒ:'si:n	adj.	adj. 未预料的
@@ -54483,7 +54323,6 @@ uniformitarian	,ju:ni,fɔ:mi'teәriәn	adj./n.	adj. (地质)均变论的, (事�
 uniformity	.ju:ni'fɒ:mәti	n.	n. 无差异, 同样, 划一, 一致[医] 均匀性
 uniformly	'ju:nifɔ:mli	adv.	adv. 一样, 一致, 相同, 一直不变, 一贯, 始终如一, 均质, 一律, 均匀[计] 均匀地
 unify	'ju:nifai	v.	v. 统一, 使成一体
-unifying			[计] 一致
 unilateral	.ju:ni'lætәrәl	adj.	adj. 单方面的, 单边的, 片面的[医] 单侧的, 一侧的
 unilateralism	.ju:ni'lætәrәlizm	n.	n. 单方面政策(的实行), 单方面裁军
 unilateralist	,ju:ni'lætәrәlist	adj.	adj. 主张片面限武论者
@@ -54837,7 +54676,7 @@ unregistered	ʌn'redʒistәd		[法] 未登记的, 未注册的
 unregulated		adj.	adj. 未经调节的；未校准的
 unrehearsed	ʌnrɪ'hɜ:st	adj.	adj. 没彩排过的；没有提前准备过的
 unreinforced	'ʌnri:n'fɔ:st	adj.	adj. 无钢筋的, 不加固的, 未加强的
-unrelated			[法] 无关的
+unrelated		adj.	adj. 无关的, 不相关的
 unreleased		adj.	adj. 非除阻的；不吐放的
 unrelenting	.ʌnri'lentiŋ	adj.	adj. 不怜悯的, 无情的, 冷酷的
 unrelentingly	ˌʌnrɪ'lentɪŋlɪ	adv.	adv. 无情地
@@ -55225,7 +55064,6 @@ uprooted	ʌpˈru:tid	v.	v. 把（某物）连根拔起( uproot的过去式和过
 uprooting	ʌp'ru:tiŋ		倒根, 挖除伐根
 upscale	'ʌpskeil	adj.	adj. 迎合高层次消费者的；质优价高的
 upset	ʌp'set	adj./vt./vi.	adj. 弄翻的, 混乱的, 心烦的vt. 弄翻, 颠覆, 推翻, 打乱, 使不适, 使心烦vi. 翻倒
-upsetting	ʌp'setiŋ		[化] 镦(粗); 镦锻
 upshot	'ʌpʃɒt	n.	n. 结果, 结局, (论证的)要点
 upside	'ʌpsaid	n.	n. 上侧, 上段, 上部[机] 上侧, 上部
 upside-down	'ʌpsaid'daun	adj.	adj. 颠倒的, 乱七八糟的
@@ -55560,7 +55398,6 @@ varnish	'vɑ:niʃ	n./vt.	n. 清漆, 虚饰, 光泽的表面vt. 粉饰, 涂清�
 varnished	'vɑ:rnɪʃt	adj./v.	adj. 浸渍过的, 涂漆的v. 在（某物）上涂清漆( varnish的过去式和过去分词 )
 varsity	'vɑ:sәti	n.	n. 大学运动代表队；大学
 vary	'vєәri	vt./vi.	vt. 改变, 使多样化vi. 变化, 有不同, 违反
-varying			[计] 改变
 vas	væs		[医] 管, 脉管
 vasco		n./abbr.	n. 瓦斯科（男子名）abbr. 美国钨钒高速工具钢公司（Vanadium Alloy Steel Company）
 vascular	'væskjulә	adj.	adj. 血管的, 维管的[医] 血管的, 脉管的
@@ -55934,7 +55771,6 @@ viewable	'vju:әbl		看得见的
 viewdata	'vju:'deitә		[计] 可视数据, 显示数据
 viewer	'vju:ә	n.	n. 观察者, 看电视者, 视察员, 观察器[化] 指示器
 viewfinder	'vju:.faindә	n.	n. (照相机的)取景器[电] 检像器
-viewing	'vju:iŋ		[计] 可见的
 viewpoint	'vju:pɒint	n.	n. 观点
 viewport	'vju:pɒ:t	n.	n. 观察孔, 观察窗[计] 视口
 vigil	'vidʒil	n.	n. 警戒, 监视, 守夜[医] 不眠, 警醒
@@ -56686,7 +56522,6 @@ wea		abbr.	abbr. （英国）工人教育协会（Worker's Educational Associati
 weak	wi:k	adj.	adj. 不牢固的, 弱的, 虚弱的, 软弱的, 无力的, 无权力的, (论据等)不充分的[经] 疲软的
 weaken	'wi:kәn	vt./vi.	vt. 削弱, 减弱, 使虚弱vi. 变弱, 变软弱
 weakened	ˈwi:kənd	adj./v.	adj. 虚弱的v. （使）削弱, （使）变弱( weaken的过去式和过去分词 )
-weakening			[经] 疲软
 weakest	wi:kɪst	adj.	adj. 弱的( weak的最高级 ); 微弱的; 无说服力的; 淡的
 weakfish	'wi:kfɪʃ	n.	n. 细肉鱼（一种食用鱼）
 weakling	'wi:kliŋ	n./adj.	n. 虚弱的人, 弱小的动物, 低能儿adj. 虚弱的, 懦弱的
@@ -56729,7 +56564,6 @@ weathervane	ˈweðəveɪn	adj.	adj. 政治风方向标的（指表明当前投�
 weave	wi:v	n./vt./vi.	n. 编法, 织法, 编织式样vt. 编织, 组合, 编排, 使迂回前进vi. 纺织, 迂回行进
 weaver	'wi:vә	n.	n. 织布者, 织工
 weaverbird	'wi:vәbә:d	n.	n. 织布鸟
-weaving			[机] 织动
 web	web	n./vi./vt.	n. 网, 蛛丝, 蹼, 织物, 圈套, 卷筒纸vi. 结网, 形成网vt. 织蜘蛛网于, 使落入圈套
 webb		n.	n. 韦勃（人名）；威布市（美国密苏里州的城市名）
 webbed	'webd	adj.	adj. 网状的, 有网的[医] 有蹼的
@@ -56788,7 +56622,6 @@ wei		n.	n. 魏（姓氏）；魏（朝代）；渭河
 weidenfeld		n.	n. (Weidenfeld)人名；(德、罗)魏登费尔德；(英)韦登菲尔德
 weigh	wei	vt./vi./n.	vt. 称...重量, 衡量, 把...压弯, 考虑, 权衡, 起锚vi. 称分量, 有意义, 重压, 起锚n. 过秤, 称分量
 weighbridge	'weibridʒ	n.	n. 地秤, 桥秤[化] 地中衡; 称量机; 地秤
-weighing	'weiiŋ		[化] 称量
 weight	weit	n./vt.	n. 重, 重量, 体重, 砝码, 重大, 影响, 力量vt. 加重量于, 压迫, 使加权, 称重量[计] 粗细
 weighted	'weitid	adj.	adj. 偏向的, 偏重的, 有利的[计] 加权的
 weightily	'weitili	adv.	adv. 重, 沉重地, 重要地
@@ -57187,7 +57020,6 @@ wide-ranging	ˈwaɪdˈreɪndʒɪŋ	adj.	adj. 范围或内容广泛的
 widely	'waidli	adv.	adv. 广泛地
 widen	'waidn	vt./vi.	vt. 弄宽, 加宽, 扩大vi. 变宽, 扩大
 widened	ˈwaidnd	v.	v. 放宽, 加宽, （使）变宽( widen的过去式和过去分词 )
-widening	'waidniŋ		[计] 拓宽, 拓展
 wider		adj.	adj. 宽的；广阔的（wide的比较级形式）
 widespread	'waidspred	adj.	adj. 充分伸展的, 广布的, 普及的, 流传广的
 widgeon	'widʒәn	n.	n. [鸟]野鸭,赤颈凫, 水凫

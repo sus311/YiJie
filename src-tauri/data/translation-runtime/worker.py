@@ -9,12 +9,22 @@ import ctranslate2
 import sentencepiece
 
 INPUT_TOKENS = 140
+MAX_OUTPUT_TOKENS = 256
+# 输出长度上限随输入变化，防止模型失控时重复输出几百个字。
+OUTPUT_TOKENS_PER_INPUT_TOKEN = 3
+OUTPUT_TOKENS_MARGIN = 20
+REPETITION_PENALTY = 1.15
 ROUTES = {"en": ("en-zh",), "zh": ("zh-en",)}
 MODELS = Path(sys.argv[1])
 engines = {}
 compute_type = (
     "int8" if "int8" in ctranslate2.get_supported_compute_types("cpu") else "default"
 )
+
+
+def prepare_sentence(sentence, pair):
+    """英文里的直引号撇号（It's）会让模型输出乱码，改成训练语料里的弯引号（It’s）。"""
+    return sentence.replace("'", "\u2019") if pair == "en-zh" else sentence
 
 
 def translate(rows, pair):
@@ -40,11 +50,20 @@ def translate(rows, pair):
     for row in rows:
         start = len(batch)
         for sentence in row:
-            tokens = tokenizer.encode(sentence, out_type=str)
+            tokens = tokenizer.encode(prepare_sentence(sentence, pair), out_type=str)
             batch.extend(tokens[i : i + INPUT_TOKENS] for i in range(0, len(tokens), INPUT_TOKENS))
         row_sizes.append(len(batch) - start)
+    longest_input = max((len(tokens) for tokens in batch), default=0)
+    max_output = min(
+        MAX_OUTPUT_TOKENS, OUTPUT_TOKENS_PER_INPUT_TOKEN * longest_input + OUTPUT_TOKENS_MARGIN
+    )
     results = translator.translate_batch(
-        batch, beam_size=4, max_batch_size=4, max_input_length=INPUT_TOKENS
+        batch,
+        beam_size=4,
+        max_batch_size=4,
+        max_input_length=INPUT_TOKENS,
+        repetition_penalty=REPETITION_PENALTY,
+        max_decoding_length=max_output,
     ) if batch else []
     pieces = iter(results)
     output = []

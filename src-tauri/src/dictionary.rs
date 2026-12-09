@@ -326,6 +326,23 @@ mod tests {
     }
 
     #[test]
+    fn common_inflections_use_the_everyday_meaning_of_their_lemma() {
+        for (form, lemma) in [("greatest", "great"), ("faster", "fast"), ("increasing", "increase"), ("trading", "trade")] {
+            let hit = lookup_with_derivation(form).unwrap_or_else(|| panic!("{form} 应能查到"));
+            assert_eq!(hit.stem, Some(lemma), "{form}");
+            assert!(!hit.meaning_text().starts_with('['), "{form}: {}", hit.meaning_text());
+        }
+    }
+
+    #[test]
+    fn reviewed_common_words_replace_domain_only_meanings() {
+        assert!(lookup("laptop").is_some_and(|hit| hit.glosses.contains("笔记本电脑")));
+        assert!(lookup("affordable").is_some_and(|hit| hit.glosses.contains("负担得起")));
+        assert!(lookup("download").is_some_and(|hit| hit.glosses.starts_with("v. 下载")));
+        assert!(lookup("internet").is_some_and(|hit| !hit.glosses.contains('[')));
+    }
+
+    #[test]
     fn finds_multi_sense_glosses() {
         let hit = lookup("present").expect("present 应在词典中");
         assert!(hit.glosses.contains('\u{1f}'), "present 应有多个义项：{}", hit.glosses);
