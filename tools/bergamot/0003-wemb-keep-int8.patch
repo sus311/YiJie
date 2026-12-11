@@ -1,0 +1,249 @@
+--- a/3rd_party/marian-dev/src/common/binary.cpp
++++ b/3rd_party/marian-dev/src/common/binary.cpp
+@@ -28,6 +28,9 @@
+ }
+ 
+ void loadItems(const void* current, std::vector<io::Item>& items, bool mapped) {
++  // Items synthesized while walking the binary headers.
++  std::vector<io::Item> extraItems;
++
+   uint64_t binaryFileVersion = *get<uint64_t>(current);
+   ABORT_IF(binaryFileVersion != BINARY_FILE_VERSION,
+            "Binary file versions do not match: {} (file) != {} (expected)",
+@@ -69,9 +72,47 @@
+     items[i].bytes.resize(len);
+     const char* ptr = get<char>(current, len);
+     if (matchType<intgemm8>(items[i].type)) {
+-      if (items[i].name.find("Wemb") != std::string::npos) { // Since Wemb need to be dequantised, we have a special case for them
++      if (items[i].name.find("Wemb") != std::string::npos
++          && items[i].name.find("_QuantMult") == std::string::npos) {
++        // Keep the vocabulary embedding in its int8 row-major form. The trailing
++        // quantization multiplier becomes a real scalar parameter, and
++        // dequantization is folded into the rows() gather (see RowsNodeOp), so a
++        // float32 copy is never materialized.
++        float quantMult = *reinterpret_cast<const float*>(ptr + items[i].shape.elements());
++        items[i].bytes.resize(items[i].shape.elements());
++        std::copy(ptr, ptr + items[i].shape.elements(), items[i].bytes.begin());
++        io::Item dequant;
++        dequant.name = items[i].name + "_DequantScale";
++        dequant.type = Type::float32;
++        dequant.shape = Shape({1});
++        dequant.mapped = false;
++        dequant.bytes.resize(sizeof(float));
++        *reinterpret_cast<float*>(dequant.bytes.data()) = 1.0f / quantMult;
++        extraItems.push_back(dequant);
++
++        // An encoder embedding is only ever gathered. A decoder embedding is also
++        // the logits matrix when embeddings are tied -- either a separate
++        // decoder_Wemb or one shared Wemb -- and that use needs the packed-B
++        // layout, so build a second int8 copy next to the row-major one.
++        if (items[i].name.find("encoder_Wemb") == std::string::npos) {
++          io::Item packed;
++          packed.name = items[i].name + "_B";
++          packed.type = Type::intgemm8;
++          // prepareAndTransposeB turns (vocab, dim) into a packed-B matrix whose
++          // logical shape is (dim, vocab); the logits layer slices vocab columns
++          // out of it, so the shape must be transposed here as well.
++          packed.shape = Shape({items[i].shape[-1], items[i].shape[0]});
++          packed.mapped = false;
++          packed.bytes.resize(packed.shape.elements() + sizeof(float));
++          cpu::integer::prepareAndTransposeB<Type::int8>(packed, ptr);
++          // The trailing quantMult stays: quantMult() and SelectColumnsB read it
++          // from data() + shape.elements(), and the allocator rounds up past it.
++          extraItems.push_back(packed);
++          LOG(info, "[wemb] synthesized {} of {} bytes shape={}", packed.name, packed.bytes.size(), packed.shape.toString());
++        }
++      } else if (items[i].name.find("Wemb") != std::string::npos) { // quant multipliers keep the float32 path
+         items[i].type = Type::float32;
+-        items[i].bytes.resize(items[i].shape.elements()*sizeof(float)); // We should have an extra float at the back but that requires a different format, due to allocator work
++        items[i].bytes.resize(items[i].shape.elements()*sizeof(float));
+         cpu::integer::unquantizeWemb<Type::int8>(items[i], ptr);
+       } else {
+         cpu::integer::prepareAndTransposeB<Type::int8>(items[i], ptr);
+@@ -88,6 +129,32 @@
+       std::copy(ptr, ptr + len, items[i].bytes.begin());
+     }
+   }
++
++  // The synthesized packed-B twin of the tied embedding needs its own activation
++  // scale; copy the one the model ships for the row-major copy.
++  {
++    std::vector<io::Item> aScales;
++    for(const auto& extra : extraItems) {
++      if (extra.name.size() > 2 && extra.name.compare(extra.name.size() - 2, 2, "_B") == 0) {
++        const std::string base = extra.name.substr(0, extra.name.size() - 2);
++        for(const auto& it : items) {
++          if (it.name == base + "_QuantMultA") {
++            io::Item aScale = it;
++            aScale.name = extra.name + "_QuantMultA";
++            aScale.mapped = false;
++            aScales.push_back(aScale);
++            break;
++          }
++        }
++      }
++    }
++    for(auto& aScale : aScales)
++      extraItems.push_back(aScale);
++  }
++
++  LOG(info, "[wemb] extraItems {} -> total {} items", extraItems.size(), items.size() + extraItems.size());
++  for(auto& extra : extraItems)
++    items.push_back(extra);
+ }
+ 
+ void loadItems(const std::string& fileName, std::vector<io::Item>& items) {
+--- a/3rd_party/marian-dev/src/graph/node_operators_binary.h
++++ b/3rd_party/marian-dev/src/graph/node_operators_binary.h
+@@ -663,12 +663,21 @@
+ };
+ 
+ struct RowsNodeOp : public NaryNodeOp {
+-  RowsNodeOp(Expr a, Expr indices)
+-    : NaryNodeOp({a, indices}, newShape(a, indices), a->value_type()) {
++  RowsNodeOp(Expr a, Expr indices, Expr alpha = nullptr)
++    : NaryNodeOp({a, indices}, newShape(a, indices),
++                 isIntgemm(a->value_type()) ? Type::float32 : a->value_type()),
++      alphaExpr_(alpha) {
+       matchOrAbort<IndexType>(indices->value_type());
+   }
+ 
+   NodeOps forwardOps() override {
++    if(isIntgemm(child(0)->value_type())) {
++      float alpha = 1.0f;
++      if(alphaExpr_ && alphaExpr_->val())
++        alpha = alphaExpr_->val()->data<float>()[0];
++      return {NodeOp(
++          CopyRowsInt8(val_, child(0)->val(), child(1)->val(), alpha))};
++    }
+     return {NodeOp(
+         CopyRows(val_, child(0)->val(), child(1)->val()))};
+   }
+@@ -688,6 +697,9 @@
+   const std::string type() override { return "rows"; }
+ 
+   const std::string color() override { return "orange"; }
++
++private:
++  Expr alphaExpr_;
+ };
+ 
+ // This operation gathers elements of a tensor along an axis.
+--- a/3rd_party/marian-dev/src/graph/expression_operators.h
++++ b/3rd_party/marian-dev/src/graph/expression_operators.h
+@@ -224,6 +224,8 @@
+ static inline Expr rows(Expr a, Expr indices) {
+   return index_select(a, 0, indices);
+ }
++// rows() over an int8 source matrix, dequantizing the gathered rows on the fly
++Expr rows(Expr a, Expr indices, Expr scale);
+ static inline Expr rows(Expr a, const std::vector<IndexType>& indexVector) {
+   return index_select(a, 0, indexVector);
+ }
+--- a/3rd_party/marian-dev/src/graph/expression_operators.cpp
++++ b/3rd_party/marian-dev/src/graph/expression_operators.cpp
+@@ -354,6 +354,13 @@
+ // Note: To use a batch of index vectors, reshape them into a single vector,
+ // call index_select(), then reshape the result back. Reshapes are cheap.
+ // This function has the same semantics as PyTorch operation of the same name.
++// rows() over an int8 source matrix: the gather multiplies each value by scale
++Expr rows(Expr a, Expr indices, Expr scale) {
++  ABORT_IF(indices->shape().size() != 1, "Indices must be a 1D tensor");
++  ABORT_IF(a->shape().size() != 2, "rows() with a scale requires a 2D source");
++  return Expression<RowsNodeOp>(a, indices, scale);
++}
++
+ Expr index_select(Expr a, int axis, Expr indices) {
+   ABORT_IF(indices->shape().size() != 1, "Indices must be a 1D tensor");
+   // We have specialized kernels for non-batched indexing of first or last axis of a 2D tensor.
+--- a/3rd_party/marian-dev/src/tensors/tensor_operators.h
++++ b/3rd_party/marian-dev/src/tensors/tensor_operators.h
+@@ -215,6 +215,7 @@
+ DISPATCH7(HighwayBackward, marian::Tensor, marian::Tensor, marian::Tensor, const marian::Tensor, const marian::Tensor, const marian::Tensor, const marian::Tensor)
+ 
+ DISPATCH3(CopyRows, marian::Tensor, const marian::Tensor, const marian::Tensor)
++DISPATCH4(CopyRowsInt8, marian::Tensor, const marian::Tensor, const marian::Tensor, float)
+ DISPATCH3(PasteRows, marian::Tensor, const marian::Tensor, const marian::Tensor)
+ 
+ DISPATCH3(CopyCols, marian::Tensor, const marian::Tensor, const marian::Tensor)
+--- a/3rd_party/marian-dev/src/tensors/cpu/tensor_operators.cpp
++++ b/3rd_party/marian-dev/src/tensors/cpu/tensor_operators.cpp
+@@ -579,6 +579,32 @@
+   }
+ }
+ 
++// Gather rows of an int8 matrix and dequantize into float32 in one pass.
++void CopyRowsInt8(Tensor out_,
++                  const Tensor in_,
++                  const Tensor indices,
++                  float scale) {
++
++  matchOrAbort<IndexType>(indices->type());
++
++  size_t cols = in_->shape()[-1];
++  size_t rows = indices->size();
++
++  float* out = out_->data();
++  const int8_t* in = reinterpret_cast<const int8_t*>(in_->data());
++
++#pragma omp parallel for
++  for(size_t j = 0; j < rows; ++j) {
++    size_t src = (size_t)indices->data<IndexType>()[j];
++
++    float* rowOut = out + j * cols;
++    const int8_t* rowIn = in + src * cols;
++
++    for(size_t k = 0; k < cols; ++k)
++      rowOut[k] = (float)rowIn[k] * scale;
++  }
++}
++
+ void PasteRows(Tensor out_,
+                const Tensor in_,
+                const Tensor indices) {
+--- a/3rd_party/marian-dev/src/layers/generic.cpp
++++ b/3rd_party/marian-dev/src/layers/generic.cpp
+@@ -244,6 +244,27 @@
+ 
+       if(tiedParam_) {
+         Wt_ = tiedParam_;
++        if (isIntgemm(tiedParam_->value_type())) {
++          // The tied embedding is stored row-major for the rows() gather; the logits
++          // GEMM needs the packed-B layout, which the loader synthesizes alongside it.
++          // param() prepends the graph namespace itself, so strip the one already in
++          // tiedParam_'s full name before looking the twin up.
++          std::string twinName = tiedParam_->name();
++          auto colon = twinName.rfind("::");
++          if(colon != std::string::npos)
++            twinName = twinName.substr(colon + 2);
++          // The packed-B twin is stored transposed: (dim, vocab) instead of (vocab, dim).
++          auto tiedShape = tiedParam_->shape();
++          auto packedShape = Shape({tiedShape[-1], tiedShape[0]});
++          auto packedWt = graph_->param(twinName + "_B",
++                                        packedShape,
++                                        inits::zeros(),
++                                        Type::intgemm8);
++          ABORT_IF(!packedWt,
++                   "int8 tied embedding {} requires its packed-B twin {}",
++                   tiedParam_->name(), tiedParam_->name() + "_B");
++          Wt_ = packedWt;
++        }
+       } else {
+         if (graph_->get(name + "_W")) { // support of legacy models that did not transpose
+           Wt_ = graph_->param(name + "_W", {inputDim, numOutputClasses}, inits::glorotUniform(true, false));
+@@ -610,7 +631,14 @@
+     ABORT_IF(factoredVocab_, "Embedding: applyIndices must not be used with a factored vocabulary");
+     auto embIdxExpr = E_->graph()->indices(embIdx);
+     embIdxExpr->set_name("data_" + std::to_string(/*batchIndex_=*/0));  // @TODO: how to know the batch index?
+-    auto selectedEmbs = rows(E_, embIdxExpr);     // [(B*W) x E]
++    Expr selectedEmbs;
++    if(isIntgemm(E_->value_type())) {
++      Expr scale = E_->graph()->params()->get(E_->name() + "_DequantScale");
++      ABORT_IF(!scale, "Missing int8 dequantization scale for embedding {}", E_->name());
++      selectedEmbs = rows(E_, embIdxExpr, scale); // [(B*W) x E]
++    } else {
++      selectedEmbs = rows(E_, embIdxExpr);        // [(B*W) x E]
++    }
+     selectedEmbs = reshape(selectedEmbs, shape);  // [W, B, E]
+     // @BUGBUG: We should not broadcast along dimBatch=[-2]. Then we can also dropout before reshape() (test that separately)
+     selectedEmbs = dropout(selectedEmbs, options_->get<float>("dropout", 0.0f), { selectedEmbs->shape()[-3], 1, 1 });

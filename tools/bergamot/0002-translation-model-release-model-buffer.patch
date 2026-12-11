@@ -1,0 +1,14 @@
+--- a/src/translator/translation_model.cpp
++++ b/src/translator/translation_model.cpp
+@@ -96,6 +96,11 @@
+       scorer->setShortlistGenerator(shortlistGenerator_);
+     }
+   }
++  // Every scorer has copied its weights into the graph by now; the raw model
++  // byte-arrays are dead weight from here on. For a 43 MB model this pins the
++  // whole file for the lifetime of the service.
++  memory_.models.clear();
++  memory_.models.shrink_to_fit();
+   graph->forward();
+ }
+ 

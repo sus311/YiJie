@@ -12,7 +12,7 @@ fn main() {
     let cases = [
         ("apple", &["苹果"][..]),
         ("give up", &["放弃"][..]),
-        ("The update takes effect after you restart the computer.", &["重", "启动", "生效"][..]),
+        ("The update takes effect after you restart the computer.", &["重启", "生效"][..]),
         ("I did not send the email. Please check the draft before noon.", &["邮件", "中午", "草稿"][..]),
         ("请在周五下午三点前提交报告。", &["Friday", "report", "3"][..]),
         ("Please turn off the lights.\n\nThe update takes effect after you restart the computer.", &["灯", "\n\n", "生效"][..]),

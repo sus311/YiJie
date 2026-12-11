@@ -1,0 +1,5 @@
+add_executable(bergamot bergamot.cpp)
+target_link_libraries(bergamot PRIVATE bergamot-translator)
+
+add_executable(bergamot-worker bergamot-worker.cpp)
+target_link_libraries(bergamot-worker PRIVATE bergamot-translator)

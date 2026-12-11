@@ -1,0 +1,22 @@
+--- a/3rd_party/marian-dev/src/tensors/tensor_allocator.h
++++ b/3rd_party/marian-dev/src/tensors/tensor_allocator.h
+@@ -11,7 +11,7 @@
+ 
+ class TensorAllocator {
+ private:
+-  const size_t CHUNK = 128;
++  const size_t CHUNK = 8;
+   const size_t MBYTE = 1024 * 1024;
+   const size_t GROW = CHUNK * MBYTE;
+   const size_t ALIGN = 256;
+--- a/3rd_party/marian-dev/src/tensors/allocator.h
++++ b/3rd_party/marian-dev/src/tensors/allocator.h
+@@ -82,7 +82,7 @@
+ private:
+   Ptr<Device> device_;
+   size_t available_{0};
+-  size_t step_{128 * 1024 * 1024};
++  size_t step_{8 * 1024 * 1024};
+   size_t alignment_{256};
+ 
+   bool throw_{false};

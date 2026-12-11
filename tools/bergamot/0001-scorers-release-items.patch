@@ -1,0 +1,18 @@
+--- a/3rd_party/marian-dev/src/translator/scorers.h
++++ b/3rd_party/marian-dev/src/translator/scorers.h
+@@ -107,9 +107,13 @@
+ 
+   virtual void init(Ptr<ExpressionGraph> graph) override {
+     graph->switchParams(getName());
+-    if(!items_.empty())
++    if(!items_.empty()) {
+       encdec_->load(graph, items_);
+-    else if(ptr_)
++      // The graph has copied the weights it needs; items_ can hold the
++      // unquantized float32 embeddings, so keeping it alive pins ~100 MB.
++      items_.clear();
++      items_.shrink_to_fit();
++    } else if(ptr_)
+       encdec_->mmap(graph, ptr_);
+     else
+       encdec_->load(graph, fname_);

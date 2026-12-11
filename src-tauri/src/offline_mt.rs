@@ -1,4 +1,4 @@
-//! 离线中英互译：使用 Argos Translate 发布的量化 OPUS-MT 模型，在 CPU 上推理。
+//! 离线中英互译：使用 Mozilla Firefox Translations 发布的 Bergamot 模型，在 CPU 上推理。
 
 use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
@@ -204,14 +204,14 @@ fn reject_untranslatable(text: &str) -> AppResult<()> {
 
 fn resource_root(resource_dir: Option<PathBuf>) -> AppResult<PathBuf> {
     if let Some(dir) = resource_dir {
-        if dir.join("translation-runtime/python.exe").is_file() {
+        if dir.join("translation-runtime/bergamot-worker.exe").is_file() {
             return Ok(dir);
         }
     }
     #[cfg(debug_assertions)]
     {
         let development = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data");
-        if development.join("translation-runtime/python.exe").is_file() {
+        if development.join("translation-runtime/bergamot-worker.exe").is_file() {
             return Ok(development);
         }
     }
@@ -411,11 +411,9 @@ mod tests {
 
 impl Worker {
     fn start(directory: PathBuf) -> AppResult<Self> {
-        let runtime = directory.join("translation-runtime");
-        let mut command = Command::new(runtime.join("python.exe"));
+        let worker = directory.join("translation-runtime").join("bergamot-worker.exe");
+        let mut command = Command::new(worker);
         command
-            .args(["-I", "-B", "-X", "utf8", "-u"])
-            .arg(runtime.join("worker.py"))
             .arg(directory.join("models"))
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())

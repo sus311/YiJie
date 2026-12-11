@@ -1,0 +1,73 @@
+--- a/src/translator/byte_array_util.cpp
++++ b/src/translator/byte_array_util.cpp
+@@ -1,7 +1,17 @@
+ #include "byte_array_util.h"
+ 
++#include <cstdio>
+ #include <cstdlib>
++#include <cstring>
+ #include <memory>
++#include <string>
++
++#ifdef _WIN32
++#  ifndef NOMINMAX
++#    define NOMINMAX
++#  endif
++#  include <windows.h>
++#endif
+ 
+ #include "common/io.h"
+ #include "data/shortlist.h"
+@@ -82,6 +92,25 @@
+ }
+ 
+ AlignedMemory loadFileToMemory(const std::string& path, size_t alignment) {
++#ifdef _WIN32
++  // MSVC opens paths using the ANSI code page, so a UTF-8 path containing
++  // non-ASCII characters silently fails to open. Go through the wide API.
++  int needed = MultiByteToWideChar(CP_UTF8, 0, path.c_str(), -1, nullptr, 0);
++  std::wstring widePath(needed > 0 ? static_cast<size_t>(needed) : 0, L'\0');
++  if (needed > 0) {
++    MultiByteToWideChar(CP_UTF8, 0, path.c_str(), -1, &widePath[0], needed);
++  }
++  FILE* file = widePath.empty() ? nullptr : _wfopen(widePath.c_str(), L"rb");
++  ABORT_IF(!file, "Failed opening file stream: {}", path);
++  _fseeki64(file, 0, SEEK_END);
++  uint64_t fileSize = static_cast<uint64_t>(_ftelli64(file));
++  _fseeki64(file, 0, SEEK_SET);
++  AlignedMemory alignedMemory(static_cast<size_t>(fileSize), alignment);
++  size_t readBytes = fread(alignedMemory.begin(), 1, static_cast<size_t>(fileSize), file);
++  fclose(file);
++  ABORT_IF(readBytes != static_cast<size_t>(fileSize), "Error reading file {}", path);
++  return alignedMemory;
++#else
+   uint64_t fileSize = filesystem::fileSize(path);
+   io::InputFileStream in(path);
+   ABORT_IF(in.bad(), "Failed opening file stream: {}", path);
+@@ -89,6 +118,7 @@
+   in.read(reinterpret_cast<char*>(alignedMemory.begin()), fileSize);
+   ABORT_IF(alignedMemory.size() != fileSize, "Error reading file {}", path);
+   return alignedMemory;
++#endif
+ }
+ 
+ std::vector<AlignedMemory> getModelMemoryFromConfig(marian::Ptr<marian::Options> options) {
+@@ -114,9 +144,16 @@
+ AlignedMemory getShortlistMemoryFromConfig(marian::Ptr<marian::Options> options) {
+   auto shortlist = options->get<std::vector<std::string>>("shortlist");
+   if (!shortlist.empty()) {
+-    ABORT_IF(!marian::data::isBinaryShortlist(shortlist[0]),
++    // marian::data::isBinaryShortlist() opens the file itself with ifstream,
++    // which cannot see a UTF-8 path on Windows. Read it once and check the
++    // magic in memory instead.
++    AlignedMemory memory = loadFileToMemory(shortlist[0], 64);
++    ABORT_IF(memory.size() < sizeof(uint64_t), "Shortlist file {} is too small", shortlist[0]);
++    uint64_t magic = 0;
++    std::memcpy(&magic, memory.begin(), sizeof(magic));
++    ABORT_IF(magic != marian::data::BINARY_SHORTLIST_MAGIC,
+              "Loading non-binary shortlist file into memory is not supported");
+-    return loadFileToMemory(shortlist[0], 64);
++    return memory;
+   }
+   return AlignedMemory();
+ }

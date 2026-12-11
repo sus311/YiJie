@@ -14,13 +14,13 @@
 
 !macro NSIS_HOOK_PREINSTALL
   !insertmacro LIGHT_TRANSLATE_QUIT_RUNNING_APP
+  ; 翻译引擎和模型在不同版本之间文件结构不同，升级只覆盖不删除，所以先整体清掉，随后重新安装。
+  RMDir /r "$INSTDIR\translation-runtime"
+  RMDir /r "$INSTDIR\models"
+  Delete "$INSTDIR\CT2-NOTICES.txt"
 !macroend
 
 !macro NSIS_HOOK_PREUNINSTALL
   !insertmacro LIGHT_TRANSLATE_QUIT_RUNNING_APP
 !macroend
 
-; 1.3.12 起不再提供日译英模型。升级只覆盖文件，不删除新包里已不存在的旧文件，所以在这里清理。
-!macro NSIS_HOOK_POSTINSTALL
-  RMDir /r "$INSTDIR\models\ja-en"
-!macroend

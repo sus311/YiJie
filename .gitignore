@@ -5,7 +5,7 @@ target/
 src-tauri/gen/
 src-tauri/data/models/
 src-tauri/data/translation-runtime/*
-!src-tauri/data/translation-runtime/worker.py
+!src-tauri/data/translation-runtime/bergamot-worker.exe
 *.log
 .DS_Store
 Thumbs.db

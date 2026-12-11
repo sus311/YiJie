@@ -4,7 +4,7 @@ Instructions for AI coding assistants that clone this repository for a user. 面
 
 ## What this is
 
-译界 (YiJie) is an offline English-Chinese selection translator for Windows, built with Tauri 2 (Rust), Vue 3 and TypeScript. Translation uses CTranslate2 with OPUS-MT models run by a bundled Python runtime. The large assets are not in git and are fetched by a script.
+译界 (YiJie) is an offline English-Chinese selection translator for Windows, built with Tauri 2 (Rust), Vue 3 and TypeScript. Translation uses Mozilla's Bergamot engine with two int8 models, run as a child process (`bergamot-worker.exe`, committed in this repository). The models are not in git and are fetched by a script.
 
 ## Goal A. The user only wants to use it
 
@@ -15,10 +15,10 @@ Instructions for AI coding assistants that clone this repository for a user. 面
 
 ## Goal B. Build from source
 
-Prerequisites on Windows: Rust (MSVC toolchain), Node.js 20 or newer, Python 3.9 or newer, WebView2 runtime. Check each with `rustc --version`, `node --version`, `python --version`. Install any that are missing before continuing.
+Prerequisites on Windows: Rust (MSVC toolchain), Node.js 20 or newer, Python 3.9 or newer (only for `fetch_assets.py`), WebView2 runtime. Check each with `rustc --version`, `node --version`, `python --version`. Install any that are missing before continuing.
 
 ```powershell
-python scripts/fetch_assets.py   # Python runtime + two translation models into src-tauri/data (about 250 MB on disk, retries and resumes)
+python scripts/fetch_assets.py   # two translation models into src-tauri/data/models (about 100 MB, retries and checks hashes)
 npm ci
 npx tauri build                  # installer at src-tauri/target/release/bundle/nsis/
 ```
@@ -27,6 +27,7 @@ Notes:
 
 - `fetch_assets.py` needs only the Python standard library. Re-run it with `--force` if a download is corrupt.
 - `tauri.conf.json` lists `data/translation-runtime` and `data/models/*` as bundle resources. The build fails if `fetch_assets.py` has not run.
+- `src-tauri/data/translation-runtime/bergamot-worker.exe` is a prebuilt binary. Its source changes and build steps are in `tools/bergamot`. It needs a CPU with SSSE3.
 - Some security suites that watch program behavior (for example 360 Safe Guard) block the resource copy step in the Tauri build script with "access denied". Pause the suite for the build, or exclude the target folder.
 - Use `npx tauri dev` for a development run.
 
@@ -47,8 +48,9 @@ A working build translates `hello world` to Chinese and a Chinese sentence to En
 | --- | --- |
 | `src/` | Vue UI. `windows/` holds the main, popup, OCR windows. `pages/` holds vocabulary, translate, learn, settings. |
 | `src-tauri/src/` | Rust backend. `offline_mt.rs` drives the translation child process. `dictionary.rs` handles ECDICT and phonetics. `selection.rs` reads selected text. `store.rs` and `vocabulary.rs` handle storage. |
-| `src-tauri/data/` | Dictionary, phonetic and example tables, license notices, and `translation-runtime/worker.py`. |
-| `scripts/fetch_assets.py` | Downloads the Python runtime and models. |
+| `src-tauri/data/` | Dictionary, phonetic and example tables, license notices, and `translation-runtime/bergamot-worker.exe`. |
+| `scripts/fetch_assets.py` | Downloads the two translation models. |
+| `tools/bergamot/` | Patches, worker source and build notes for `bergamot-worker.exe`. |
 | `tools/` | Scripts that rebuild the dictionary and example tables from their public sources. |
 | `public/ocr/` | OCR language data. |
 

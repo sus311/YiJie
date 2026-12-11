@@ -22,7 +22,7 @@
     "category": "Utility",
     "resources": {
       "data/IPA-NOTICE.txt": "IPA-NOTICE.txt",
-      "data/CT2-NOTICES.txt": "CT2-NOTICES.txt",
+      "data/BERGAMOT-NOTICES.txt": "BERGAMOT-NOTICES.txt",
       "data/translation-runtime": "translation-runtime",
       "data/models/en-zh": "models/en-zh",
       "data/models/zh-en": "models/zh-en"

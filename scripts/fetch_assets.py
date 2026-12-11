@@ -1,40 +1,57 @@
-"""Download the offline-translation assets that are too large to keep in git.
-下载体积较大、不放进 git 仓库的离线翻译资源。
+"""Download the offline translation models that are too large to keep in git.
+下载体积较大、不放进 git 仓库的离线翻译模型。
 
-    python scripts/fetch_assets.py            # fills src-tauri/data
-    python scripts/fetch_assets.py --force    # re-download everything
+    python scripts/fetch_assets.py            # fills src-tauri/data/models
+    python scripts/fetch_assets.py --force    # download again
 
 Result / 结果:
-    src-tauri/data/translation-runtime/   Python embeddable + CTranslate2 + SentencePiece
-    src-tauri/data/models/en-zh/          OPUS-MT English -> Chinese (Argos package 1.9)
-    src-tauri/data/models/zh-en/          OPUS-MT Chinese -> English (Argos package 1.9)
+    src-tauri/data/models/en-zh/   Mozilla Firefox Translations, English -> Chinese (base-memory, int8)
+    src-tauri/data/models/zh-en/   Mozilla Firefox Translations, Chinese -> English (base-memory, int8)
 
-Only the Python standard library is needed. The two runtime wheels are taken straight from PyPI
-and unpacked, so pip is not required. 只需要标准库；两个 wheel 直接从 PyPI 取得并解压，不依赖 pip。
+The engine src-tauri/data/translation-runtime/bergamot-worker.exe is a program, not a download.
+It is built from tools/bergamot (see the README there). 引擎 bergamot-worker.exe 需按 tools/bergamot 的说明编译。
+
+Only the Python standard library is needed. 只需要标准库。
 """
 import argparse
+import gzip
+import hashlib
 import http.client
-import io
 import json
-import shutil
 import time
 import urllib.request
-import zipfile
 from pathlib import Path
 
-PYTHON_VERSION = "3.13.13"
-PYTHON_EMBED_URL = f"https://www.python.org/ftp/python/{PYTHON_VERSION}/python-{PYTHON_VERSION}-embed-amd64.zip"
-RUNTIME_PACKAGES = [("ctranslate2", "4.9.1"), ("sentencepiece", "0.2.3")]
-MODEL_PACKAGES = {
-    "en-zh": "https://argos-net.com/v1/translate-en_zh-1_9.argosmodel",
-    "zh-en": "https://argos-net.com/v1/translate-zh_en-1_9.argosmodel",
-}
-MODEL_ENTRIES = ("model", "sentencepiece.model", "metadata.json", "README.md")
+REGISTRY_URL = "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/db/models.json"
+ARCHITECTURE = "base-memory"
 DOWNLOAD_ATTEMPTS = 6
+
+# Marian decoder settings used by bergamot-worker. relative-paths makes the file names below relative to this file.
+CONFIG_TEMPLATE = """relative-paths: true
+models:
+  - model.intgemm.alphas.bin
+vocabs:
+  - {source_vocab}
+  - {target_vocab}
+shortlist:
+    - lex.s2t.bin
+    - false
+beam-size: 1
+normalize: 1.0
+word-penalty: 0
+mini-batch: 16
+maxi-batch: 1000
+maxi-batch-sort: src
+workspace: 128
+max-length-factor: 2.5
+gemm-precision: int8shiftAlphaAll
+max-length-break: 128
+mini-batch-words: 512
+"""
 
 
 def download(url: str) -> bytes:
-    """Download with automatic retry; an interrupted transfer resumes from where it stopped."""
+    """Download with automatic retry. An interrupted transfer resumes from where it stopped."""
     print(f"  downloading {url.rsplit('/', 1)[-1]} ...", flush=True)
     received = bytearray()
     for attempt in range(1, DOWNLOAD_ATTEMPTS + 1):
@@ -56,56 +73,41 @@ def download(url: str) -> bytes:
     raise SystemExit(f"Download failed: {url}")
 
 
-def windows_wheel_url(package: str, version: str) -> str:
-    """Find the CPython 3.13 / win_amd64 wheel of a release on PyPI."""
-    release = json.loads(download(f"https://pypi.org/pypi/{package}/{version}/json"))
-    for file in release["urls"]:
-        name = file["filename"]
-        if name.endswith(".whl") and "cp313-cp313-win_amd64" in name:
-            return file["url"]
-    raise SystemExit(f"No cp313 win_amd64 wheel found for {package}=={version}")
+def find_model(registry: dict, pair: str) -> dict:
+    for entry in registry["models"][pair]:
+        if entry["architecture"] == ARCHITECTURE:
+            return entry
+    raise SystemExit(f"No {ARCHITECTURE} model for {pair} in the registry")
 
 
-def fetch_runtime(data_dir: Path, force: bool) -> None:
-    runtime = data_dir / "translation-runtime"
-    if (runtime / "python.exe").is_file() and not force:
-        print("translation-runtime: already present, skipped")
+def fetch_model(data_dir: Path, registry: dict, pair: str, force: bool) -> None:
+    target = data_dir / "models" / pair
+    if (target / "config.intgemm8bitalpha.yml").is_file() and not force:
+        print(f"models/{pair}: already present, skipped")
         return
-    print("translation-runtime:")
-    runtime.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(io.BytesIO(download(PYTHON_EMBED_URL))) as archive:
-        archive.extractall(runtime)
+    print(f"models/{pair}:")
+    files = find_model(registry, pair)["files"]
+    target.mkdir(parents=True, exist_ok=True)
 
-    # The embeddable distribution ignores PYTHONPATH, so site-packages is listed here.
-    (runtime / "python313._pth").write_text("python313.zip\n.\nLib\\site-packages\n", encoding="ascii")
+    # registry key -> file name written to disk
+    names = {"model": "model.intgemm.alphas.bin", "lexicalShortlist": "lex.s2t.bin"}
+    if "vocab" in files:
+        names["vocab"] = "vocab.spm"
+        source_vocab = target_vocab = "vocab.spm"
+    else:
+        names["srcVocab"] = "srcvocab.spm"
+        names["trgVocab"] = "trgvocab.spm"
+        source_vocab, target_vocab = "srcvocab.spm", "trgvocab.spm"
 
-    site_packages = runtime / "Lib" / "site-packages"
-    site_packages.mkdir(parents=True, exist_ok=True)
-    for package, version in RUNTIME_PACKAGES:
-        with zipfile.ZipFile(io.BytesIO(download(windows_wheel_url(package, version)))) as wheel:
-            wheel.extractall(site_packages)
-    for cache in runtime.rglob("__pycache__"):
-        shutil.rmtree(cache)
+    for key, file_name in names.items():
+        content = gzip.decompress(download(f"{registry['baseUrl']}/{files[key]['path']}"))
+        expected = files[key].get("uncompressedHash")
+        if expected and hashlib.sha256(content).hexdigest() != expected:
+            raise SystemExit(f"Checksum mismatch: {pair}/{file_name}")
+        (target / file_name).write_bytes(content)
 
-
-def fetch_model(data_dir: Path, name: str, url: str, force: bool) -> None:
-    target = data_dir / "models" / name
-    if (target / "model" / "model.bin").is_file() and not force:
-        print(f"models/{name}: already present, skipped")
-        return
-    print(f"models/{name}:")
-    with zipfile.ZipFile(io.BytesIO(download(url))) as archive:
-        root = archive.namelist()[0].split("/", 1)[0]
-        if target.exists():
-            shutil.rmtree(target)
-        target.mkdir(parents=True)
-        for entry in archive.namelist():
-            relative = entry[len(root) + 1:]
-            if not relative or entry.endswith("/") or relative.split("/", 1)[0] not in MODEL_ENTRIES:
-                continue
-            destination = target / relative
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_bytes(archive.read(entry))
+    config = CONFIG_TEMPLATE.format(source_vocab=source_vocab, target_vocab=target_vocab)
+    (target / "config.intgemm8bitalpha.yml").write_bytes(config.encode("ascii"))
 
 
 def main() -> None:
@@ -115,9 +117,9 @@ def main() -> None:
     parser.add_argument("--force", action="store_true", help="download again even if the files exist")
     args = parser.parse_args()
 
-    fetch_runtime(args.dest, args.force)
-    for name, url in MODEL_PACKAGES.items():
-        fetch_model(args.dest, name, url, args.force)
+    registry = json.loads(download(REGISTRY_URL))
+    for pair in ("en-zh", "zh-en"):
+        fetch_model(args.dest, registry, pair, args.force)
     print("done")
 
 

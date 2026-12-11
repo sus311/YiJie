@@ -83,7 +83,7 @@ pub async fn query_text(app: AppHandle, state: State<'_, AppState>, text: String
 
 pub(super) fn offline_cache_key(source: SourceLanguage, kind: ContentKind, text: &str) -> String {
     // v2：单词改为词典优先，旧缓存的模型释义不再命中。
-    format!("argos-v2:{}:{}", source.code(), Cache::key_for(kind, text))
+        format!("bergamot-v1:{}:{}", source.code(), Cache::key_for(kind, text))
 }
 
 /// 浮窗挂载后取走待处理请求
