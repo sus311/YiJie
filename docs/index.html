@@ -177,7 +177,7 @@
       <a class="btn primary" href="https://github.com/sus311/YiJie/releases/latest" data-k="download">下载安装包</a>
       <a class="btn" href="https://github.com/sus311/YiJie" data-k="source">查看源码</a>
     </div>
-    <p class="note" data-k="heroNote">约 166 MB，当前用户安装，不需要管理员权限。需要 Windows 10 或更新版本。</p>
+    <p class="note" data-k="heroNote">约 85 MB，当前用户安装，不需要管理员权限。需要 Windows 10 或更新版本。</p>
   </header>
 
   <section id="features">
@@ -185,17 +185,17 @@
       <h2 data-k="featuresTitle">特点</h2>
       <p class="lead" data-k="featuresLead">轻，所以常驻也不碍事。快，所以不打断工作。译过的词，慢慢就成了自己的记忆。</p>
       <div class="stats">
-        <div class="stat"><strong data-k="s1v">12<em>MB</em></strong><span data-k="s1l">常驻内存</span></div>
-        <div class="stat"><strong data-k="s2v">58<em>k</em></strong><span data-k="s2l">本地词条</span></div>
+        <div class="stat"><strong data-k="s1v">85<em>MB</em></strong><span data-k="s1l">安装包</span></div>
+        <div class="stat"><strong data-k="s2v">120<em>k+</em></strong><span data-k="s2l">词条与短语</span></div>
         <div class="stat"><strong data-k="s3v">0</strong><span data-k="s3l">联网请求</span></div>
-        <div class="stat"><strong data-k="s4v">40–430<em>ms</em></strong><span data-k="s4l">句子翻译</span></div>
+        <div class="stat"><strong data-k="s4v">0.4<em>s</em></strong><span data-k="s4l">冷启动出句</span></div>
       </div>
       <div class="feature-list">
         <div class="feature"><span class="idx">01</span><div><h3 data-k="f1h">选中就译</h3><p data-k="f1p">在任何程序里选中文字，按一下快捷键，译文就出现在光标旁。不用切窗口，也不用复制粘贴。</p></div></div>
         <div class="feature"><span class="idx">02</span><div><h3 data-k="f2h">译完就记住</h3><p data-k="f2p">一键收藏进词库，空闲时按顺序或随机温习。翻译和记忆，在同一处完成。</p></div></div>
         <div class="feature"><span class="idx">03</span><div><h3 data-k="f3h">中英互译</h3><p data-k="f3p">英译中、中译英自动识别。单词有音标、释义和例句，句子直接给译文。目前只支持中英文。</p></div></div>
         <div class="feature"><span class="idx">04</span><div><h3 data-k="f4h">完全离线</h3><p data-k="f4p">运行时不联网，不需要账号、密钥或额度。数据只留在这台电脑上，换电脑也不依赖任何服务。</p></div></div>
-        <div class="feature"><span class="idx">05</span><div><h3 data-k="f5h">轻得几乎无感</h3><p data-k="f5p">常驻约 12 MB。翻译句子时才加载约 70 MB 的模型，空闲 20 秒后自动卸载。</p></div></div>
+        <div class="feature"><span class="idx">05</span><div><h3 data-k="f5h">资源干净利落</h3><p data-k="f5p">主窗口空闲约 66 MB；翻译引擎是独立小程序（约 9.9 MB），按需启动，空闲 20 秒自动退出。</p></div></div>
         <div class="feature"><span class="idx">06</span><div><h3 data-k="f6h">划词与截图</h3><p data-k="f6p">选中文字按快捷键，或框选屏幕区域，本地 OCR 识别后翻译。两种输入方式都不离开当前工作。</p></div></div>
         <div class="feature"><span class="idx">07</span><div><h3 data-k="f7h">音标准确</h3><p data-k="f7p">采用英式国际音标，每个词最多三条释义，不堆长串，一眼看清。</p></div></div>
         <div class="feature"><span class="idx">08</span><div><h3 data-k="f8h">词库就是一个文件</h3><p data-k="f8p">一行一词，每页 25 个。原子写入，自动保留 10 份备份。换电脑时，把文件带走即可。</p></div></div>
@@ -240,8 +240,8 @@
       <p class="lead" data-k="techLead">Tauri 2 与 Rust 做外壳，Vue 3 做界面。</p>
       <table>
         <tr><th data-k="thComp">部分</th><th data-k="thTech">采用的技术</th></tr>
-        <tr><td data-k="t1c">翻译模型</td><td data-k="t1v">Argos Translate 的 OPUS-MT 英中与中英模型，int8 量化</td></tr>
-        <tr><td data-k="t2c">推理引擎</td><td data-k="t2v">CTranslate2、SentencePiece</td></tr>
+        <tr><td data-k="t1c">翻译模型</td><td data-k="t1v">Mozilla Firefox Translations 的英中与中英 base-memory 模型，int8 量化</td></tr>
+        <tr><td data-k="t2c">推理引擎</td><td data-k="t2v">bergamot-translator（Marian、intgemm、SentencePiece），独立引擎进程</td></tr>
         <tr><td data-k="t3c">词典与音标</td><td data-k="t3v">ECDICT，音标统一为英式国际音标</td></tr>
         <tr><td data-k="t4c">例句</td><td data-k="t4v">Tatoeba</td></tr>
         <tr><td data-k="t5c">截图识别</td><td data-k="t5v">Tesseract，使用英文和简体中文语言包</td></tr>
@@ -267,14 +267,14 @@ const I18N = {
     sub: "翻译它，记住它。选中文字按下快捷键，译文就在光标旁；译过的词一键收藏，空闲时慢慢温习。<br>英译中、中译英，只做这两种语言。完全离线，不联网。",
     tagline: "轻、快、顺手，常驻托盘，几乎不占资源。",
     download: "下载安装包", source: "查看源码",
-    heroNote: "约 166 MB，当前用户安装，不需要管理员权限。需要 Windows 10 或更新版本。",
+    heroNote: "约 85 MB，当前用户安装，不需要管理员权限。需要 Windows 10 或更新版本。",
     featuresTitle: "特点", featuresLead: "轻，所以常驻也不碍事。快，所以不打断工作。译过的词，慢慢就成了自己的记忆。",
-    s1v: "12<em>MB</em>", s1l: "常驻内存", s2v: "58<em>k</em>", s2l: "本地词条", s3v: "0", s3l: "联网请求", s4v: "40–430<em>ms</em>", s4l: "句子翻译",
+    s1v: "85<em>MB</em>", s1l: "安装包", s2v: "120<em>k+</em>", s2l: "词条与短语", s3v: "0", s3l: "联网请求", s4v: "0.4<em>s</em>", s4l: "冷启动出句",
     f1h: "选中就译", f1p: "在任何程序里选中文字，按一下快捷键，译文就出现在光标旁。不用切窗口，也不用复制粘贴。",
     f2h: "译完就记住", f2p: "一键收藏进词库，空闲时按顺序或随机温习。翻译和记忆，在同一处完成。",
     f3h: "中英互译", f3p: "英译中、中译英自动识别。单词有音标、释义和例句，句子直接给译文。目前只支持中英文。",
     f4h: "完全离线", f4p: "运行时不联网，不需要账号、密钥或额度。数据只留在这台电脑上，换电脑也不依赖任何服务。",
-    f5h: "轻得几乎无感", f5p: "常驻约 12 MB。翻译句子时才加载约 70 MB 的模型，空闲 20 秒后自动卸载。",
+    f5h: "资源干净利落", f5p: "主窗口空闲约 66 MB；翻译引擎是独立小程序（约 9.9 MB），按需启动，空闲 20 秒自动退出。",
     f6h: "划词与截图", f6p: "选中文字按快捷键，或框选屏幕区域，本地 OCR 识别后翻译。两种输入方式都不离开当前工作。",
     f7h: "音标准确", f7p: "采用英式国际音标，每个词最多三条释义，不堆长串，一眼看清。",
     f8h: "词库就是一个文件", f8p: "一行一词，每页 25 个。原子写入，自动保留 10 份备份。换电脑时，把文件带走即可。",
@@ -291,7 +291,7 @@ const I18N = {
     thAction: "操作", thHotkey: "默认快捷键", u1: "划词翻译", u2: "截图翻译", u3: "打开主窗口",
     useNote: "想让数据跟着程序走，在 <code>light-translate.exe</code> 旁边新建一个名为 <code>data</code> 的文件夹，配置和词库就都放在里面。",
     techTitle: "组成", techLead: "Tauri 2 与 Rust 做外壳，Vue 3 做界面。", thComp: "部分", thTech: "采用的技术",
-    t1c: "翻译模型", t1v: "Argos Translate 的 OPUS-MT 英中与中英模型，int8 量化", t2c: "推理引擎", t2v: "CTranslate2、SentencePiece",
+    t1c: "翻译模型", t1v: "Mozilla Firefox Translations 的英中与中英 base-memory 模型，int8 量化", t2c: "推理引擎", t2v: "bergamot-translator（Marian、intgemm、SentencePiece），独立引擎进程",
     t3c: "词典与音标", t3v: "ECDICT，音标统一为英式国际音标", t4c: "例句", t4v: "Tatoeba", t5c: "截图识别", t5v: "Tesseract，使用英文和简体中文语言包",
     foot1: "代码以 MIT 许可发布，词典、例句和模型各有自己的许可，详见", footLink: "第三方许可", foot2: "译界 · 开异界之门，听两界之音。",
     altHero: "译界图标"
@@ -305,14 +305,14 @@ const I18N = {
     sub: "Translate it. Remember it. Select text, press a hotkey, and the translation appears by your cursor; save a word with one click and review it later.<br>English ⇄ Chinese, and only these two languages for now. Fully offline, no network needed.",
     tagline: "Light, fast, always at hand — lives in your tray and barely uses a resource.",
     download: "Download installer", source: "View source",
-    heroNote: "About 166 MB, installs per user, no administrator rights needed. Requires Windows 10 or later.",
+    heroNote: "About 85 MB, installs per user, no administrator rights needed. Requires Windows 10 or later.",
     featuresTitle: "Features", featuresLead: "Light, so it stays out of your way. Fast, so it never interrupts. What you translate slowly becomes yours to remember.",
-    s1v: "12<em>MB</em>", s1l: "resident memory", s2v: "58<em>k</em>", s2l: "dictionary entries", s3v: "0", s3l: "network requests", s4v: "40–430<em>ms</em>", s4l: "sentence translation",
+    s1v: "85<em>MB</em>", s1l: "installer", s2v: "120<em>k+</em>", s2l: "entries & phrases", s3v: "0", s3l: "network requests", s4v: "0.4<em>s</em>", s4l: "cold start",
     f1h: "Select and translate", f1p: "Select text in any app, press a hotkey, and the translation appears right by your cursor — no window switching, no copy and paste.",
     f2h: "Learn as you go", f2p: "Save a word to your vocabulary with one click, then review it in order or at random when you have a moment.",
     f3h: "English ⇄ Chinese", f3p: "Both directions, detected automatically. Words come with IPA, definitions and examples; sentences get a translation. English and Chinese only.",
     f4h: "Fully offline", f4p: "No network at runtime, no account, no API key, no quota. Your data stays on this computer and depends on no service.",
-    f5h: "Barely there", f5p: "About 12 MB resident. The ~70 MB model loads only for sentence translation and unloads after 20 seconds idle.",
+    f5h: "Light and quiet", f5p: "The main window idles at ~66 MB. Translation runs in a standalone engine (~9.9 MB) that starts on demand and exits after 20 seconds idle.",
     f6h: "Selection and screenshot", f6p: "Select text and press a hotkey, or capture an area of the screen — local OCR reads it and translates. Neither takes you out of your work.",
     f7h: "Clear IPA", f7p: "British IPA as found in dictionaries, at most three senses per word — no endless lists.",
     f8h: "Memory in one file", f8p: "One word per line, 25 per page. Atomic writes with 10 backups; just take the file to a new computer.",
@@ -329,7 +329,7 @@ const I18N = {
     thAction: "Action", thHotkey: "Default hotkey", u1: "Selection translation", u2: "Screenshot translation", u3: "Open main window",
     useNote: "To carry your data with the app, create a folder named <code>data</code> next to <code>light-translate.exe</code>; settings and vocabulary will live there.",
     techTitle: "Under the hood", techLead: "Tauri 2 and Rust for the shell, Vue 3 for the interface.", thComp: "Component", thTech: "Technology",
-    t1c: "Translation model", t1v: "Argos Translate OPUS-MT English⇄Chinese models, int8 quantized", t2c: "Inference engine", t2v: "CTranslate2, SentencePiece",
+    t1c: "Translation model", t1v: "Mozilla Firefox Translations English⇄Chinese base-memory models, int8 quantized", t2c: "Inference engine", t2v: "bergamot-translator (Marian, intgemm, SentencePiece), standalone engine process",
     t3c: "Dictionary & IPA", t3v: "ECDICT, IPA normalized to British pronunciation", t4c: "Example sentences", t4v: "Tatoeba", t5c: "Screenshot OCR", t5v: "Tesseract with English and Simplified Chinese language data",
     foot1: "Code is released under the MIT license; dictionaries, sentences and models carry their own licenses. See ",
     footLink: "third-party notices", foot2: "YiJie · Open the gate. Hear two worlds.",

@@ -16,11 +16,11 @@ English · [简体中文](README.zh-CN.md) · [Website](https://sus311.github.io
 
 ## Why YiJie
 
-- **Light, fast, at hand.** Select text in any app and press one hotkey. The result appears next to the cursor, with no window switching. Save a word with one click and let it become part of your memory, then review it in order or at random. It waits in the tray and uses almost no resources.
+- **Light, fast, at hand.** Select text in any app and press one hotkey. The result appears next to the cursor, with no window switching. Save a word with one click and let it become part of your memory, then review it in order or at random. It waits quietly in the tray.
 - **Fully offline.** The dictionary, example sentences, OCR and translation models all live on your machine. Nothing is requested at runtime, and there is no account, key or quota.
-- **Light when idle.** The resident process uses about 12 MB. The translation model loads only when a sentence needs it, takes about 70 MB, and unloads after 20 seconds of inactivity.
-- **Instant word lookup.** Single words come straight from a local dictionary of 58,000 entries without loading any model. Each word shows at most three senses, so the result stays readable.
-- **Fast sentences.** With the model warm, a typical sentence takes between 40 and 430 ms.
+- **Light when idle.** The main window idles at about 66 MB. Sentence translation runs in a separate engine (a small standalone program, about 9.9 MB) that starts on demand and exits after 20 seconds of inactivity, releasing its memory.
+- **Instant word lookup.** Single words and phrases are answered by the local dictionary first — 58,000 entries, 2,820 irregular forms and 59,906 common phrases — without loading any model, in 0–50 ms. Each word shows at most three senses, so the result stays readable.
+- **Fast sentences.** Sentences go to the offline neural engine: about 0.4 s from cold start to the first translation, and 24 sentences in 0.73 s (English→Chinese) once warm.
 - **Readable phonetics.** British IPA in the style used by Cambridge and Oxford, for example /ˈlaɪtweɪt/ and /ˈmiːdiəm/.
 - **The vocabulary is one file.** Atomic writes, ten rolling backups, and a 5,000-word list loads in 38 ms. Moving to another computer means copying that file.
 - **Fits in one folder.** Create a `data` folder beside the executable and the settings, vocabulary and cache stay inside it.
@@ -60,7 +60,7 @@ English · [简体中文](README.zh-CN.md) · [Website](https://sus311.github.io
 
 ### Installer
 
-Download the latest `YiJie_x.y.z_x64-setup.exe` from the [Releases](../../releases) page and run it. It installs for the current user without administrator rights and is about 166 MB. Windows 10 or later with WebView2 is required, and Windows 11 includes it.
+Download the latest `YiJie_x.y.z_x64-setup.exe` from the [Releases](../../releases) page and run it. It installs for the current user without administrator rights and is about 85 MB. Windows 10 or later with WebView2 is required (Windows 11 includes it), and the CPU must support SSSE3 — Intel after 2006 and AMD after 2011 basically all do.
 
 ### Default hotkeys
 
@@ -86,7 +86,7 @@ flowchart LR
   C -- Sentence --> E[Translation process]
   B --> F[Tesseract OCR]
   F --> C
-  E --> G[CTranslate2 + OPUS-MT]
+  E --> G[Bergamot engine + Mozilla models]
   D --> H[Vue UI / popups]
   G --> H
   H --> I[Vocabulary JSON]
@@ -99,23 +99,23 @@ flowchart LR
 | Reading selections | Windows UI Automation, with a copy-and-restore clipboard fallback |
 | Screen capture | xcap |
 | OCR | tesseract.js with the eng and chi_sim language data |
-| Translation models | Argos Translate OPUS-MT English-Chinese and Chinese-English, int8 |
-| Inference | CTranslate2 and SentencePiece, run by a bundled Python runtime as a child process |
+| Translation models | Mozilla Firefox Translations English⇄Chinese base-memory models, int8 quantized |
+| Inference | bergamot-translator (Marian, intgemm, SentencePiece) as a standalone engine process |
 | Dictionary | ECDICT |
 | Phonetics | ECDICT and ipa-dict, normalized to British IPA |
 | Examples | Tatoeba |
 
-The model runs in its own child process that starts on demand and exits when idle, which keeps the resident app small.
+The engine runs in its own process that starts on demand and exits when idle, which keeps the resident app small.
 
 ## Build from source
 
-You need Windows, Rust with the MSVC toolchain, Node.js 20 or newer, and Python 3.9 or newer.
+You need Windows, Rust with the MSVC toolchain, Node.js 20 or newer, and Python 3 (standard library only, used once to fetch assets).
 
 ```powershell
 git clone https://github.com/sus311/YiJie.git
 cd yijie
 
-# download the translation models and the Python runtime into src-tauri/data
+# download the translation models into src-tauri/data
 python scripts/fetch_assets.py
 
 npm ci
@@ -147,13 +147,13 @@ Please set up the open-source project YiJie (译界) on this Windows machine.
 
 ## FAQ
 
-**Does it need the internet?** Not after installation. Building from source downloads the models and runtime once through `fetch_assets.py`.
+**Does it need the internet?** Not after installation. Building from source downloads the models once through `fetch_assets.py`.
 
 **Are other languages supported?** Only English and Chinese for now. That keeps the models small and fast.
 
-**Why is the installer large?** It contains two translation models, a Python runtime and the dictionary. The app takes about 271 MB once installed. This is the cost of working offline, and the running footprint stays small.
+**Why is the installer large?** It contains two translation models (99 MB), the engine (9.9 MB) and the dictionary. The installer is 84.7 MB and the app takes about 132 MB once installed. This is the cost of working offline, and the running footprint stays small.
 
-**How accurate are translations?** Sentences use compact OPUS-MT models, so long or technical text can drift. Single words come from the dictionary and are more reliable.
+**How accurate are translations?** Sentences use Mozilla's compact on-device models (COMET22 0.86 on the flores200-plus benchmark), which handle everyday text well but can drift on long or technical passages. Single words come from the dictionary and are more reliable.
 
 ## License
 
